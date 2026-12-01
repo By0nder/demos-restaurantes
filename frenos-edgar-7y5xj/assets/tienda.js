@@ -530,10 +530,10 @@
         const f = $('.prod-foto', t);
         if (f) f.insertAdjacentHTML('beforeend', `<span class="prod-compat">${svg('check')}<span>Para su ${esc(corto)}</span></span>`);
       });
-      const extra = todos ? ` y ${plural(todos, 'que sirve', 'que sirven')} para todo carro` : '';
+      const extra = todos ? (D.vehiculos.todos ? ` y ${todos} ${esc(D.vehiculos.todos)}` : ` y ${plural(todos, 'que sirve', 'que sirven')} para todo carro`) : '';
       if (suyos) txt.innerHTML = `<strong>${plural(suyos, 'producto', 'productos')} para su ${esc(nombre)}</strong>${extra}.` + (veh.modelo ? '' : ' Elija el modelo para ver lo exacto.');
       else {
-        txt.innerHTML = `Para su <strong>${esc(nombre)}</strong> todavía no hay repuestos en la página${todos ? '; le mostramos lo que sirve para todo carro' : ''}. Pregúntenos: puede que lo consigamos.`;
+        txt.innerHTML = `Para su <strong>${esc(nombre)}</strong> todavía no hay repuestos en la página${todos ? (D.vehiculos.todos ? '; le mostramos lo ' + esc(D.vehiculos.todos) : '; le mostramos lo que sirve para todo carro') : ''}. Pregúntenos: puede que lo consigamos.`;
         vWsp.hidden = false;
         vWsp.href = 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(D.saludo + 'quisiera saber qué tienen para mi ' + nombre + '.');
       }

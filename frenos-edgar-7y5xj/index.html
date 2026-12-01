@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frenos Edgar · Frenos y embragues en Socabaya, Arequipa</title>
-  <meta name="description" content="Pastillas, discos, zapatas y kits de embrague para su carro, y la mano de obra. Elija la marca y el modelo, arme su pedido y envíelo por WhatsApp: Lircay 200, Socabaya, Arequipa.">
+  <meta name="description" content="Pastillas, zapatas, discos de freno y embragues para su vehículo, filtros y la mano de obra. Elija la marca y el modelo, arme su pedido y envíelo por WhatsApp: Calle Jaén 100 y Calle Lircay 200, Socabaya, Arequipa.">
   
-  <meta name="theme-color" content="#B91C1C">
-  <meta property="og:title" content="Frenos Edgar · Frenos y embragues en Socabaya, Arequipa"><meta property="og:description" content="Pastillas, discos, zapatas y kits de embrague para su carro, y la mano de obra. Elija la marca y el modelo, arme su pedido y envíelo por WhatsApp: Lircay 200, Socabaya, Arequipa."><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:url" content="https://by0nder.github.io/demos-restaurantes/frenos-edgar-7y5xj/">
+  <meta name="theme-color" content="#C2410C">
+  <meta property="og:title" content="Frenos Edgar · Frenos y embragues en Socabaya, Arequipa"><meta property="og:description" content="Pastillas, zapatas, discos de freno y embragues para su vehículo, filtros y la mano de obra. Elija la marca y el modelo, arme su pedido y envíelo por WhatsApp: Calle Jaén 100 y Calle Lircay 200, Socabaya, Arequipa."><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:url" content="https://by0nder.github.io/demos-restaurantes/frenos-edgar-7y5xj/">
   <meta property="og:image" content="https://by0nder.github.io/demos-restaurantes/frenos-edgar-7y5xj/assets/frenos-og-edgar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
   <link rel="icon" href="assets/favicon-edgar.png"><link rel="apple-touch-icon" href="assets/favicon-edgar.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,26 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
 @media (min-width:640px){.categoria.con-foto .categoria-palabra,.categoria.con-foto .categoria-palabra.larga{font-size:clamp(24px,3.9vw,40px)}}
 .categoria.con-foto::after{background:linear-gradient(180deg,transparent 30%,var(--pie) 100%);opacity:.92}
 .velo{background:var(--pie);opacity:.6}
+.banner-marca::before{display:block;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='%23fff'%3E%3Cpolygon points='0,0 420,0 160,520 0,520' fill-opacity='.07'/%3E%3Cpolygon points='420,0 760,0 520,520 160,520' fill-opacity='.035'/%3E%3Cpolygon points='980,0 1200,0 1200,300' fill-opacity='.08'/%3E%3Cpolygon points='760,0 980,0 1200,300 1200,520 900,520' fill-opacity='.04'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Cpolygon points='0,330 0,520 260,520' fill-opacity='.10'/%3E%3Cpolygon points='520,520 760,180 900,520' fill-opacity='.06'/%3E%3C/g%3E%3C/svg%3E");background-size:cover;background-position:center}
+.banner-marca::after{display:none}
+.banner-titulo{font-weight:800;letter-spacing:-.02em}
+.banner-titulo span{display:inline;color:#fff}
+.banner-marca .btn-banner{background:var(--azul);color:#fff;box-shadow:0 8px 18px rgba(20,30,45,.22)}
+.banner-marca .btn-banner:hover{background:var(--tinta);color:#fff}
+.banner-marca .banner-et{color:var(--marca-osc)}
+.categoria.con-foto::after{background:linear-gradient(180deg,transparent 28%,var(--fondo) 100%);opacity:.94}
+.prod.resaltado .prod-foto{box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 24%,transparent)}
+@media (min-width:640px){.categorias-fila.muchas:has(.con-foto){grid-template-columns:repeat(4,1fr)}.muchas .categoria.con-foto{height:300px}.categoria.con-foto .categoria-palabra,.categoria.con-foto .categoria-palabra.larga{font-size:clamp(22px,3vw,36px)}}
+@media (max-width:639px){
+.categorias-fila:has(.con-foto){display:flex;grid-template-columns:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;padding:0 16px 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.categorias-fila:has(.con-foto)::-webkit-scrollbar{display:none}
+.categoria.con-foto{flex:0 0 43%;height:250px;scroll-snap-align:start}
+.categoria.con-foto .categoria-palabra,.categoria.con-foto .categoria-palabra.larga{font-size:21px}
+.categoria.con-foto .categoria-pre{font-size:12.5px;line-height:1.25}
+}
+.barra-movil .btn-wsp{background:#25D366;width:58px;padding:0}
+.barra-movil .btn-wsp:hover{background:#1EBE5A}
+.barra-movil .btn-wsp span{display:none}
 .vehiculo{display:none;position:relative;margin:0 0 24px;padding:18px 16px 16px;border-radius:14px;background:var(--azul);color:#fff;scroll-margin-top:184px}
 .js .vehiculo{display:block}
 #catalogo{scroll-margin-top:128px}
@@ -103,13 +123,27 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
 .vehiculo.activo .vehiculo-estado{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 .vehiculo.activo .vehiculo-botones{margin-top:0}
 }
+.sedes{display:grid;gap:22px;align-items:center}
+.sedes-foto{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 60%;border-radius:14px;box-shadow:0 14px 34px rgba(30,58,95,.16)}
+.sedes-texto .titulo{text-align:left;margin-bottom:8px}
+.sedes-bajada{margin:0 0 18px;color:var(--tinta);max-width:46ch}
+.sedes-lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sede{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid #E3E6EA;border-radius:12px;background:#fff}
+.ico-sede{flex:none;width:26px;height:26px;color:var(--marca);margin-top:2px}
+.sede strong{display:block;font-size:17px;color:var(--azul)}
+.sede span{display:block;margin-top:2px;color:var(--tinta)}
+.sede-enlaces{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 0}
+.sede-enlaces a{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-weight:600;color:var(--marca-osc);text-decoration:none}
+.sede-enlaces a:hover{text-decoration:underline}
+.sede-enlaces .ico{width:18px;height:18px}
+@media (min-width:860px){.sedes{grid-template-columns:1fr 1.1fr;gap:48px}.sedes-foto{aspect-ratio:5/6;max-height:560px}}
 .cab .logo img{width:auto;height:46px}
 @media (min-width:640px){.cab .logo img{height:54px}}
 @media (min-width:900px){.cab .logo img{height:64px}}
 .pie .logo img.logo-claro{width:auto;height:76px;background:none;border-radius:0;padding:0}
 </style>
   
-  <style>:root{--marca:#B91C1C;--marca-osc:#7F1D1D;--accion:#B91C1C;--accion-h:#991B1B;--azul:#1E3A5F;--tinta:#243B53;--crema:#EEF2F6;--celeste:#EDF2F7;--pie:#1E3A5F}</style>
+  <style>:root{--marca:#C2410C;--marca-osc:#9A3412;--accion:#C2410C;--accion-h:#9A3412;--azul:#1E3A5F;--tinta:#243B53;--crema:#EEF2F6;--celeste:#EDF2F7;--pie:#1E3A5F}</style>
   <script>document.documentElement.classList.add('js')</script>
   <script src="assets/tienda.js" defer></script>
 <meta name="robots" content="noindex, nofollow"></head>
@@ -134,24 +168,24 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
 </defs></svg>
 
 <a class="saltar" href="#contenido">Ir al contenido</a>
-<div class="aviso"><div class="caja"><span class="largo">Los repuestos, precios y fotos que ve son de referencia: se reemplazan por los suyos.</span><span class="corto">Repuestos, precios y fotos de referencia</span></div></div>
+<div class="aviso"><div class="caja"><span class="largo">Pedidos por WhatsApp · Calle Jaén 100 y Calle Lircay 200, Socabaya</span><span class="corto">Pedidos por WhatsApp · Socabaya</span></div></div>
 <header class="cab" id="inicio">
   <div class="caja cab-fila">
     <a class="logo" href="#inicio" aria-label="Frenos Edgar, inicio">
-      <img src="assets/logo-edgar-rojo.png" alt="" width="220" height="191">
+      <img src="assets/logo-edgar-naranja.png" alt="" width="220" height="191">
       <span class="logo-texto"><strong>Frenos Edgar</strong><small>Frenos y embragues</small></span>
     </a>
     <form class="buscador" role="search" action="#catalogo" autocomplete="off">
       <label class="oculto" for="q">Buscar productos</label>
       <svg class="ico " aria-hidden="true"><use href="#i-buscar"/></svg>
-      <input id="q" name="q" type="search" placeholder="Busque: pastillas Accent, kit de embrague…" enterkeyhint="search" aria-controls="sugerencias" aria-autocomplete="list">
+      <input id="q" name="q" type="search" placeholder="Busque: pastillas Audi A3, disco de embrague…" enterkeyhint="search" aria-controls="sugerencias" aria-autocomplete="list">
       <div class="sugerencias" id="sugerencias" role="listbox" hidden></div>
     </form>
     
     <button type="button" class="carrito" data-abrir-pedido aria-label="Ver mi pedido"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span class="carrito-txt">Mi pedido</span><span class="cuenta" data-cuenta hidden>0</span></button>
   </div>
   <nav class="menu" aria-label="Categorías"><div class="caja menu-fila">
-    <a href="#vehiculo">Buscar por carro</a><a href="#catalogo" data-filtro="todos">Todo</a><a href="#catalogo" data-filtro="frenos">Frenos</a><a href="#catalogo" data-filtro="embrague">Embrague</a><a href="#catalogo" data-filtro="mano-de-obra">Mano de obra</a><a href="#preguntas">Preguntas</a>
+    <a href="#vehiculo">Buscar por carro</a><a href="#catalogo" data-filtro="pastillas">Pastillas</a><a href="#catalogo" data-filtro="zapatas">Zapatas</a><a href="#catalogo" data-filtro="discos">Discos</a><a href="#catalogo" data-filtro="embrague">Embrague</a><a href="#catalogo" data-filtro="filtros">Filtros</a><a href="#catalogo" data-filtro="mano-de-obra">Mano de obra</a><a href="#sedes">Locales</a><a href="#preguntas">Preguntas</a>
   </div></nav>
 </header>
 
@@ -172,8 +206,8 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
       <div class="caja banner-caja">
         <div class="banner-texto">
           <p class="banner-et">Frenos y embragues · Socabaya</p>
-          <h1 class="banner-titulo">Pastillas, discos y embragues <span>para su carro</span></h1>
-          <p class="banner-bajada">Elija la marca y el modelo de su carro, arme su pedido y nos llega por WhatsApp con todo escrito. Le confirmamos el precio antes de comprar o instalar nada.</p>
+          <h1 class="banner-titulo">Pastillas, zapatas, discos de freno y embragues <span>para su vehículo</span></h1>
+          <p class="banner-bajada">Elija la marca y el modelo de su vehículo, arme su pedido y nos llega por WhatsApp con todo escrito. Le confirmamos el precio antes de comprar o instalar nada.</p>
           <a class="btn btn-banner" href="#vehiculo"><span>Buscar por marca y modelo</span><svg class="ico " aria-hidden="true"><use href="#i-flecha"/></svg></a>
         </div>
         <img class="banner-arte banner-foto" src="assets/freno-mordaza-disco.webp" alt="Mordaza y disco de freno perforado en un carro sin la llanta (foto de referencia)" width="1000" height="750" fetchpriority="high">
@@ -187,29 +221,35 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
 
 
 <section class="beneficios" aria-label="Por qué pedirnos"><div class="caja beneficios-fila">
-  <div class="beneficio"><svg class="ico ico-beneficio" aria-hidden="true"><use href="#i-pedido"/></svg><p><strong>Pedido por WhatsApp</strong><span>Arme su lista aquí y envíela</span></p></div><div class="beneficio"><svg class="ico ico-beneficio" aria-hidden="true"><use href="#i-local"/></svg><p><strong>Lircay 200, Socabaya</strong><span>Recójalo o déjelo instalado</span></p></div><div class="beneficio"><svg class="ico ico-beneficio" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Precio para su carro</strong><span>Se lo confirmamos antes de comprar</span></p></div><div class="beneficio"><svg class="ico ico-beneficio" aria-hidden="true"><use href="#i-wa"/></svg><p><strong>¿No sabe qué pieza es?</strong><span>Díganos la marca, el modelo y el año</span></p></div>
+  <div class="beneficio"><svg class="ico ico-beneficio" aria-hidden="true"><use href="#i-pedido"/></svg><p><strong>Pedido por WhatsApp</strong><span>Arme su lista aquí y envíela</span></p></div><div class="beneficio"><svg class="ico ico-beneficio" aria-hidden="true"><use href="#i-local"/></svg><p><strong>2 locales en Socabaya</strong><span>Calle Jaén 100 y Calle Lircay 200</span></p></div><div class="beneficio"><svg class="ico ico-beneficio" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Precio para su carro</strong><span>Se lo confirmamos antes de comprar</span></p></div><div class="beneficio"><svg class="ico ico-beneficio" aria-hidden="true"><use href="#i-wa"/></svg><p><strong>¿No sabe qué pieza es?</strong><span>Díganos la marca, el modelo y el año</span></p></div>
 </div></section>
 
 
 
-<section class="categorias" aria-label="Categorías"><div class="caja categorias-fila">
+<section class="categorias" aria-label="Categorías"><div class="caja categorias-fila muchas">
   
-  <a class="categoria con-foto" href="#catalogo" data-filtro="frenos" style="--fondo:#1E3A5F;--tinta-cat:var(--marca-osc)">
-    <span class="categoria-pre">Repuestos de</span>
-    <span class="categoria-palabra">Frenos</span>
+  <a class="categoria con-foto" href="#catalogo" data-filtro="pastillas" style="--fondo:#9A3412;--tinta-cat:var(--marca-osc)">
+    <span class="categoria-pre">Para sus frenos</span>
+    <span class="categoria-palabra larga">Pastillas</span>
+    <img src="assets/freno-pastillas.webp" alt="" loading="lazy" decoding="async">
+  </a>
+  
+  <a class="categoria con-foto" href="#catalogo" data-filtro="zapatas" style="--fondo:#9A3412;--tinta-cat:var(--marca-osc)">
+    <span class="categoria-pre">Para sus frenos</span>
+    <span class="categoria-palabra">Zapatas</span>
+    <img src="assets/zapatas.webp" alt="" loading="lazy" decoding="async">
+  </a>
+  
+  <a class="categoria con-foto" href="#catalogo" data-filtro="discos" style="--fondo:#9A3412;--tinta-cat:var(--marca-osc)">
+    <span class="categoria-pre">Para sus frenos</span>
+    <span class="categoria-palabra">Discos</span>
     <img src="assets/freno-mordaza-llanta.webp" alt="" loading="lazy" decoding="async">
   </a>
   
-  <a class="categoria con-foto" href="#catalogo" data-filtro="embrague" style="--fondo:#1E3A5F;--tinta-cat:var(--marca-osc)">
-    <span class="categoria-pre">Repuestos de</span>
+  <a class="categoria con-foto" href="#catalogo" data-filtro="embrague" style="--fondo:#9A3412;--tinta-cat:var(--marca-osc)">
+    <span class="categoria-pre">Disco, bomba y cable de</span>
     <span class="categoria-palabra larga">Embrague</span>
     <img src="assets/embrague-palanca.webp" alt="" loading="lazy" decoding="async">
-  </a>
-  
-  <a class="categoria con-foto" href="#catalogo" data-filtro="mano-de-obra" style="--fondo:#1E3A5F;--tinta-cat:var(--marca-osc)">
-    <span class="categoria-pre">En el taller</span>
-    <span class="categoria-palabra larga">Mano de obra</span>
-    <img src="assets/taller-manos.webp" alt="" loading="lazy" decoding="async">
   </a>
   
 </div></section>
@@ -223,7 +263,7 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
   <div class="caja">
     <div class="cat-cabeza">
       <h2 class="titulo titulo-izq" id="t-catalogo">Repuestos y mano de obra</h2>
-      <p class="cat-cuenta" aria-live="polite"><span data-visibles>30</span> productos</p>
+      <p class="cat-cuenta" aria-live="polite"><span data-visibles>76</span> productos</p>
     </div>
     
 <form class="vehiculo" id="vehiculo" role="search" aria-labelledby="t-vehiculo" autocomplete="off" data-vehiculo novalidate>
@@ -246,460 +286,1150 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
     </form>
     
     <div class="filtros" role="group" aria-label="Filtrar por tipo">
-      <button type="button" class="filtro" data-filtro="todos" data-grupo="tipo" aria-pressed="true">Todo <small>30</small></button><button type="button" class="filtro" data-filtro="frenos" data-grupo="tipo" aria-pressed="false">Frenos <small>19</small></button><button type="button" class="filtro" data-filtro="embrague" data-grupo="tipo" aria-pressed="false">Embrague <small>6</small></button><button type="button" class="filtro" data-filtro="mano-de-obra" data-grupo="tipo" aria-pressed="false">Mano de obra <small>5</small></button>
+      <button type="button" class="filtro" data-filtro="todos" data-grupo="tipo" aria-pressed="true">Todo <small>76</small></button><button type="button" class="filtro" data-filtro="pastillas" data-grupo="tipo" aria-pressed="false">Pastillas <small>62</small></button><button type="button" class="filtro" data-filtro="zapatas" data-grupo="tipo" aria-pressed="false">Zapatas <small>1</small></button><button type="button" class="filtro" data-filtro="discos" data-grupo="tipo" aria-pressed="false">Discos <small>1</small></button><button type="button" class="filtro" data-filtro="frenos" data-grupo="tipo" aria-pressed="false">Todo frenos <small>65</small></button><button type="button" class="filtro" data-filtro="embrague" data-grupo="tipo" aria-pressed="false">Embrague <small>3</small></button><button type="button" class="filtro" data-filtro="filtros" data-grupo="tipo" aria-pressed="false">Filtros <small>2</small></button><button type="button" class="filtro" data-filtro="mano-de-obra" data-grupo="tipo" aria-pressed="false">Mano de obra <small>6</small></button>
     </div>
     
     
     <p class="cat-busqueda" data-busqueda hidden><span data-busqueda-txt>Resultados para</span> «<strong data-termino></strong>» · <button type="button" data-limpiar>Ver todo</button></p>
     <div class="grilla">
-  <article class="prod" data-id="pastillas-del-yaris-2006" data-tags="frenos" data-buscar="Pastillas de freno delanteras Toyota Yaris (2006-2013) Juego para las dos ruedas de adelante. Toyota Yaris">
+  <article class="prod" data-id="zapatas-de-freno" data-tags="frenos zapatas" data-buscar="Zapatas de freno Juego para el freno de tambor (ruedas de atrás). Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.">
     <div class="prod-foto">
       
-      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Toyota Yaris (2006-2013)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/zapatas.webp" alt="Foto de referencia: Zapatas de freno" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Toyota Yaris (2006-2013)</h3>
-    <p class="prod-detalle">Juego para las dos ruedas de adelante.</p>
-    <p class="prod-precio">S/ 110</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Toyota Yaris (2006-2013)">
+    <h3 class="prod-nombre">Zapatas de freno</h3>
+    <p class="prod-detalle">Juego para el freno de tambor (ruedas de atrás). Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Zapatas de freno">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-yaris-2006"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="zapatas-de-freno"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="pastillas-del-yaris-2014" data-tags="frenos" data-buscar="Pastillas de freno delanteras Toyota Yaris (2014-2022) Juego para las dos ruedas de adelante. Toyota Yaris">
+  <article class="prod" data-id="discos-de-freno" data-tags="frenos discos" data-buscar="Discos de freno Sólidos o ventilados, para las ruedas de adelante o de atrás. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.">
     <div class="prod-foto">
       
-      <img src="assets/freno-mordaza-roja.webp" alt="Foto de referencia: Pastillas de freno delanteras Toyota Yaris (2014-2022)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/freno-disco-ventilado.webp" alt="Foto de referencia: Discos de freno" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Toyota Yaris (2014-2022)</h3>
-    <p class="prod-detalle">Juego para las dos ruedas de adelante.</p>
-    <p class="prod-precio">S/ 125</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Toyota Yaris (2014-2022)">
+    <h3 class="prod-nombre">Discos de freno</h3>
+    <p class="prod-detalle">Sólidos o ventilados, para las ruedas de adelante o de atrás. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Discos de freno">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-yaris-2014"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="discos-de-freno"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="pastillas-del-corolla-2014" data-tags="frenos" data-buscar="Pastillas de freno delanteras Toyota Corolla (2014-2019) Juego para las dos ruedas de adelante. Toyota Corolla">
+  <article class="prod" data-id="liquido-de-freno" data-tags="frenos liquido" data-buscar="Líquido de freno El que pide el manual de su carro. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.">
     <div class="prod-foto">
       
-      <img src="assets/freno-disco-taller.webp" alt="Foto de referencia: Pastillas de freno delanteras Toyota Corolla (2014-2019)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/freno-disco-taller.webp" alt="Foto de referencia: Líquido de freno" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Toyota Corolla (2014-2019)</h3>
-    <p class="prod-detalle">Juego para las dos ruedas de adelante.</p>
-    <p class="prod-precio">S/ 140</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Toyota Corolla (2014-2019)">
+    <h3 class="prod-nombre">Líquido de freno</h3>
+    <p class="prod-detalle">El que pide el manual de su carro. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Líquido de freno">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-corolla-2014"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="liquido-de-freno"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="pastillas-del-hilux-2016" data-tags="frenos" data-buscar="Pastillas de freno delanteras Toyota Hilux (2016-2024) Juego para las dos ruedas de adelante. Toyota Hilux">
+  <article class="prod" data-id="disco-de-embrague" data-tags="embrague" data-buscar="Disco de embrague Solo el disco o el kit completo con prensa y collarín. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.">
     <div class="prod-foto">
       
-      <img src="assets/freno-mordaza-llanta.webp" alt="Foto de referencia: Pastillas de freno delanteras Toyota Hilux (2016-2024)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Toyota Hilux (2016-2024)</h3>
-    <p class="prod-detalle">Juego para las dos ruedas de adelante.</p>
-    <p class="prod-precio">S/ 165</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Toyota Hilux (2016-2024)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-hilux-2016"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="pastillas-del-accent-2011" data-tags="frenos" data-buscar="Pastillas de freno delanteras Hyundai Accent (2011-2017) Juego para las dos ruedas de adelante. Hyundai Accent">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Hyundai Accent (2011-2017)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Hyundai Accent (2011-2017)</h3>
-    <p class="prod-detalle">Juego para las dos ruedas de adelante.</p>
-    <p class="prod-precio">S/ 115</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Hyundai Accent (2011-2017)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-accent-2011"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="pastillas-del-accent-2018" data-tags="frenos" data-buscar="Pastillas de freno delanteras Hyundai Accent (2018-2023) Juego para las dos ruedas de adelante. Hyundai Accent">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Hyundai Accent (2018-2023)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Hyundai Accent (2018-2023)</h3>
-    <p class="prod-detalle">Juego para las dos ruedas de adelante.</p>
-    <p class="prod-precio">S/ 125</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Hyundai Accent (2018-2023)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-accent-2018"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="pastillas-tras-elantra-2016" data-tags="frenos" data-buscar="Pastillas de freno traseras Hyundai Elantra (2016-2020) Juego para las ruedas de atrás (freno de disco). Hyundai Elantra">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-mordaza-roja.webp" alt="Foto de referencia: Pastillas de freno traseras Hyundai Elantra (2016-2020)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno traseras Hyundai Elantra (2016-2020)</h3>
-    <p class="prod-detalle">Juego para las ruedas de atrás (freno de disco).</p>
-    <p class="prod-precio">S/ 120</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Hyundai Elantra (2016-2020)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-tras-elantra-2016"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="pastillas-del-rio-2017" data-tags="frenos" data-buscar="Pastillas de freno delanteras Kia Rio (2017-2023) Juego para las dos ruedas de adelante. Kia Rio">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-disco-taller.webp" alt="Foto de referencia: Pastillas de freno delanteras Kia Rio (2017-2023)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Kia Rio (2017-2023)</h3>
-    <p class="prod-detalle">Juego para las dos ruedas de adelante.</p>
-    <p class="prod-precio">S/ 120</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Kia Rio (2017-2023)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-rio-2017"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="pastillas-del-picanto-2011" data-tags="frenos" data-buscar="Pastillas de freno delanteras Kia Picanto (2011-2017) Juego para las dos ruedas de adelante. Kia Picanto">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-mordaza-llanta.webp" alt="Foto de referencia: Pastillas de freno delanteras Kia Picanto (2011-2017)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Kia Picanto (2011-2017)</h3>
-    <p class="prod-detalle">Juego para las dos ruedas de adelante.</p>
-    <p class="prod-precio">S/ 95</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Kia Picanto (2011-2017)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-picanto-2011"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="pastillas-del-sentra-2013" data-tags="frenos" data-buscar="Pastillas de freno delanteras Nissan Sentra (2013-2019) Juego para las dos ruedas de adelante. Nissan Sentra">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Nissan Sentra (2013-2019)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Nissan Sentra (2013-2019)</h3>
-    <p class="prod-detalle">Juego para las dos ruedas de adelante.</p>
-    <p class="prod-precio">S/ 130</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Nissan Sentra (2013-2019)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-sentra-2013"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="pastillas-del-swift-2018" data-tags="frenos" data-buscar="Pastillas de freno delanteras Suzuki Swift (2018-2024) También para el Swift de Maruti Suzuki. Suzuki Swift Maruti Suzuki Swift">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Suzuki Swift (2018-2024)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Pastillas de freno delanteras Suzuki Swift (2018-2024)</h3>
-    <p class="prod-detalle">También para el Swift de Maruti Suzuki.</p>
-    <p class="prod-precio">S/ 110</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Suzuki Swift (2018-2024)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-del-swift-2018"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="discos-del-corolla-2014" data-tags="frenos" data-buscar="Par de discos de freno delanteros Toyota Corolla (2014-2019) Si está muy gastado o rajado ya no se rectifica: se cambia. Toyota Corolla">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-mordaza-disco.webp" alt="Foto de referencia: Par de discos de freno delanteros Toyota Corolla (2014-2019)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Par de discos de freno delanteros Toyota Corolla (2014-2019)</h3>
-    <p class="prod-detalle">Si está muy gastado o rajado ya no se rectifica: se cambia.</p>
-    <p class="prod-precio">S/ 290</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Par de discos de freno delanteros Toyota Corolla (2014-2019)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="discos-del-corolla-2014"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="discos-del-accent-2011" data-tags="frenos" data-buscar="Par de discos de freno delanteros Hyundai Accent (2011-2017) Si está muy gastado o rajado ya no se rectifica: se cambia. Hyundai Accent">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-mordaza-disco.webp" alt="Foto de referencia: Par de discos de freno delanteros Hyundai Accent (2011-2017)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Par de discos de freno delanteros Hyundai Accent (2011-2017)</h3>
-    <p class="prod-detalle">Si está muy gastado o rajado ya no se rectifica: se cambia.</p>
-    <p class="prod-precio">S/ 260</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Par de discos de freno delanteros Hyundai Accent (2011-2017)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="discos-del-accent-2011"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="discos-del-frontier-2015" data-tags="frenos" data-buscar="Par de discos de freno delanteros Nissan Frontier NP300 (2015-2024) Si está muy gastado o rajado ya no se rectifica: se cambia. Nissan Frontier (NP300)">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-disco-ventilado.webp" alt="Foto de referencia: Par de discos de freno delanteros Nissan Frontier NP300 (2015-2024)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Par de discos de freno delanteros Nissan Frontier NP300 (2015-2024)</h3>
-    <p class="prod-detalle">Si está muy gastado o rajado ya no se rectifica: se cambia.</p>
-    <p class="prod-precio">S/ 380</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Par de discos de freno delanteros Nissan Frontier NP300 (2015-2024)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="discos-del-frontier-2015"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="zapatas-yaris-2006" data-tags="frenos" data-buscar="Zapatas de freno traseras Toyota Yaris (2006-2013) Para el freno de tambor de las ruedas de atrás. Toyota Yaris">
-    <div class="prod-foto">
-      
-      <img src="assets/taller-rueda-trasera.webp" alt="Foto de referencia: Zapatas de freno traseras Toyota Yaris (2006-2013)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Zapatas de freno traseras Toyota Yaris (2006-2013)</h3>
-    <p class="prod-detalle">Para el freno de tambor de las ruedas de atrás.</p>
-    <p class="prod-precio">S/ 95</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Zapatas de freno traseras Toyota Yaris (2006-2013)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="zapatas-yaris-2006"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="zapatas-sail-2011" data-tags="frenos" data-buscar="Zapatas de freno traseras Chevrolet Sail (2011-2021) Para el freno de tambor de las ruedas de atrás. Chevrolet Sail">
-    <div class="prod-foto">
-      
-      <img src="assets/taller-revision.webp" alt="Foto de referencia: Zapatas de freno traseras Chevrolet Sail (2011-2021)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Zapatas de freno traseras Chevrolet Sail (2011-2021)</h3>
-    <p class="prod-detalle">Para el freno de tambor de las ruedas de atrás.</p>
-    <p class="prod-precio">S/ 90</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Zapatas de freno traseras Chevrolet Sail (2011-2021)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="zapatas-sail-2011"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="zapatas-n300-2012" data-tags="frenos" data-buscar="Zapatas de freno traseras Chevrolet N300 (2012-2023) Para el freno de tambor de las ruedas de atrás. Chevrolet N300">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-disco-taller.webp" alt="Foto de referencia: Zapatas de freno traseras Chevrolet N300 (2012-2023)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Zapatas de freno traseras Chevrolet N300 (2012-2023)</h3>
-    <p class="prod-detalle">Para el freno de tambor de las ruedas de atrás.</p>
-    <p class="prod-precio">S/ 85</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Zapatas de freno traseras Chevrolet N300 (2012-2023)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="zapatas-n300-2012"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="bomba-freno-hilux-2005" data-tags="frenos" data-buscar="Bomba de freno Toyota Hilux (2005-2015) Si el pedal se va al fondo o baja solo. La revisamos antes. Toyota Hilux">
-    <div class="prod-foto">
-      
-      <img src="assets/freno-bomba.webp" alt="Foto de referencia: Bomba de freno Toyota Hilux (2005-2015)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Bomba de freno Toyota Hilux (2005-2015)</h3>
-    <p class="prod-detalle">Si el pedal se va al fondo o baja solo. La revisamos antes.</p>
-    <p class="prod-precio">S/ 320</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Bomba de freno Toyota Hilux (2005-2015)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="bomba-freno-hilux-2005"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="liquido-dot4" data-tags="frenos" data-buscar="Líquido de frenos DOT 4 (1 L) Se cambia cada dos años: con la humedad el freno rinde menos.">
-    <div class="prod-foto">
-      
-      <img src="assets/taller-manos.webp" alt="Foto de referencia: Líquido de frenos DOT 4 (1 L)" width="600" height="600" loading="lazy" decoding="async">
-    </div>
-    <p class="prod-marca">Frenos</p>
-    <h3 class="prod-nombre">Líquido de frenos DOT 4 (1 L)</h3>
-    <p class="prod-detalle">Se cambia cada dos años: con la humedad el freno rinde menos.</p>
-    <p class="prod-precio">S/ 38</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Líquido de frenos DOT 4 (1 L)">
-      
-    </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="liquido-dot4"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
-  </article>
-
-  <article class="prod" data-id="kit-embrague-yaris-2006" data-tags="embrague" data-buscar="Kit de embrague Toyota Yaris (2006-2013) Disco, prensa y collarín. Cuando patina o vibra al soltarlo. Toyota Yaris">
-    <div class="prod-foto">
-      
-      <img src="assets/embrague-volante.webp" alt="Foto de referencia: Kit de embrague Toyota Yaris (2006-2013)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/embrague-disco.webp" alt="Foto de referencia: Disco de embrague" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Embrague</p>
-    <h3 class="prod-nombre">Kit de embrague Toyota Yaris (2006-2013)</h3>
-    <p class="prod-detalle">Disco, prensa y collarín. Cuando patina o vibra al soltarlo.</p>
-    <p class="prod-precio">S/ 520</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Kit de embrague Toyota Yaris (2006-2013)">
+    <h3 class="prod-nombre">Disco de embrague</h3>
+    <p class="prod-detalle">Solo el disco o el kit completo con prensa y collarín. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Disco de embrague">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="kit-embrague-yaris-2006"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="disco-de-embrague"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="kit-embrague-hilux-2005" data-tags="embrague" data-buscar="Kit de embrague Toyota Hilux (2005-2015) Disco, prensa y collarín. Cuando patina o vibra al soltarlo. Toyota Hilux">
+  <article class="prod" data-id="bomba-de-embrague" data-tags="embrague" data-buscar="Bomba de embrague Bomba principal o auxiliar. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.">
     <div class="prod-foto">
       
-      <img src="assets/embrague-palanca.webp" alt="Foto de referencia: Kit de embrague Toyota Hilux (2005-2015)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/embrague-bomba.webp" alt="Foto de referencia: Bomba de embrague" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Embrague</p>
-    <h3 class="prod-nombre">Kit de embrague Toyota Hilux (2005-2015)</h3>
-    <p class="prod-detalle">Disco, prensa y collarín. Cuando patina o vibra al soltarlo.</p>
-    <p class="prod-precio">S/ 980</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Kit de embrague Toyota Hilux (2005-2015)">
+    <h3 class="prod-nombre">Bomba de embrague</h3>
+    <p class="prod-detalle">Bomba principal o auxiliar. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Bomba de embrague">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="kit-embrague-hilux-2005"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="bomba-de-embrague"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="kit-embrague-accent-2011" data-tags="embrague" data-buscar="Kit de embrague Hyundai Accent (2011-2017) Disco, prensa y collarín. Cuando patina o vibra al soltarlo. Hyundai Accent">
+  <article class="prod" data-id="cable-de-embrague" data-tags="embrague" data-buscar="Cable de embrague Para carros con embrague de cable. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.">
     <div class="prod-foto">
       
-      <img src="assets/embrague-disco.webp" alt="Foto de referencia: Kit de embrague Hyundai Accent (2011-2017)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/cable-embrague.webp" alt="Foto de referencia: Cable de embrague" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Embrague</p>
-    <h3 class="prod-nombre">Kit de embrague Hyundai Accent (2011-2017)</h3>
-    <p class="prod-detalle">Disco, prensa y collarín. Cuando patina o vibra al soltarlo.</p>
-    <p class="prod-precio">S/ 560</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Kit de embrague Hyundai Accent (2011-2017)">
+    <h3 class="prod-nombre">Cable de embrague</h3>
+    <p class="prod-detalle">Para carros con embrague de cable. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Cable de embrague">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="kit-embrague-accent-2011"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="cable-de-embrague"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="bomba-embrague-accent-2011" data-tags="embrague" data-buscar="Bomba de embrague Hyundai Accent (2011-2017) Si el pedal se queda abajo o los cambios entran duro. Hyundai Accent">
+  <article class="prod" data-id="filtro-de-aceite" data-tags="filtros" data-buscar="Filtro de aceite Para el cambio de aceite de su carro. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.">
     <div class="prod-foto">
       
-      <img src="assets/freno-bomba.webp" alt="Foto de referencia: Bomba de embrague Hyundai Accent (2011-2017)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/filtro-aceite.webp" alt="Foto de referencia: Filtro de aceite" width="600" height="600" loading="lazy" decoding="async">
     </div>
-    <p class="prod-marca">Embrague</p>
-    <h3 class="prod-nombre">Bomba de embrague Hyundai Accent (2011-2017)</h3>
-    <p class="prod-detalle">Si el pedal se queda abajo o los cambios entran duro.</p>
-    <p class="prod-precio">S/ 180</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Bomba de embrague Hyundai Accent (2011-2017)">
+    <p class="prod-marca">Filtros</p>
+    <h3 class="prod-nombre">Filtro de aceite</h3>
+    <p class="prod-detalle">Para el cambio de aceite de su carro. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Filtro de aceite">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="bomba-embrague-accent-2011"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="filtro-de-aceite"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="bomba-embrague-hilux-2005" data-tags="embrague" data-buscar="Bomba de embrague Toyota Hilux (2005-2015) Si el pedal se queda abajo o los cambios entran duro. Toyota Hilux">
+  <article class="prod" data-id="filtro-de-aire" data-tags="filtros" data-buscar="Filtro de aire Para el motor de su carro. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.">
     <div class="prod-foto">
       
-      <img src="assets/embrague-bomba.webp" alt="Foto de referencia: Bomba de embrague Toyota Hilux (2005-2015)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/filtro-aire.webp" alt="Foto de referencia: Filtro de aire" width="600" height="600" loading="lazy" decoding="async">
     </div>
-    <p class="prod-marca">Embrague</p>
-    <h3 class="prod-nombre">Bomba de embrague Toyota Hilux (2005-2015)</h3>
-    <p class="prod-detalle">Si el pedal se queda abajo o los cambios entran duro.</p>
-    <p class="prod-precio">S/ 210</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Bomba de embrague Toyota Hilux (2005-2015)">
+    <p class="prod-marca">Filtros</p>
+    <h3 class="prod-nombre">Filtro de aire</h3>
+    <p class="prod-detalle">Para el motor de su carro. Díganos la marca, el modelo y el año de su carro: le confirmamos el que le corresponde y el precio.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Filtro de aire">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="bomba-embrague-hilux-2005"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="filtro-de-aire"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="kit-embrague-n300-2012" data-tags="embrague" data-buscar="Kit de embrague Chevrolet N300 (2012-2023) Disco, prensa y collarín. Cuando patina o vibra al soltarlo. Chevrolet N300">
+  <article class="prod" data-id="pastillas-delanteras-audi-a1-7635" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A1 (2011-2018) Juego para las dos ruedas de adelante. Código PAK 07635 · D768. Audi A1">
     <div class="prod-foto">
       
-      <img src="assets/embrague-volante.webp" alt="Foto de referencia: Kit de embrague Chevrolet N300 (2012-2023)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A1 (2011-2018)" width="600" height="600" loading="lazy" decoding="async">
     </div>
-    <p class="prod-marca">Embrague</p>
-    <h3 class="prod-nombre">Kit de embrague Chevrolet N300 (2012-2023)</h3>
-    <p class="prod-detalle">Disco, prensa y collarín. Cuando patina o vibra al soltarlo.</p>
-    <p class="prod-precio">S/ 450</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Kit de embrague Chevrolet N300 (2012-2023)">
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A1 (2011-2018)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07635 · D768.</p>
+    <p class="prod-precio">S/ 99</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A1 (2011-2018)">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="kit-embrague-n300-2012"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a1-7635"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="cambio-pastillas" data-tags="mano-de-obra" data-buscar="Cambio de pastillas (por eje) Desmontaje, limpieza de la mordaza y prueba en ruta.">
+  <article class="prod" data-id="pastillas-traseras-audi-a1-7335" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A1 (2011-2017) Juego para las dos ruedas de atrás. Código PAK 07335 · D340. Audi A1">
     <div class="prod-foto">
       
-      <img src="assets/taller-cambio-pastillas.webp" alt="Foto de referencia: Cambio de pastillas (por eje)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A1 (2011-2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A1 (2011-2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 07335 · D340.</p>
+    <p class="prod-precio">S/ 99</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A1 (2011-2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a1-7335"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a3-7635" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A3 (2000-2005) Juego para las dos ruedas de adelante. Código PAK 07635 · D768. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A3 (2000-2005)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A3 (2000-2005)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07635 · D768.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A3 (2000-2005)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a3-7635"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a3-7709" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A3 (2001-2004) Juego para las dos ruedas de adelante. Código PAK 07709 · D768. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A3 (2001-2004)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A3 (2001-2004)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07709 · D768.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A3 (2001-2004)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a3-7709"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a3-8212" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A3 (2004-2013) Juego para las dos ruedas de adelante. Código PAK 08212 · D1107. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A3 (2004-2013)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A3 (2004-2013)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08212 · D1107.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A3 (2004-2013)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a3-8212"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a3-8989" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A3 (2014-2018) Juego para las dos ruedas de adelante. Código PAK 08989 · D1760. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A3 (2014-2018)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A3 (2014-2018)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08989 · D1760.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A3 (2014-2018)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a3-8989"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a3-9193" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A3 (2017) Juego para las dos ruedas de adelante. Código PAK 09193 · D1968. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A3 (2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A3 (2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 09193 · D1968.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A3 (2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a3-9193"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a3-8849" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A3 (2020-2023) Juego para las dos ruedas de adelante. Código PAK 08849 · D1633. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A3 (2020-2023)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A3 (2020-2023)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08849 · D1633.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A3 (2020-2023)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a3-8849"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a3-7335" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A3 (2000-2005) Juego para las dos ruedas de atrás. Código PAK 07335 / PAK 07336 · D340. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A3 (2000-2005)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A3 (2000-2005)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 07335 / PAK 07336 · D340.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A3 (2000-2005)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a3-7335"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a3-8213" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A3 (2004-2011) Juego para las dos ruedas de atrás. Código PAK 08213S · D1108. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A3 (2004-2011)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A3 (2004-2011)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 08213S · D1108.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A3 (2004-2011)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a3-8213"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a3-8656" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A3 (2011-2013) Juego para las dos ruedas de atrás. Código PAK 08656 · D1456. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A3 (2011-2013)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A3 (2011-2013)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 08656 · D1456.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A3 (2011-2013)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a3-8656"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a3-8990" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A3 (2014-2018) Juego para las dos ruedas de atrás. Código PAK 08990 · D1761. Audi A3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A3 (2014-2018)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A3 (2014-2018)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 08990 · D1761.</p>
+    <p class="prod-precio">S/ 112</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A3 (2014-2018)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a3-8990"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a4-7710" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A4 (1998-2001) Juego para las dos ruedas de adelante. Código PAK 07710 · D687. Audi A4">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A4 (1998-2001)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A4 (1998-2001)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07710 · D687.</p>
+    <p class="prod-precio">S/ 98</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A4 (1998-2001)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a4-7710"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a4-7715" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A4 (2000-2006) Juego para las dos ruedas de adelante. Código PAK 07715 · D840. Audi A4">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A4 (2000-2006)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A4 (2000-2006)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07715 · D840.</p>
+    <p class="prod-precio">S/ 98</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A4 (2000-2006)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a4-7715"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a4-7796" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A4 (2005-2009) Juego para las dos ruedas de adelante. Código PAK 07796 · D1111. Audi A4">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A4 (2005-2009)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A4 (2005-2009)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07796 · D1111.</p>
+    <p class="prod-precio">S/ 98</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A4 (2005-2009)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a4-7796"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a4-7725" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A4 (2006) Juego para las dos ruedas de adelante. Código PAK 07725 · D912. Audi A4">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A4 (2006)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A4 (2006)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07725 · D912.</p>
+    <p class="prod-precio">S/ 98</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A4 (2006)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a4-7725"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a4-7234" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A4 (1997-2006) Juego para las dos ruedas de atrás. Código PAM 07234 · D340. Audi A4">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A4 (1997-2006)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A4 (1997-2006)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAM 07234 · D340.</p>
+    <p class="prod-precio">S/ 98</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A4 (1997-2006)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a4-7234"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a4-7144" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A4 (1998-2001) Juego para las dos ruedas de atrás. Código PAM 07144 · D228. Audi A4">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A4 (1998-2001)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A4 (1998-2001)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAM 07144 · D228.</p>
+    <p class="prod-precio">S/ 98</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A4 (1998-2001)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a4-7144"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a4-7335" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A4 (1999-2007) Juego para las dos ruedas de atrás. Código PAK 07335 · D340. Audi A4">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A4 (1999-2007)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A4 (1999-2007)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 07335 · D340.</p>
+    <p class="prod-precio">S/ 98</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A4 (1999-2007)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a4-7335"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a5-8434" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A5 (2008-2017) Juego para las dos ruedas de adelante. Código PAK 08434 · D1322. Audi A5">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A5 (2008-2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A5 (2008-2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08434 · D1322.</p>
+    <p class="prod-precio">S/ 127</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A5 (2008-2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a5-8434"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a5-8434" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A5 (2008-2017) Juego para las dos ruedas de atrás. Código PAK 08434 · D1322. Audi A5">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A5 (2008-2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A5 (2008-2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 08434 · D1322.</p>
+    <p class="prod-precio">S/ 127</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A5 (2008-2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a5-8434"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a6-7710" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A6 (2000-2003) Juego para las dos ruedas de adelante. Código PAK 07710 · D687. Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A6 (2000-2003)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A6 (2000-2003)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07710 · D687.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A6 (2000-2003)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a6-7710"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a6-7715" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A6 (2000-2004) Juego para las dos ruedas de adelante. Código PAK 07715 · D840. Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A6 (2000-2004)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A6 (2000-2004)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07715 · D840.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A6 (2000-2004)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a6-7715"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a6-7796" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A6 (2000-2011) Juego para las dos ruedas de adelante. Código PAK 07796 · D1111, D915. Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A6 (2000-2011)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A6 (2000-2011)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07796 · D1111, D915.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A6 (2000-2011)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a6-7796"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a6-7725" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A6 (2004-2005) Juego para las dos ruedas de adelante. Código PAK 07725 · D912. Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A6 (2004-2005)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A6 (2004-2005)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07725 · D912.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A6 (2004-2005)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a6-7725"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a6-8434" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A6 (2013-2015) Juego para las dos ruedas de adelante. Código PAK 08434 · D1322. Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A6 (2013-2015)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A6 (2013-2015)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08434 · D1322.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A6 (2013-2015)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a6-8434"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-a6-8891" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi A6 (2016-2017) Juego para las dos ruedas de adelante. Código PAK 08891 · D1663. Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi A6 (2016-2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi A6 (2016-2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08891 · D1663.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi A6 (2016-2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-a6-8891"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a6-7144" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A6 (1995-2011) Juego para las dos ruedas de atrás. Código PAM 07144 · D228. Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A6 (1995-2011)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A6 (1995-2011)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAM 07144 · D228.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A6 (1995-2011)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a6-7144"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a6-7234" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A6 (1997-2005) Juego para las dos ruedas de atrás. Código PAK 07234 · D340. Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A6 (1997-2005)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A6 (1997-2005)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 07234 · D340.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A6 (1997-2005)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a6-7234"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a6-7335" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A6 (1998-2005, 2013-2017) Juego para las dos ruedas de atrás. Código PAK 07335 · D340. Audi A6 Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A6 (1998-2005, 2013-2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A6 (1998-2005, 2013-2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 07335 · D340.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A6 (1998-2005, 2013-2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a6-7335"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a6-8213" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A6 (2003, 2005-2010) Juego para las dos ruedas de atrás. Código PAK 08213S · D1108. Audi A6 Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A6 (2003, 2005-2010)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A6 (2003, 2005-2010)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 08213S · D1108.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A6 (2003, 2005-2010)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a6-8213"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-a6-7921" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi A6 (2005-2011) Juego para las dos ruedas de atrás. Código PAK 07921 · D1018. Audi A6">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno traseras Audi A6 (2005-2011)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi A6 (2005-2011)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 07921 · D1018.</p>
+    <p class="prod-precio">S/ 105</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi A6 (2005-2011)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-a6-7921"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-q2-8989" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi Q2 (2018) Juego para las dos ruedas de adelante. Código PAK 08989 · D1760. Audi Q2">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi Q2 (2018)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi Q2 (2018)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08989 · D1760.</p>
+    <p class="prod-precio">S/ 134</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi Q2 (2018)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-q2-8989"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-q2-8990" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi Q2 (2018) Juego para las dos ruedas de atrás. Código PAK 08990 · D1761. Audi Q2">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno traseras Audi Q2 (2018)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi Q2 (2018)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 08990 · D1761.</p>
+    <p class="prod-precio">S/ 134</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi Q2 (2018)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-q2-8990"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-q3-8486" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi Q3 (2015-2017) Juego para las dos ruedas de adelante. Código PAK 08486 · D1375. Audi Q3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi Q3 (2015-2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi Q3 (2015-2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08486 · D1375.</p>
+    <p class="prod-precio">S/ 99</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi Q3 (2015-2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-q3-8486"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-q3-8849" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi Q3 (2019-2023) Juego para las dos ruedas de adelante. Código PAK 08849 · D1633. Audi Q3">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi Q3 (2019-2023)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi Q3 (2019-2023)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08849 · D1633.</p>
+    <p class="prod-precio">S/ 99</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi Q3 (2019-2023)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-q3-8849"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-q5-8434" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi Q5 (2009-2017) Juego para las dos ruedas de adelante. Código PAK 08434 · D1322. Audi Q5">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi Q5 (2009-2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi Q5 (2009-2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08434 · D1322.</p>
+    <p class="prod-precio">S/ 145</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi Q5 (2009-2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-q5-8434"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-q5-8891" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi Q5 (2013-2017) Juego para las dos ruedas de adelante. Código PAK 08891 · D1663. Audi Q5">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi Q5 (2013-2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi Q5 (2013-2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08891 · D1663.</p>
+    <p class="prod-precio">S/ 145</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi Q5 (2013-2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-q5-8891"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-q5-8494" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi Q5 (2009-2017) Juego para las dos ruedas de atrás. Código PAK 08494 · D1386. Audi Q5">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno traseras Audi Q5 (2009-2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi Q5 (2009-2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 08494 · D1386.</p>
+    <p class="prod-precio">S/ 145</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi Q5 (2009-2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-q5-8494"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-q7-7878" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi Q7 (2007-2015) Juego para las dos ruedas de adelante. Código PAM 07878 · D1014. Audi Q7">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi Q7 (2007-2015)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi Q7 (2007-2015)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAM 07878 · D1014.</p>
+    <p class="prod-precio">S/ 137</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi Q7 (2007-2015)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-q7-7878"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-q7-8366" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi Q7 (2007-2015) Juego para las dos ruedas de adelante. Código PAK 08366 · D1014. Audi Q7">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi Q7 (2007-2015)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi Q7 (2007-2015)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08366 · D1014.</p>
+    <p class="prod-precio">S/ 137</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi Q7 (2007-2015)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-q7-8366"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-audi-q7-9122" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Audi Q7 (2020-2021) Juego para las dos ruedas de adelante. Código PAK 09122 · D1894. Audi Q7">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Audi Q7 (2020-2021)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Audi Q7 (2020-2021)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 09122 · D1894.</p>
+    <p class="prod-precio">S/ 137</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Audi Q7 (2020-2021)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-audi-q7-9122"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-audi-q7-7908" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Audi Q7 (2007-2015) Juego para las dos ruedas de atrás. Código PAK 07908 · D978. Audi Q7">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno traseras Audi Q7 (2007-2015)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Audi Q7 (2007-2015)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 07908 · D978.</p>
+    <p class="prod-precio">S/ 137</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Audi Q7 (2007-2015)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-audi-q7-7908"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-changan-ds5-8979" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Changan DS5 (2014) Juego para las dos ruedas de adelante. Código PAK 08979 · D1749. Changan DS5">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Changan DS5 (2014)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Changan DS5 (2014)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08979 · D1749.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Changan DS5 (2014)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-changan-ds5-8979"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-changan-grand-van-turismo-7365" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Changan Grand Van Turismo (1995-1999, 2019) Juego para las dos ruedas de adelante. Código PAK 07365 · D484. Changan Grand Van Turismo Changan Grand Van Turismo">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Changan Grand Van Turismo (1995-1999, 2019)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Changan Grand Van Turismo (1995-1999, 2019)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07365 · D484.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Changan Grand Van Turismo (1995-1999, 2019)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-changan-grand-van-turismo-7365"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-changan-honor-s-8671" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Changan Honor S (2017) Juego para las dos ruedas de adelante. Código PAK 08671 · D1471. Changan Honor S">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Changan Honor S (2017)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Changan Honor S (2017)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08671 · D1471.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Changan Honor S (2017)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-changan-honor-s-8671"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-changan-mini-van-7546" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Changan Mini Van (1995-2000) Juego para las dos ruedas de adelante. Código PAK 07546 · D668. Changan Mini Van">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Changan Mini Van (1995-2000)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Changan Mini Van (1995-2000)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07546 · D668.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Changan Mini Van (1995-2000)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-changan-mini-van-7546"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-changan-mini-van-7365" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Changan Mini Van (2012-2015) Juego para las dos ruedas de adelante. Código PAK 07365 · D484. Changan Mini Van">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Changan Mini Van (2012-2015)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Changan Mini Van (2012-2015)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07365 · D484.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Changan Mini Van (2012-2015)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-changan-mini-van-7365"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-changan-supervan-7365" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Changan Supervan (1995-1999) Juego para las dos ruedas de adelante. Código PAK 07365 · D484. Changan Supervan">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Changan Supervan (1995-1999)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Changan Supervan (1995-1999)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07365 · D484.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Changan Supervan (1995-1999)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-changan-supervan-7365"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chery-qq-8433" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chery QQ (2012-2013) Juego para las dos ruedas de adelante. Código PAF 50009 · D1321. Chery QQ">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Chery QQ (2012-2013)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chery QQ (2012-2013)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAF 50009 · D1321.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chery QQ (2012-2013)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chery-qq-8433"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chery-tiggo-2-8903" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chery Tiggo 2 (2016-2022) Juego para las dos ruedas de adelante. Código PAK 08903 · D1674. Chery Tiggo 2">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Chery Tiggo 2 (2016-2022)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chery Tiggo 2 (2016-2022)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 08903 · D1674.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chery Tiggo 2 (2016-2022)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chery-tiggo-2-8903"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-traseras-chery-tiggo-2-7955" data-tags="frenos pastillas" data-buscar="Pastillas de freno traseras Chery Tiggo 2 (2016-2022) Juego para las dos ruedas de atrás. Código PAK 07955 · D1051. Chery Tiggo 2">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno traseras Chery Tiggo 2 (2016-2022)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno traseras Chery Tiggo 2 (2016-2022)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de atrás. Código PAK 07955 · D1051.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno traseras Chery Tiggo 2 (2016-2022)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-traseras-chery-tiggo-2-7955"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-onix-9611" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Onix (2019) Juego para las dos ruedas de adelante. Código PAK 09611 · D2385. Chevrolet Onix">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Onix (2019)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Onix (2019)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 09611 · D2385.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Onix (2019)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-onix-9611"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-sail-8780" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Sail (2008-2014) Juego para las dos ruedas de adelante. Código PAK 50142 / PAK 08780 · D1571. Chevrolet Sail">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Sail (2008-2014)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Sail (2008-2014)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 50142 / PAK 08780 · D1571.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Sail (2008-2014)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-sail-8780"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-sail-9167" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Sail (2014-2018) Juego para las dos ruedas de adelante. Código PAK 09167 · D1942. Chevrolet Sail">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Sail (2014-2018)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Sail (2014-2018)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 09167 · D1942.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Sail (2014-2018)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-sail-9167"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-sail-8888" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Sail (2015) Juego para las dos ruedas de adelante. Código PAF 50165 / PAK 08888 · D1661. Chevrolet Sail">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Sail (2015)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Sail (2015)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAF 50165 / PAK 08888 · D1661.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Sail (2015)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-sail-8888"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-tracker-7305" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Tracker (1989-1998) Juego para las dos ruedas de adelante. Código PAK 07305 · D418. Chevrolet Tracker">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Tracker (1989-1998)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Tracker (1989-1998)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07305 · D418.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Tracker (1989-1998)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-tracker-7305"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-tracker-7435" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Tracker (1998-2014) Juego para las dos ruedas de adelante. Código PAK 07435 · D556. Chevrolet Tracker">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Tracker (1998-2014)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Tracker (1998-2014)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07435 · D556.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Tracker (1998-2014)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-tracker-7435"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-tracker-7483" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Tracker (1998-2014) Juego para las dos ruedas de adelante. Código PAK 07483 · D602. Chevrolet Tracker">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Tracker (1998-2014)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Tracker (1998-2014)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07483 · D602.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Tracker (1998-2014)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-tracker-7483"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-tracker-7947" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Tracker (1998-2014) Juego para las dos ruedas de adelante. Código PAK 07947 · D1044, D1230. Chevrolet Tracker">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Tracker (1998-2014)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Tracker (1998-2014)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07947 · D1044, D1230.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Tracker (1998-2014)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-tracker-7947"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-tracker-7680" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Tracker (1999-2004) Juego para las dos ruedas de adelante. Código PAK 07680 · D807. Chevrolet Tracker">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Tracker (1999-2004)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Tracker (1999-2004)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAK 07680 · D807.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Tracker (1999-2004)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-tracker-7680"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="pastillas-delanteras-chevrolet-tracker-7559" data-tags="frenos pastillas" data-buscar="Pastillas de freno delanteras Chevrolet Tracker (2005-2006) Juego para las dos ruedas de adelante. Código PAM 07559 · D680. Chevrolet Tracker">
+    <div class="prod-foto">
+      
+      <img src="assets/freno-pastillas-traseras.webp" alt="Foto de referencia: Pastillas de freno delanteras Chevrolet Tracker (2005-2006)" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Frenos</p>
+    <h3 class="prod-nombre">Pastillas de freno delanteras Chevrolet Tracker (2005-2006)</h3>
+    <p class="prod-detalle">Juego para las dos ruedas de adelante. Código PAM 07559 · D680.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Pastillas de freno delanteras Chevrolet Tracker (2005-2006)">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="pastillas-delanteras-chevrolet-tracker-7559"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="cambio-de-pastillas" data-tags="mano-de-obra" data-buscar="Cambio de pastillas Desmontaje, limpieza e instalación de las pastillas.">
+    <div class="prod-foto">
+      
+      <img src="assets/taller-cambio-pastillas.webp" alt="Foto de referencia: Cambio de pastillas" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Mano de obra</p>
-    <h3 class="prod-nombre">Cambio de pastillas (por eje)</h3>
-    <p class="prod-detalle">Desmontaje, limpieza de la mordaza y prueba en ruta.</p>
-    <p class="prod-precio">S/ 50</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Cambio de pastillas (por eje)">
+    <h3 class="prod-nombre">Cambio de pastillas</h3>
+    <p class="prod-detalle">Desmontaje, limpieza e instalación de las pastillas.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Cambio de pastillas">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="cambio-pastillas"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="cambio-de-pastillas"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="rectificado-discos" data-tags="mano-de-obra" data-buscar="Rectificado de discos (par) Quita la vibración al frenar si el disco aún tiene espesor.">
+  <article class="prod" data-id="cambio-de-zapatas" data-tags="mano-de-obra" data-buscar="Cambio de zapatas Limpieza del tambor e instalación de las zapatas.">
     <div class="prod-foto">
       
-      <img src="assets/freno-disco-gastado.webp" alt="Foto de referencia: Rectificado de discos (par)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/taller-rueda-trasera.webp" alt="Foto de referencia: Cambio de zapatas" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Mano de obra</p>
-    <h3 class="prod-nombre">Rectificado de discos (par)</h3>
-    <p class="prod-detalle">Quita la vibración al frenar si el disco aún tiene espesor.</p>
-    <p class="prod-precio">S/ 70</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Rectificado de discos (par)">
+    <h3 class="prod-nombre">Cambio de zapatas</h3>
+    <p class="prod-detalle">Limpieza del tambor e instalación de las zapatas.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Cambio de zapatas">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="rectificado-discos"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="cambio-de-zapatas"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="cambio-embrague" data-tags="mano-de-obra" data-buscar="Cambio de embrague (mano de obra) Bajamos la caja, cambiamos el kit y regulamos el pedal.">
+  <article class="prod" data-id="rectificado-de-discos" data-tags="mano-de-obra" data-buscar="Rectificado de discos Para discos con surcos o que vibran al frenar.">
     <div class="prod-foto">
       
-      <img src="assets/embrague-palanca.webp" alt="Foto de referencia: Cambio de embrague (mano de obra)" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/freno-disco-gastado.webp" alt="Foto de referencia: Rectificado de discos" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Mano de obra</p>
-    <h3 class="prod-nombre">Cambio de embrague (mano de obra)</h3>
-    <p class="prod-detalle">Bajamos la caja, cambiamos el kit y regulamos el pedal.</p>
-    <p class="prod-precio">S/ 280</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Cambio de embrague (mano de obra)">
+    <h3 class="prod-nombre">Rectificado de discos</h3>
+    <p class="prod-detalle">Para discos con surcos o que vibran al frenar.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Rectificado de discos">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="cambio-embrague"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="rectificado-de-discos"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="purgado-frenos" data-tags="mano-de-obra" data-buscar="Purgado del sistema de frenos Saca el aire del circuito y el pedal vuelve a quedar firme.">
+  <article class="prod" data-id="cambio-de-embrague" data-tags="mano-de-obra" data-buscar="Cambio de embrague Bajar la caja, cambiar el kit y probar el carro.">
     <div class="prod-foto">
       
-      <img src="assets/taller-purgado.webp" alt="Foto de referencia: Purgado del sistema de frenos" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/embrague-volante.webp" alt="Foto de referencia: Cambio de embrague" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Mano de obra</p>
-    <h3 class="prod-nombre">Purgado del sistema de frenos</h3>
-    <p class="prod-detalle">Saca el aire del circuito y el pedal vuelve a quedar firme.</p>
-    <p class="prod-precio">S/ 60</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Purgado del sistema de frenos">
+    <h3 class="prod-nombre">Cambio de embrague</h3>
+    <p class="prod-detalle">Bajar la caja, cambiar el kit y probar el carro.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Cambio de embrague">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="purgado-frenos"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="cambio-de-embrague"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 
-  <article class="prod" data-id="revision-frenos-embrague" data-tags="mano-de-obra" data-buscar="Revisión de frenos y embrague Le decimos qué urge cambiar y qué puede esperar, con el precio.">
+  <article class="prod" data-id="purgado-de-frenos" data-tags="mano-de-obra" data-buscar="Purgado de frenos Cambio del líquido y aire fuera del sistema.">
     <div class="prod-foto">
       
-      <img src="assets/taller-revision.webp" alt="Foto de referencia: Revisión de frenos y embrague" width="600" height="600" loading="lazy" decoding="async">
+      <img src="assets/taller-purgado.webp" alt="Foto de referencia: Purgado de frenos" width="600" height="600" loading="lazy" decoding="async">
     </div>
     <p class="prod-marca">Mano de obra</p>
-    <h3 class="prod-nombre">Revisión de frenos y embrague</h3>
-    <p class="prod-detalle">Le decimos qué urge cambiar y qué puede esperar, con el precio.</p>
-    <p class="prod-precio">S/ 30</p>
-    <div class="prod-pres" role="group" aria-label="Presentación de Revisión de frenos y embrague">
+    <h3 class="prod-nombre">Purgado de frenos</h3>
+    <p class="prod-detalle">Cambio del líquido y aire fuera del sistema.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Purgado de frenos">
       
     </div>
-    <button type="button" class="btn btn-accion prod-btn" data-agregar="revision-frenos-embrague"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="purgado-de-frenos"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
+  </article>
+
+  <article class="prod" data-id="revision-de-frenos" data-tags="mano-de-obra" data-buscar="Revisión de frenos Le decimos qué está gastado antes de cambiar nada.">
+    <div class="prod-foto">
+      
+      <img src="assets/taller-revision.webp" alt="Foto de referencia: Revisión de frenos" width="600" height="600" loading="lazy" decoding="async">
+    </div>
+    <p class="prod-marca">Mano de obra</p>
+    <h3 class="prod-nombre">Revisión de frenos</h3>
+    <p class="prod-detalle">Le decimos qué está gastado antes de cambiar nada.</p>
+    <p class="prod-precio">Consultar</p>
+    <div class="prod-pres" role="group" aria-label="Presentación de Revisión de frenos">
+      
+    </div>
+    <button type="button" class="btn btn-accion prod-btn" data-agregar="revision-de-frenos"><svg class="ico " aria-hidden="true"><use href="#i-carrito"/></svg><span>Agregar<span class="largo"> al pedido</span></span></button>
   </article>
 </div>
     <div class="ver-mas" data-ver-mas hidden><button type="button" class="btn btn-borde">Ver más productos <small data-quedan></small></button></div>
@@ -716,10 +1446,33 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
 
 
 
+<section class="seccion sedes-sec" id="sedes" aria-labelledby="t-sedes">
+  <div class="caja sedes">
+    <img class="sedes-foto" src="assets/taller-edgar.webp" alt="Taller de Frenos Edgar: dos carros en los elevadores" loading="lazy" decoding="async">
+    <div class="sedes-texto">
+      <h2 class="titulo" id="t-sedes">Nuestros dos locales en Socabaya</h2>
+      <p class="sedes-bajada">Recoja su pedido o déjenos el carro: se lo instalamos en el taller.</p>
+      <ul class="sedes-lista">
+        <li class="sede">
+          <svg class="ico ico-sede" aria-hidden="true"><use href="#i-local"/></svg>
+          <div><strong>Sede principal</strong><span>Calle Jaén 100, Socabaya</span>
+            <p class="sede-enlaces"><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Ja%C3%A9n%20100%2C%20Socabaya%2C%20Arequipa" target="_blank" rel="noopener">Cómo llegar<svg class="ico " aria-hidden="true"><use href="#i-flecha"/></svg></a><a href="https://wa.me/51974201038?text=Hola%20Frenos%20Edgar%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20hacer%20una%20consulta%20en%20la%20sede%20principal%20(Calle%20Ja%C3%A9n%20100%2C%20Socabaya)." target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a></p>
+          </div>
+        </li><li class="sede">
+          <svg class="ico ico-sede" aria-hidden="true"><use href="#i-local"/></svg>
+          <div><strong>Sucursal</strong><span>Calle Lircay 200, Socabaya</span>
+            <p class="sede-enlaces"><a href="https://www.google.com/maps/search/?api=1&amp;query=-16.4441166%2C-71.5285989" target="_blank" rel="noopener">Cómo llegar<svg class="ico " aria-hidden="true"><use href="#i-flecha"/></svg></a><a href="https://wa.me/51974201038?text=Hola%20Frenos%20Edgar%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20hacer%20una%20consulta%20en%20la%20sucursal%20(Calle%20Lircay%20200%2C%20Socabaya)." target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="seccion" id="preguntas" aria-labelledby="t-faq">
   <div class="caja caja-angosta">
     <h2 class="titulo" id="t-faq">Preguntas frecuentes</h2>
-    <details class="faq" open><summary>¿Cómo encuentro el repuesto de mi carro?<svg class="ico " aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Arriba de la lista elija la marca, el modelo y, si lo sabe, el año: la página le muestra lo que le sirve y lo anota en su pedido. Si su carro o la pieza no aparecen, escríbanos igual.</p></details><details class="faq"><summary>¿Los precios sirven para cualquier carro?<svg class="ico " aria-hidden="true"><use href="#i-mas"/></svg></summary><p>El precio exacto depende de la marca, el modelo y el año de su carro: se lo confirmamos por WhatsApp antes de comprar o instalar nada.</p></details><details class="faq"><summary>¿Me instalan lo que compro?<svg class="ico " aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí, en el taller de Lircay 200, Socabaya. Si solo quiere el repuesto, también lo puede recoger.</p></details><details class="faq"><summary>¿Cómo sé qué pastillas o qué kit de embrague le tocan a mi carro?<svg class="ico " aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Escríbanos la marca, el modelo y el año (una foto de la tarjeta de propiedad también sirve) y le decimos cuál le corresponde.</p></details>
+    <details class="faq" open><summary>¿Cómo encuentro el repuesto de mi carro?<svg class="ico " aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Arriba de la lista elija la marca, el modelo y, si lo sabe, el año: la página le muestra lo que le sirve y lo anota en su pedido. Si su carro o la pieza no aparecen, escríbanos igual.</p></details><details class="faq"><summary>¿Qué incluye el precio de las pastillas?<svg class="ico " aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Es el precio del juego (las dos ruedas de adelante o las dos de atrás) para la marca, el modelo y los años que dice cada una. Lo que dice «Consultar» se lo cotizamos por WhatsApp para su carro antes de comprar o instalar nada.</p></details><details class="faq"><summary>¿Me instalan lo que compro?<svg class="ico " aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí, en cualquiera de nuestros dos locales en Socabaya: Calle Jaén 100 (sede principal) y Calle Lircay 200. Si solo quiere el repuesto, también lo puede recoger.</p></details><details class="faq"><summary>¿Cómo sé qué pastillas o qué disco de embrague le tocan a mi carro?<svg class="ico " aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Escríbanos la marca, el modelo y el año (una foto de la tarjeta de propiedad también sirve) y le decimos cuál le corresponde. Si ya tiene el código de su pastilla, búsquelo arriba.</p></details>
   </div>
 </section>
 
@@ -729,10 +1482,10 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
   <div class="caja pie-fila">
     <div class="pie-marca">
       <a class="logo logo-pie" href="#inicio"><img src="assets/logo-edgar-blanco.png" class="logo-claro" alt="" width="220" height="191" loading="lazy"><span class="logo-texto"><strong>Frenos Edgar</strong><small>Frenos y embragues</small></span></a>
-      <p>Repuestos y servicio de frenos y embrague en Lircay 200, Socabaya (Arequipa).</p>
+      <p>Repuestos y servicio de frenos y embrague en Socabaya (Arequipa): Calle Jaén 100 y Calle Lircay 200.</p>
       <a class="btn btn-wsp" href="https://wa.me/51974201038?text=Hola%20Frenos%20Edgar%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir por WhatsApp</span></a>
     </div>
-    <nav class="pie-col" aria-label="Productos"><h3>Productos</h3><a href="#catalogo" data-filtro="todos">Todo</a><a href="#catalogo" data-filtro="frenos">Frenos</a><a href="#catalogo" data-filtro="embrague">Embrague</a><a href="#catalogo" data-filtro="mano-de-obra">Mano de obra</a></nav>
+    <nav class="pie-col" aria-label="Productos"><h3>Productos</h3><a href="#catalogo" data-filtro="pastillas">Pastillas</a><a href="#catalogo" data-filtro="zapatas">Zapatas</a><a href="#catalogo" data-filtro="discos">Discos</a><a href="#catalogo" data-filtro="embrague">Embrague</a><a href="#catalogo" data-filtro="filtros">Filtros</a><a href="#catalogo" data-filtro="mano-de-obra">Mano de obra</a></nav>
     
     <div class="pie-col"><h3>Cómo pedir</h3><p>1. Elija su carro y agregue los repuestos o el servicio que necesita.</p><p>2. Escriba su nombre: los datos de su carro se llenan solos.</p><p>3. Envíe el pedido: le confirmamos el precio y la hora por WhatsApp.</p></div>
   </div>
@@ -755,7 +1508,7 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
   <div class="pedido-cuerpo">
     <ul class="pedido-lista" data-lista></ul><p class="pedido-total" data-total hidden></p>
     <div class="pedido-vacio" data-pedido-vacio>
-      <img src="assets/logo-edgar-rojo.png" alt="" width="150" height="100" loading="lazy">
+      <img src="assets/logo-edgar-naranja.png" alt="" width="150" height="100" loading="lazy">
       <p>Todavía no agregó repuestos ni servicios.</p>
       <a class="btn btn-accion" href="#catalogo" data-cerrar-pedido><span>Ver productos</span></a>
       <button type="button" class="btn btn-borde pedido-repetir" data-repetir-si hidden>Repetir mi último pedido</button>
@@ -773,6 +1526,6 @@ body,.pedido-cab small{font-family:var(--fuente-texto)}
     </form>
   </div>
 </aside>
-<script type="application/json" id="datos-tienda">{"slug":"frenos-edgar-7y5xj","whatsapp":"51974201038","saludo":"Hola Frenos Edgar, vi su página web y ","porPagina":24,"encabezado":"Hola Frenos Edgar, vi su página web y quisiera hacer este pedido:","productos":{"pastillas-del-yaris-2006":{"n":"Pastillas de freno delanteras Toyota Yaris (2006-2013)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":110,"c":[["Toyota","Yaris",2006,2013]]},"pastillas-del-yaris-2014":{"n":"Pastillas de freno delanteras Toyota Yaris (2014-2022)","i":"freno-mordaza-roja.webp","m":"Frenos","p":[],"v":125,"c":[["Toyota","Yaris",2014,2022]]},"pastillas-del-corolla-2014":{"n":"Pastillas de freno delanteras Toyota Corolla (2014-2019)","i":"freno-disco-taller.webp","m":"Frenos","p":[],"v":140,"c":[["Toyota","Corolla",2014,2019]]},"pastillas-del-hilux-2016":{"n":"Pastillas de freno delanteras Toyota Hilux (2016-2024)","i":"freno-mordaza-llanta.webp","m":"Frenos","p":[],"v":165,"c":[["Toyota","Hilux",2016,2024]]},"pastillas-del-accent-2011":{"n":"Pastillas de freno delanteras Hyundai Accent (2011-2017)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":115,"c":[["Hyundai","Accent",2011,2017]]},"pastillas-del-accent-2018":{"n":"Pastillas de freno delanteras Hyundai Accent (2018-2023)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":125,"c":[["Hyundai","Accent",2018,2023]]},"pastillas-tras-elantra-2016":{"n":"Pastillas de freno traseras Hyundai Elantra (2016-2020)","i":"freno-mordaza-roja.webp","m":"Frenos","p":[],"v":120,"c":[["Hyundai","Elantra",2016,2020]]},"pastillas-del-rio-2017":{"n":"Pastillas de freno delanteras Kia Rio (2017-2023)","i":"freno-disco-taller.webp","m":"Frenos","p":[],"v":120,"c":[["Kia","Rio",2017,2023]]},"pastillas-del-picanto-2011":{"n":"Pastillas de freno delanteras Kia Picanto (2011-2017)","i":"freno-mordaza-llanta.webp","m":"Frenos","p":[],"v":95,"c":[["Kia","Picanto",2011,2017]]},"pastillas-del-sentra-2013":{"n":"Pastillas de freno delanteras Nissan Sentra (2013-2019)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":130,"c":[["Nissan","Sentra",2013,2019]]},"pastillas-del-swift-2018":{"n":"Pastillas de freno delanteras Suzuki Swift (2018-2024)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":110,"c":[["Suzuki","Swift",2018,2024],["Maruti Suzuki","Swift",2018,2024]]},"discos-del-corolla-2014":{"n":"Par de discos de freno delanteros Toyota Corolla (2014-2019)","i":"freno-mordaza-disco.webp","m":"Frenos","p":[],"v":290,"c":[["Toyota","Corolla",2014,2019]]},"discos-del-accent-2011":{"n":"Par de discos de freno delanteros Hyundai Accent (2011-2017)","i":"freno-mordaza-disco.webp","m":"Frenos","p":[],"v":260,"c":[["Hyundai","Accent",2011,2017]]},"discos-del-frontier-2015":{"n":"Par de discos de freno delanteros Nissan Frontier NP300 (2015-2024)","i":"freno-disco-ventilado.webp","m":"Frenos","p":[],"v":380,"c":[["Nissan","Frontier (NP300)",2015,2024]]},"zapatas-yaris-2006":{"n":"Zapatas de freno traseras Toyota Yaris (2006-2013)","i":"taller-rueda-trasera.webp","m":"Frenos","p":[],"v":95,"c":[["Toyota","Yaris",2006,2013]]},"zapatas-sail-2011":{"n":"Zapatas de freno traseras Chevrolet Sail (2011-2021)","i":"taller-revision.webp","m":"Frenos","p":[],"v":90,"c":[["Chevrolet","Sail",2011,2021]]},"zapatas-n300-2012":{"n":"Zapatas de freno traseras Chevrolet N300 (2012-2023)","i":"freno-disco-taller.webp","m":"Frenos","p":[],"v":85,"c":[["Chevrolet","N300",2012,2023]]},"bomba-freno-hilux-2005":{"n":"Bomba de freno Toyota Hilux (2005-2015)","i":"freno-bomba.webp","m":"Frenos","p":[],"v":320,"c":[["Toyota","Hilux",2005,2015]]},"liquido-dot4":{"n":"Líquido de frenos DOT 4 (1 L)","i":"taller-manos.webp","m":"Frenos","p":[],"v":38},"kit-embrague-yaris-2006":{"n":"Kit de embrague Toyota Yaris (2006-2013)","i":"embrague-volante.webp","m":"Embrague","p":[],"v":520,"c":[["Toyota","Yaris",2006,2013]]},"kit-embrague-hilux-2005":{"n":"Kit de embrague Toyota Hilux (2005-2015)","i":"embrague-palanca.webp","m":"Embrague","p":[],"v":980,"c":[["Toyota","Hilux",2005,2015]]},"kit-embrague-accent-2011":{"n":"Kit de embrague Hyundai Accent (2011-2017)","i":"embrague-disco.webp","m":"Embrague","p":[],"v":560,"c":[["Hyundai","Accent",2011,2017]]},"bomba-embrague-accent-2011":{"n":"Bomba de embrague Hyundai Accent (2011-2017)","i":"freno-bomba.webp","m":"Embrague","p":[],"v":180,"c":[["Hyundai","Accent",2011,2017]]},"bomba-embrague-hilux-2005":{"n":"Bomba de embrague Toyota Hilux (2005-2015)","i":"embrague-bomba.webp","m":"Embrague","p":[],"v":210,"c":[["Toyota","Hilux",2005,2015]]},"kit-embrague-n300-2012":{"n":"Kit de embrague Chevrolet N300 (2012-2023)","i":"embrague-volante.webp","m":"Embrague","p":[],"v":450,"c":[["Chevrolet","N300",2012,2023]]},"cambio-pastillas":{"n":"Cambio de pastillas (por eje)","i":"taller-cambio-pastillas.webp","m":"Mano de obra","p":[],"v":50},"rectificado-discos":{"n":"Rectificado de discos (par)","i":"freno-disco-gastado.webp","m":"Mano de obra","p":[],"v":70},"cambio-embrague":{"n":"Cambio de embrague (mano de obra)","i":"embrague-palanca.webp","m":"Mano de obra","p":[],"v":280},"purgado-frenos":{"n":"Purgado del sistema de frenos","i":"taller-purgado.webp","m":"Mano de obra","p":[],"v":60},"revision-frenos-embrague":{"n":"Revisión de frenos y embrague","i":"taller-revision.webp","m":"Mano de obra","p":[],"v":30}},"vehiculos":{"marcas":[["Audi",["A1","A3","A4","A5","A6","Q2","Q3","Q5","Q7"]],["BAIC",["X7","X35","X55"]],["BMW",["Serie 1","Serie 2"]],["Changan",["Alsvin","CS15","CS35 Plus","CS55 Plus","CS75 Plus","DS5","Grand Van Turismo","Honor S","Hunter","Mini Van","Supervan","UNI-K","UNI-T"]],["Chery",["Arrizo 5","Fulwin","Omoda 5","QQ","Tiggo 2 Pro","Tiggo 4 Pro","Tiggo 5 Pro","Tiggo 8 Pro"]],["Chevrolet",["Camaro","Captiva","Colorado","Cruze","Groove","N300","N400","Onix","Sail","Sonic","Spark","Tahoe","Tracker"]],["Citroën",["Ami","C3","C3 Aircross","C4","C4 Cactus","C5 Aircross","Jumper","Jumpy"]],["CUPRA",["León"]],["Daihatsu",["Terios","Xenia"]],["Datsun",["120Y","240Z","510","Bluebird","Go","Go+","Mi-Do","On-Do","Redi-Go","Sunny"]],["Dodge",["Caravan","Challenger","Durango","Ram"]],["Dongfeng",["Captain","EX1 PRI","Glory 500","Glory 560","Glory 580","M3","RICH","S50","S500","SX5","SX6","Yixuan"]],["FAW",[]],["Fiat",["500","Cronos","Fiorino","Tipo"]],["Ford",["Bronco","Edge","Escape","Expedition","Explorer","F-150","Fiesta","Focus","Ranger","Territory"]],["Geely",["Coolray","GX3 Pro","Okavango"]],["Great Wall (GWM)",["Haval Dargo","Haval H6","Haval Jolion","Poer","Wingle 5","Wingle 7"]],["Honda",["Accord","City","Civic","CR-V","HR-V","Odyssey","Pilot","WR-V"]],["Hyundai",["Accent","County","Creta","Elantra","EX6","Grand i10","H100","HD36","i20","i30","Santa Fe","Solati","Staria","Tucson","Venue"]],["Isuzu",[]],["Iveco",["Daily"]],["JAC Motors",["JS2","JS3","JS4","JS6","Refine","S2","S3","S4","Sunray","T8","X200","X300"]],["Jeep",["Avenger","Cherokee","Commander","Compass","Gladiator","Grand Cherokee","Liberty","Patriot","Renegade","Wrangler"]],["Kia",["Carens","Carnival","Cerato","Cross","K3","Picanto","Rio","Seltos","Soluto","Sorento","Sportage"]],["Land Rover",["Defender","Discovery","Discovery Sport","Freelander","Range Rover Classic"]],["Lexus",["ES","GX","IS","LC","LS","LX","NX","RX","RZ","UX"]],["Mahindra",["KUV100","Pik-Up","Scorpio"]],["Maruti Suzuki",["Alto","Baleno","Celerio","Ertiga","Grand Vitara","Ignis","S-Presso","Swift","Vitara"]],["Mazda",["All-New BT-50","CX-5","CX-50","CX-60","CX-90","Mazda3","MX-5 Miata","Pick Up"]],["Mercedes-Benz",["Sprinter"]],["MG",["Cyberster","MG3","MG5"]],["MINI",["Cooper"]],["Mitsubishi",["ASX","Delica","Eclipse Cross","L200 (Triton)","Lancer","Mirage","Montero Sport","Outlander","Xpander"]],["Nissan",["Altima","Frontier (NP300)","Kicks","March","Pathfinder","Qashqai","Sentra","Versa","X-Trail"]],["Peugeot",["208","308","508"]],["RAM",["700","1000","ProMaster","ProMaster City"]],["Renault",["Captur","Duster","Koleos","Logan","Sandero","Stepway"]],["SsangYong (KG Mobility)",["Korando","Kyron","Rexton","Rodius","Stavic","Tivoli"]],["Subaru",["Crosstrek (XV)","Evoltis (Ascent)","Forester","Impreza","Legacy","Outback","WRX"]],["Suzuki",["Alto","Baleno","Celerio","Dzire","Grand Vitara","Jimny","S-Cross","S-Presso","Swift","Vitara"]],["Toyota",["Camry","Corolla","Corolla Cross","Fortuner","Hilux","Land Cruiser","Prius","Raize","RAV4","Yaris"]],["Volvo",[]]]},"total":true,"alt":"Foto de referencia: ","lugarMsg":"Carro","lugarReq":true,"lugarError":"Escriba la marca, el modelo y el año de su carro: así le confirmamos el repuesto exacto."}</script>
+<script type="application/json" id="datos-tienda">{"slug":"frenos-edgar-7y5xj","whatsapp":"51974201038","saludo":"Hola Frenos Edgar, vi su página web y ","porPagina":24,"encabezado":"Hola Frenos Edgar, vi su página web y quisiera hacer este pedido:","productos":{"zapatas-de-freno":{"n":"Zapatas de freno","i":"zapatas.webp","m":"Frenos","p":[]},"discos-de-freno":{"n":"Discos de freno","i":"freno-disco-ventilado.webp","m":"Frenos","p":[]},"liquido-de-freno":{"n":"Líquido de freno","i":"freno-disco-taller.webp","m":"Frenos","p":[]},"disco-de-embrague":{"n":"Disco de embrague","i":"embrague-disco.webp","m":"Embrague","p":[]},"bomba-de-embrague":{"n":"Bomba de embrague","i":"embrague-bomba.webp","m":"Embrague","p":[]},"cable-de-embrague":{"n":"Cable de embrague","i":"cable-embrague.webp","m":"Embrague","p":[]},"filtro-de-aceite":{"n":"Filtro de aceite","i":"filtro-aceite.webp","m":"Filtros","p":[]},"filtro-de-aire":{"n":"Filtro de aire","i":"filtro-aire.webp","m":"Filtros","p":[]},"pastillas-delanteras-audi-a1-7635":{"n":"Pastillas de freno delanteras Audi A1 (2011-2018)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":99,"c":[["Audi","A1",2011,2018]]},"pastillas-traseras-audi-a1-7335":{"n":"Pastillas de freno traseras Audi A1 (2011-2017)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":99,"c":[["Audi","A1",2011,2017]]},"pastillas-delanteras-audi-a3-7635":{"n":"Pastillas de freno delanteras Audi A3 (2000-2005)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2000,2005]]},"pastillas-delanteras-audi-a3-7709":{"n":"Pastillas de freno delanteras Audi A3 (2001-2004)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2001,2004]]},"pastillas-delanteras-audi-a3-8212":{"n":"Pastillas de freno delanteras Audi A3 (2004-2013)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2004,2013]]},"pastillas-delanteras-audi-a3-8989":{"n":"Pastillas de freno delanteras Audi A3 (2014-2018)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2014,2018]]},"pastillas-delanteras-audi-a3-9193":{"n":"Pastillas de freno delanteras Audi A3 (2017)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2017,2017]]},"pastillas-delanteras-audi-a3-8849":{"n":"Pastillas de freno delanteras Audi A3 (2020-2023)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2020,2023]]},"pastillas-traseras-audi-a3-7335":{"n":"Pastillas de freno traseras Audi A3 (2000-2005)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2000,2005]]},"pastillas-traseras-audi-a3-8213":{"n":"Pastillas de freno traseras Audi A3 (2004-2011)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2004,2011]]},"pastillas-traseras-audi-a3-8656":{"n":"Pastillas de freno traseras Audi A3 (2011-2013)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2011,2013]]},"pastillas-traseras-audi-a3-8990":{"n":"Pastillas de freno traseras Audi A3 (2014-2018)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":112,"c":[["Audi","A3",2014,2018]]},"pastillas-delanteras-audi-a4-7710":{"n":"Pastillas de freno delanteras Audi A4 (1998-2001)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":98,"c":[["Audi","A4",1998,2001]]},"pastillas-delanteras-audi-a4-7715":{"n":"Pastillas de freno delanteras Audi A4 (2000-2006)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":98,"c":[["Audi","A4",2000,2006]]},"pastillas-delanteras-audi-a4-7796":{"n":"Pastillas de freno delanteras Audi A4 (2005-2009)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":98,"c":[["Audi","A4",2005,2009]]},"pastillas-delanteras-audi-a4-7725":{"n":"Pastillas de freno delanteras Audi A4 (2006)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":98,"c":[["Audi","A4",2006,2006]]},"pastillas-traseras-audi-a4-7234":{"n":"Pastillas de freno traseras Audi A4 (1997-2006)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":98,"c":[["Audi","A4",1997,2006]]},"pastillas-traseras-audi-a4-7144":{"n":"Pastillas de freno traseras Audi A4 (1998-2001)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":98,"c":[["Audi","A4",1998,2001]]},"pastillas-traseras-audi-a4-7335":{"n":"Pastillas de freno traseras Audi A4 (1999-2007)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":98,"c":[["Audi","A4",1999,2007]]},"pastillas-delanteras-audi-a5-8434":{"n":"Pastillas de freno delanteras Audi A5 (2008-2017)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":127,"c":[["Audi","A5",2008,2017]]},"pastillas-traseras-audi-a5-8434":{"n":"Pastillas de freno traseras Audi A5 (2008-2017)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":127,"c":[["Audi","A5",2008,2017]]},"pastillas-delanteras-audi-a6-7710":{"n":"Pastillas de freno delanteras Audi A6 (2000-2003)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",2000,2003]]},"pastillas-delanteras-audi-a6-7715":{"n":"Pastillas de freno delanteras Audi A6 (2000-2004)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",2000,2004]]},"pastillas-delanteras-audi-a6-7796":{"n":"Pastillas de freno delanteras Audi A6 (2000-2011)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",2000,2011]]},"pastillas-delanteras-audi-a6-7725":{"n":"Pastillas de freno delanteras Audi A6 (2004-2005)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",2004,2005]]},"pastillas-delanteras-audi-a6-8434":{"n":"Pastillas de freno delanteras Audi A6 (2013-2015)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",2013,2015]]},"pastillas-delanteras-audi-a6-8891":{"n":"Pastillas de freno delanteras Audi A6 (2016-2017)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",2016,2017]]},"pastillas-traseras-audi-a6-7144":{"n":"Pastillas de freno traseras Audi A6 (1995-2011)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",1995,2011]]},"pastillas-traseras-audi-a6-7234":{"n":"Pastillas de freno traseras Audi A6 (1997-2005)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",1997,2005]]},"pastillas-traseras-audi-a6-7335":{"n":"Pastillas de freno traseras Audi A6 (1998-2005, 2013-2017)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",1998,2005],["Audi","A6",2013,2017]]},"pastillas-traseras-audi-a6-8213":{"n":"Pastillas de freno traseras Audi A6 (2003, 2005-2010)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",2003,2003],["Audi","A6",2005,2010]]},"pastillas-traseras-audi-a6-7921":{"n":"Pastillas de freno traseras Audi A6 (2005-2011)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":105,"c":[["Audi","A6",2005,2011]]},"pastillas-delanteras-audi-q2-8989":{"n":"Pastillas de freno delanteras Audi Q2 (2018)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":134,"c":[["Audi","Q2",2018,2018]]},"pastillas-traseras-audi-q2-8990":{"n":"Pastillas de freno traseras Audi Q2 (2018)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":134,"c":[["Audi","Q2",2018,2018]]},"pastillas-delanteras-audi-q3-8486":{"n":"Pastillas de freno delanteras Audi Q3 (2015-2017)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":99,"c":[["Audi","Q3",2015,2017]]},"pastillas-delanteras-audi-q3-8849":{"n":"Pastillas de freno delanteras Audi Q3 (2019-2023)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":99,"c":[["Audi","Q3",2019,2023]]},"pastillas-delanteras-audi-q5-8434":{"n":"Pastillas de freno delanteras Audi Q5 (2009-2017)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":145,"c":[["Audi","Q5",2009,2017]]},"pastillas-delanteras-audi-q5-8891":{"n":"Pastillas de freno delanteras Audi Q5 (2013-2017)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":145,"c":[["Audi","Q5",2013,2017]]},"pastillas-traseras-audi-q5-8494":{"n":"Pastillas de freno traseras Audi Q5 (2009-2017)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":145,"c":[["Audi","Q5",2009,2017]]},"pastillas-delanteras-audi-q7-7878":{"n":"Pastillas de freno delanteras Audi Q7 (2007-2015)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":137,"c":[["Audi","Q7",2007,2015]]},"pastillas-delanteras-audi-q7-8366":{"n":"Pastillas de freno delanteras Audi Q7 (2007-2015)","i":"freno-pastillas.webp","m":"Frenos","p":[],"v":137,"c":[["Audi","Q7",2007,2015]]},"pastillas-delanteras-audi-q7-9122":{"n":"Pastillas de freno delanteras Audi Q7 (2020-2021)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":137,"c":[["Audi","Q7",2020,2021]]},"pastillas-traseras-audi-q7-7908":{"n":"Pastillas de freno traseras Audi Q7 (2007-2015)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"v":137,"c":[["Audi","Q7",2007,2015]]},"pastillas-delanteras-changan-ds5-8979":{"n":"Pastillas de freno delanteras Changan DS5 (2014)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Changan","DS5",2014,2014]]},"pastillas-delanteras-changan-grand-van-turismo-7365":{"n":"Pastillas de freno delanteras Changan Grand Van Turismo (1995-1999, 2019)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"c":[["Changan","Grand Van Turismo",1995,1999],["Changan","Grand Van Turismo",2019,2019]]},"pastillas-delanteras-changan-honor-s-8671":{"n":"Pastillas de freno delanteras Changan Honor S (2017)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Changan","Honor S",2017,2017]]},"pastillas-delanteras-changan-mini-van-7546":{"n":"Pastillas de freno delanteras Changan Mini Van (1995-2000)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"c":[["Changan","Mini Van",1995,2000]]},"pastillas-delanteras-changan-mini-van-7365":{"n":"Pastillas de freno delanteras Changan Mini Van (2012-2015)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Changan","Mini Van",2012,2015]]},"pastillas-delanteras-changan-supervan-7365":{"n":"Pastillas de freno delanteras Changan Supervan (1995-1999)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"c":[["Changan","Supervan",1995,1999]]},"pastillas-delanteras-chery-qq-8433":{"n":"Pastillas de freno delanteras Chery QQ (2012-2013)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Chery","QQ",2012,2013]]},"pastillas-delanteras-chery-tiggo-2-8903":{"n":"Pastillas de freno delanteras Chery Tiggo 2 (2016-2022)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"c":[["Chery","Tiggo 2",2016,2022]]},"pastillas-traseras-chery-tiggo-2-7955":{"n":"Pastillas de freno traseras Chery Tiggo 2 (2016-2022)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Chery","Tiggo 2",2016,2022]]},"pastillas-delanteras-chevrolet-onix-9611":{"n":"Pastillas de freno delanteras Chevrolet Onix (2019)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Chevrolet","Onix",2019,2019]]},"pastillas-delanteras-chevrolet-sail-8780":{"n":"Pastillas de freno delanteras Chevrolet Sail (2008-2014)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"c":[["Chevrolet","Sail",2008,2014]]},"pastillas-delanteras-chevrolet-sail-9167":{"n":"Pastillas de freno delanteras Chevrolet Sail (2014-2018)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Chevrolet","Sail",2014,2018]]},"pastillas-delanteras-chevrolet-sail-8888":{"n":"Pastillas de freno delanteras Chevrolet Sail (2015)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"c":[["Chevrolet","Sail",2015,2015]]},"pastillas-delanteras-chevrolet-tracker-7305":{"n":"Pastillas de freno delanteras Chevrolet Tracker (1989-1998)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Chevrolet","Tracker",1989,1998]]},"pastillas-delanteras-chevrolet-tracker-7435":{"n":"Pastillas de freno delanteras Chevrolet Tracker (1998-2014)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"c":[["Chevrolet","Tracker",1998,2014]]},"pastillas-delanteras-chevrolet-tracker-7483":{"n":"Pastillas de freno delanteras Chevrolet Tracker (1998-2014)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Chevrolet","Tracker",1998,2014]]},"pastillas-delanteras-chevrolet-tracker-7947":{"n":"Pastillas de freno delanteras Chevrolet Tracker (1998-2014)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"c":[["Chevrolet","Tracker",1998,2014]]},"pastillas-delanteras-chevrolet-tracker-7680":{"n":"Pastillas de freno delanteras Chevrolet Tracker (1999-2004)","i":"freno-pastillas.webp","m":"Frenos","p":[],"c":[["Chevrolet","Tracker",1999,2004]]},"pastillas-delanteras-chevrolet-tracker-7559":{"n":"Pastillas de freno delanteras Chevrolet Tracker (2005-2006)","i":"freno-pastillas-traseras.webp","m":"Frenos","p":[],"c":[["Chevrolet","Tracker",2005,2006]]},"cambio-de-pastillas":{"n":"Cambio de pastillas","i":"taller-cambio-pastillas.webp","m":"Mano de obra","p":[]},"cambio-de-zapatas":{"n":"Cambio de zapatas","i":"taller-rueda-trasera.webp","m":"Mano de obra","p":[]},"rectificado-de-discos":{"n":"Rectificado de discos","i":"freno-disco-gastado.webp","m":"Mano de obra","p":[]},"cambio-de-embrague":{"n":"Cambio de embrague","i":"embrague-volante.webp","m":"Mano de obra","p":[]},"purgado-de-frenos":{"n":"Purgado de frenos","i":"taller-purgado.webp","m":"Mano de obra","p":[]},"revision-de-frenos":{"n":"Revisión de frenos","i":"taller-revision.webp","m":"Mano de obra","p":[]}},"vehiculos":{"marcas":[["Audi",["A1","A3","A4","A5","A6","Q2","Q3","Q5","Q7"]],["BAIC",["X7","X35","X55"]],["BMW",["Serie 1","Serie 2"]],["Changan",["Alsvin","CS15","CS35 Plus","CS55 Plus","CS75 Plus","DS5","Grand Van Turismo","Honor S","Hunter","Mini Van","Supervan","UNI-K","UNI-T"]],["Chery",["Arrizo 5","Fulwin","Omoda 5","QQ","Tiggo 2","Tiggo 4 Pro","Tiggo 5 Pro","Tiggo 8 Pro"]],["Chevrolet",["Camaro","Captiva","Colorado","Cruze","Groove","N300","N400","Onix","Sail","Sonic","Spark","Tahoe","Tracker"]],["Citroën",["Ami","C3","C3 Aircross","C4","C4 Cactus","C5 Aircross","Jumper","Jumpy"]],["CUPRA",["León"]],["Daihatsu",["Terios","Xenia"]],["Datsun",["120Y","240Z","510","Bluebird","Go","Go+","Mi-Do","On-Do","Redi-Go","Sunny"]],["Dodge",["Caravan","Challenger","Durango","Ram"]],["Dongfeng",["Captain","EX1 PRI","Glory 500","Glory 560","Glory 580","M3","RICH","S50","S500","SX5","SX6","Yixuan"]],["FAW",[]],["Fiat",["500","Cronos","Fiorino","Tipo"]],["Ford",["Bronco","Edge","Escape","Expedition","Explorer","F-150","Fiesta","Focus","Ranger","Territory"]],["Geely",["Coolray","GX3 Pro","Okavango"]],["Great Wall (GWM)",["Haval Dargo","Haval H6","Haval Jolion","Poer","Wingle 5","Wingle 7"]],["Honda",["Accord","City","Civic","CR-V","HR-V","Odyssey","Pilot","WR-V"]],["Hyundai",["Accent","County","Creta","Elantra","EX6","Grand i10","H100","HD36","i20","i30","Santa Fe","Solati","Staria","Tucson","Venue"]],["Isuzu",[]],["Iveco",["Daily"]],["JAC Motors",["JS2","JS3","JS4","JS6","Refine","S2","S3","S4","Sunray","T8","X200","X300"]],["Jeep",["Avenger","Cherokee","Commander","Compass","Gladiator","Grand Cherokee","Liberty","Patriot","Renegade","Wrangler"]],["Kia",["Carens","Carnival","Cerato","Cross","K3","Picanto","Rio","Seltos","Soluto","Sorento","Sportage"]],["Land Rover",["Defender","Discovery","Discovery Sport","Freelander","Range Rover Classic"]],["Lexus",["ES","GX","IS","LC","LS","LX","NX","RX","RZ","UX"]],["Mahindra",["KUV100","Pik-Up","Scorpio"]],["Maruti Suzuki",["Alto","Baleno","Celerio","Ertiga","Grand Vitara","Ignis","S-Presso","Swift","Vitara"]],["Mazda",["All-New BT-50","CX-5","CX-50","CX-60","CX-90","Mazda3","MX-5 Miata","Pick Up"]],["Mercedes-Benz",["Sprinter"]],["MG",["Cyberster","MG3","MG5"]],["MINI",["Cooper"]],["Mitsubishi",["ASX","Delica","Eclipse Cross","L200 (Triton)","Lancer","Mirage","Montero Sport","Outlander","Xpander"]],["Nissan",["Altima","Frontier (NP300)","Kicks","March","Pathfinder","Qashqai","Sentra","Versa","X-Trail"]],["Peugeot",["208","308","508"]],["RAM",["700","1000","ProMaster","ProMaster City"]],["Renault",["Captur","Duster","Koleos","Logan","Sandero","Stepway"]],["SsangYong (KG Mobility)",["Korando","Kyron","Rexton","Rodius","Stavic","Tivoli"]],["Subaru",["Crosstrek (XV)","Evoltis (Ascent)","Forester","Impreza","Legacy","Outback","WRX"]],["Suzuki",["Alto","Baleno","Celerio","Dzire","Grand Vitara","Jimny","S-Cross","S-Presso","Swift","Vitara"]],["Toyota",["Camry","Corolla","Corolla Cross","Fortuner","Hilux","Land Cruiser","Prius","Raize","RAV4","Yaris"]],["Volvo",[]]],"todos":"que le cotizamos para su carro"},"total":true,"alt":"Foto de referencia: ","lugarMsg":"Carro","lugarReq":true,"lugarError":"Escriba la marca, el modelo y el año de su carro: así le confirmamos el repuesto exacto."}</script>
 </body>
 </html>
