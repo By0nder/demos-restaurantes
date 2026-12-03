@@ -1,0 +1,17 @@
+{
+  "name": "Serapio Torocahua · Estudio contable",
+  "short_name": "Torocahua",
+  "description": "Sistema del estudio: cronograma de SUNAT, buzón SOL, firma y honorarios de todas sus empresas.",
+  "lang": "es-PE",
+  "start_url": "./#/hoy",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0D1230",
+  "theme_color": "#0D1230",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
