@@ -1,10 +1,10 @@
 /* Sistema del estudio Serapio Torocahua — demo (2-dic-2026, Kallari).
-   Misma identidad que su página: azul de sello, papel de libro contable, Bodoni para los números grandes,
-   Schibsted Grotesk para trabajar y la firma de tinta azul como gesto de aprobación. */
+   Misma identidad que su página: azul de sello y papel de libro contable; toda la letra en Arial Narrow (pedido del CPC,
+   2-dic) y la firma de tinta azul como gesto de aprobación. */
 
-@font-face { font-family: "Bodoni K"; src: url(fuentes/bodoni.woff2) format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Bodoni K"; src: url(fuentes/bodoni-italica.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Schibsted K"; src: url(fuentes/schibsted.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+/* Arial Narrow (pedido del CPC, 2-dic): la real si el equipo la tiene; si no (tablets y celulares), Archivo Narrow, libre y muy parecida. */
+@font-face { font-family: "Narrow K"; src: local("Arial Narrow"), local("ArialNarrow"), url(fuentes/archivo-narrow-400.woff2) format("woff2"); font-weight: 100 549; font-style: normal; font-display: swap; }
+@font-face { font-family: "Narrow K"; src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), url(fuentes/archivo-narrow-700.woff2) format("woff2"); font-weight: 550 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Firma K"; src: url(fuentes/firma.woff2) format("woff2"); font-display: swap; }
 
 :root {
@@ -32,8 +32,8 @@
   --boligrafo: #1F3AA8;
   --sombra: 0 1px 2px rgba(19, 24, 56, .06), 0 6px 18px -8px rgba(19, 24, 56, .14);
   --sombra-alta: 0 24px 60px -20px rgba(13, 18, 48, .45);
-  --display: "Bodoni K", "Bodoni 72", Didot, Georgia, serif;
-  --texto: "Schibsted K", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Narrow K", "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", Arial, sans-serif;
+  --texto: "Narrow K", "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", Arial, sans-serif;
   --firma: "Firma K", "Snell Roundhand", cursive;
   --radio: 14px;
   --riel: 0px;
@@ -78,7 +78,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--texto); font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--texto); font-size: 17px; line-height: 1.42; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -536,3 +536,14 @@ a.kpi, a.chip, a.fila, .fila__n { text-decoration: none; }
 @media (min-width: 1100px) { .dos-col { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
 .dos-col > *, .bloques > *, .kpis > *, .resumen-cobro > *, .maestro > * { min-width: 0; }
 @media (max-width: 1099px) { .cols { align-items: start; } }
+
+/* Con Arial Narrow los títulos van en negrita y sin apretar las letras */
+.h1, .h2, .ficha__razon, .hoja__cab h2, .tope__nombre, .riel__nombre, .col__dia, .kpi__n, .cuenta__n, .grande, .dia__n, .fecha-cubo b, .plazo b, .cal-dia h3, .cuentas tr.total td:last-child, .portal-cab b, .monograma { font-weight: 700; letter-spacing: -.005em; }
+/* La letra angosta pide un punto más en los textos chicos */
+.kpi__t, .col__grupo, .fila__d, .noti__emp, .sub, .ficha__datos, .feed__t .nota, .items__t { font-size: max(1em, 14.5px); }
+.nota { font-size: 14.5px; }
+.etq { font-size: 12.5px; }
+.chip__e, .col__grupo small, .fila__vence, .col__sem { font-size: 13px; }
+.kpi__cab, .estado { font-size: 14px; }
+.pestana, .riel__item, .riel__btn { font-size: 12.5px; }
+@media (min-width: 1280px) { .riel__item, .riel__btn { font-size: 16px; } }

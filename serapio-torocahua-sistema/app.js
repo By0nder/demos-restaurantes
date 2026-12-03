@@ -143,10 +143,10 @@
       `<feColorMatrix in="r" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>` +
       `<path id="${id}-a1" d="M 30 100 A 70 70 0 0 1 170 100"/><path id="${id}-a2" d="M 31 100 A 69 69 0 0 0 169 100"/></defs>` +
       `<g filter="url(#${id}-t)" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="94" stroke-width="4"/><circle cx="100" cy="100" r="86" stroke-width="1.6"/><circle cx="100" cy="100" r="54" stroke-width="1.6"/>` +
-      `<g fill="currentColor" stroke="none" font-family="Schibsted K, Arial, sans-serif" font-weight="700" letter-spacing="2.4">` +
+      `<g fill="currentColor" stroke="none" font-family="Narrow K, Arial Narrow, Arial, sans-serif" font-weight="700" letter-spacing="2.4">` +
       `<text font-size="14.5" text-anchor="middle"><textPath href="#${id}-a1" startOffset="50%">${esc(s.arriba.toUpperCase())}</textPath></text>` +
       `<text font-size="9.6" letter-spacing="1.1" text-anchor="middle"><textPath href="#${id}-a2" startOffset="50%">${esc(s.abajo.toUpperCase())}</textPath></text>` +
-      `<text x="100" y="109" text-anchor="middle" font-family="Bodoni K, Didot, Georgia, serif" font-size="40" font-weight="800" letter-spacing="1">${esc(s.centro)}</text>` +
+      `<text x="100" y="109" text-anchor="middle" font-family="Narrow K, Arial Narrow, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="1">${esc(s.centro)}</text>` +
       `<text x="100" y="130" text-anchor="middle" font-size="9.5" letter-spacing="1.6">${esc(s.pie.toUpperCase())}</text>` +
       `<circle cx="22" cy="100" r="3"/><circle cx="178" cy="100" r="3"/></g></g></svg>`;
   }
