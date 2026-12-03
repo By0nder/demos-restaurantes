@@ -17,7 +17,7 @@
   --hoja2: #F6F3EA;
   --tinta: #131838;
   --tinta2: #474C68;
-  --tinta3: #6E7390;
+  --tinta3: #5F6481;
   --linea: rgba(19, 24, 56, .11);
   --linea2: rgba(19, 24, 56, .2);
   --rojo: #C12E1F;
@@ -547,3 +547,14 @@ a.kpi, a.chip, a.fila, .fila__n { text-decoration: none; }
 .kpi__cab, .estado { font-size: 14px; }
 .pestana, .riel__item, .riel__btn { font-size: 12.5px; }
 @media (min-width: 1280px) { .riel__item, .riel__btn { font-size: 16px; } }
+
+/* Revisión crítica del 2-dic: contraste y toques de 44 px */
+.btn-wa { background: #157A42; }
+.btn-chico { min-height: 44px; }
+.filtro { min-height: 44px; }
+.vistas button { min-height: 44px; }
+.interruptor { box-sizing: content-box; border: 6px solid transparent; background-clip: padding-box; margin: -6px; }
+.punto { background: #C12E1F; }
+:root[data-tema="oscuro"] .av { color: #0B0F27; }
+:root[data-tema="oscuro"] .burbuja__de { color: #7FE0B0; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .av { color: #0B0F27; } :root:not([data-tema="claro"]) .burbuja__de { color: #7FE0B0; } }

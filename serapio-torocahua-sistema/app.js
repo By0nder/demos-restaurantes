@@ -10,8 +10,8 @@
   const ico = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const nf = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 0 });
   const nf2 = new Intl.NumberFormat('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const soles = (n) => 'S/ ' + nf.format(Math.round(n));
-  const soles2 = (n) => 'S/ ' + nf2.format(n);
+  const soles = (n) => 'S/ ' + nf.format(Math.round(n));
+  const soles2 = (n) => 'S/ ' + nf2.format(n);
 
   /* Ajustes tributarios de la demo (verificados el 2-dic-2026; ver negocio/clientes/tio-contador/investigacion-2026-12-02.md). */
   const T = {
@@ -59,10 +59,13 @@
   const PERIODOS = Object.keys(D.cronograma).sort();
   let PER = PERIODOS.find((p) => D.cronograma[p][6] >= HOY);
   let FIJA = false;
-  if (!PER || HOY < '2026-11-25') { HOY = '2026-12-02'; PER = '2026-11'; FIJA = true; }
+  if (!PER || HOY < '2026-11-25') { HOY = '2026-12-14'; PER = '2026-11'; FIJA = true; }
   const VENC = D.cronograma[PER];
   const MES_VENC = VENC[0].slice(0, 7);
-  const BASE = sumar(MES_VENC + '-01', 1);
+  // El preliminar del RCE recién se genera desde el día 8 del mes siguiente (RS 040-2022, art. 8-A.2.1) y sin RCE no hay
+  // 621: antes de eso nada puede estar listo. Por eso la demo nunca muestra un día anterior al 14 (lunes 14-dic en diciembre).
+  const BASE = MES_VENC + '-14';
+  if (HOY < BASE) { HOY = BASE; FIJA = true; }
   const PER_ANT = PERIODOS[PERIODOS.indexOf(PER) - 1];
 
   /* ───────── Estado de lo que hace el usuario (en su navegador) ───────── */
@@ -79,7 +82,7 @@
   const vence = (e, per = PER) => D.cronograma[per][grupo(e)];
   const habilAntes = (s) => { let d = sumar(s, -1); while (!esHabil(d)) d = sumar(d, -1); return d; };
   const venceSire = (e) => habilAntes(vence(e));
-  const nombreGrupo = (g) => (g === 6 ? 'Buenos contrib.' : 'RUC ' + D.grupos[g]);
+  const nombreGrupo = (g) => (g === 6 ? 'Buenos Contrib.' : 'RUC ' + D.grupos[g]);
   const iniciales = (e) => {
     const p = e.corto.replace(/[&.]/g, ' ').split(/\s+/).filter((w) => w && !/^(la|el|los|las|de|del|y|mi)$/i.test(w));
     return ((p[0] || '')[0] + ((p[1] || p[0] || '')[p[1] ? 0 : 1] || '')).toUpperCase();
@@ -88,6 +91,7 @@
   const trato = (e) => (/^Dra\./.test(e.contacto) ? 'Dra.' : /^Ing\./.test(e.contacto) ? 'Ing.' : /^Arq\./.test(e.contacto) ? 'Arq.' : '');
 
   const recibidoOk = (doc) => D.recibidos.some((r) => r.doc === doc && S.recibidos[r.id] === 'ok');
+  const nombreDoc = (f) => `${f.tipo} ${f.doc}${f.emisor ? ' de ' + f.emisor : ''}`;
   const faltantesDe = (e) => (D.faltantes[e.id] || []).filter((f) => !recibidoOk(f.doc));
   const diferenciasDe = (e) => D.diferencias[e.id] || [];
 
@@ -120,19 +124,25 @@
     if (e.nrus) return { nrus: true, ingresos: e.ventas, compras: e.compras, cuota: e.nrus.cuota, categoria: e.nrus.categoria, total: e.nrus.cuota };
     const exportacion = e.exporta ? r(e.ventas * 0.92) : 0;
     const gravadas = e.ventas - exportacion;
+    // Restaurantes MYPE (Ley 31556): ventas en 154/155 y compras en 156/157, las dos a la tasa especial.
     const tasaV = e.restaurante ? T.igvRestaurante : T.igv;
     const igvV = r(gravadas * tasaV);
-    const igvC = r(e.compras * T.igv);
+    const igvC = r(e.compras * tasaV);
+    const c140 = igvV - igvC;                 // impuesto resultante o saldo a favor
+    const c184 = c140 - e.saldo;              // 184 = 140 − 145
     const perc = e.percepcion ? r(e.compras * (e.id === 'grifo' ? 0.01 : 0.035)) : 0;
-    const neto = igvV - igvC - e.saldo - perc;
-    const igv = Math.max(0, neto);
-    const saldoSig = Math.max(0, -neto);
+    const igv = Math.max(0, c184 - perc);     // 188 cuando hay percepciones (171)
+    const saldoSig = Math.max(0, -c184);
+    const percSig = Math.max(0, perc - Math.max(0, c184));
     const tasaRenta = /MYPE/.test(e.regimen) ? T.rentaMype : /RER/.test(e.regimen) ? T.rer : T.rentaGeneral;
     const renta = r(e.ventas * tasaRenta);
+    const sfe = e.exporta ? saldoSig : 0;     // saldo a favor del exportador: se compensa con la renta (305)
+    const sfeAplicado = Math.min(sfe, renta);
+    const rentaPagar = renta - sfeAplicado;
     const remun = e.trabajadores * T.sueldoPromedio;
     const essalud = r(remun * T.essalud);
     const detra = e.detraccion ? r(e.ventas * 1.18 * 0.6 * e.detraccion.tasa / 100) : 0;
-    return { gravadas, exportacion, tasaV, igvV, igvC, perc, saldo: e.saldo, igv, saldoSig, tasaRenta, renta, remun, essalud, detra, total: igv + renta };
+    return { gravadas, exportacion, tasaV, igvV, igvC, c140, c184, perc, percSig, saldo: e.saldo, igv, saldoSig, sfe, sfeAplicado, tasaRenta, renta, rentaPagar, remun, essalud, detra, total: igv + rentaPagar };
   }
 
   /* ───────── Piezas de dibujo ───────── */
@@ -241,7 +251,7 @@
       </div>
       ${tablero()}
       <div class="dos-col">
-        <section class="tarjeta pad" aria-labelledby="t-dormia"><div class="cab" style="margin-top:0"><div><p class="etq">${ico('auto', 'ico-s')}</p><h2 class="h2" id="t-dormia">Mientras usted dormía</h2></div><a class="btn btn-2 btn-chico" href="#/automatico">Qué hace solo</a></div>${feed()}</section>
+        <section class="tarjeta pad" aria-labelledby="t-dormia"><div class="cab" style="margin-top:0"><div><p class="etq">${ico('auto', 'ico-s')}</p><h2 class="h2" id="t-dormia">Lo que hizo solo desde anoche</h2></div><a class="btn btn-2 btn-chico" href="#/automatico">Qué hace solo</a></div>${feed()}</section>
         ${tarjetaRecibidos()}
       </div>
       <div class="dos-col">
@@ -290,7 +300,7 @@
       const vencida = c.fecha < HOY; const esHoy = c.fecha === HOY;
       const listas = c.emps.filter((e) => paso(e) >= 6).length;
       return `<section class="col${vencida ? ' vencida' : ''}${esHoy ? ' es-hoy' : ''}" id="col-${c.g}" aria-label="Vence el ${larga(c.fecha)}, ${nombreGrupo(c.g)}">
-        <div class="col__cab"><div><div class="col__sem">${DIAS_C[dsem(c.fecha)]}${esHoy ? ' · hoy' : ''}</div><div class="col__dia">${dia(c.fecha)}</div></div><div class="col__grupo">${c.g === 6 ? 'Buenos<br>contribuyentes' : 'RUC ' + D.grupos[c.g]}<small>${listas} de ${c.emps.length} listas</small></div></div>
+        <div class="col__cab"><div><div class="col__sem">${DIAS_C[dsem(c.fecha)]}${esHoy ? ' · hoy' : ''}</div><div class="col__dia">${dia(c.fecha)}</div></div><div class="col__grupo">${c.g === 6 ? 'Buenos<br>Contribuyentes' : 'RUC ' + D.grupos[c.g]}<small>${listas} de ${c.emps.length} listas</small></div></div>
         <div class="col__avance" aria-hidden="true">${c.emps.map((e) => `<i style="--c:${COLOR[estado(e).c]}"></i>`).join('')}</div>
         ${c.emps.map((e) => { const st = estado(e); return `<a class="chip" href="#/empresas/${e.id}" style="--c:${COLOR[st.c]}"><span class="av av-s">${iniciales(e)}</span><span class="chip__t"><span class="chip__n">${esc(e.corto)}</span><span class="chip__e">${st.t}</span></span></a>`; }).join('')}
       </section>`;
@@ -316,7 +326,7 @@
       ['3:05', `Encontró <b>${falt} facturas</b> que están en SUNAT y los clientes no mandaron.`, 'Ya están en la lista de cada empresa.'],
       ['8:00', `Pidió por WhatsApp los documentos que faltan a <b>${pedidas} empresas</b>.`, 'Con la lista exacta, factura por factura.'],
       ['9:12', `Llegaron <b>${D.recibidos.length} comprobantes</b> por WhatsApp y ya los leyó.`, 'Esperan que alguien los revise y registre.'],
-      ['Día 1', `Mandó su honorario de ${MESES[mesI(HOY)]} a las ${EMP.length} empresas: <b>${c.pagadas} ya pagaron</b>.`, 'Con el Yape y la cuenta del estudio.']
+      ['Día 1', `Mandó el cobro del honorario de ${MESES[mesI(HOY)]} a las ${EMP.length} empresas: <b>${c.pagadas} ya pagaron</b>.`, 'Con el Yape y la cuenta del estudio.']
     ];
     return `<ol class="feed">${items.map(([h, t, n]) => `<li><span class="feed__h">${h}</span><span class="feed__t">${t}${n ? `<span class="nota">${esc(n)}</span>` : ''}</span></li>`).join('')}</ol>`;
   }
@@ -334,7 +344,7 @@
   function eventosDelMes(mes) { // mes = 'YYYY-MM'
     const ev = [];
     const per = PERIODOS.find((p) => D.cronograma[p][0].slice(0, 7) === mes);
-    if (per) D.cronograma[per].forEach((f, g) => { const emps = EMP.filter((e) => grupo(e) === g); ev.push({ f, t: `Vence ${nombreGrupo(g)}`, d: `621 y PLAME de ${mesDe(per)} de ${emps.length} ${emps.length === 1 ? 'empresa' : 'empresas'}. El RVIE y el RCE vencen un día hábil antes, el ${corta(habilAntes(f))}.`, c: 'azul', emps, per }); });
+    if (per) D.cronograma[per].forEach((f, g) => { const emps = EMP.filter((e) => grupo(e) === g); ev.push({ f, t: `Vence ${nombreGrupo(g)}`, d: (() => { const n621 = emps.filter((e) => !e.nrus).length; const npl = emps.filter((e) => e.trabajadores > 0).length; const nr = emps.length - n621; return `${n621 ? `621 de ${n621} ${n621 === 1 ? 'empresa' : 'empresas'}` : ''}${npl ? ` y PLAME de ${npl}` : ''}${nr ? `${n621 ? '; ' : ''}cuota del Nuevo RUS de ${nr}` : ''} (${mesDe(per)}).${n621 ? ` El RVIE y el RCE vencen un día hábil antes, el ${corta(habilAntes(f))}.` : ''}`; })(), c: 'azul', emps, per }); });
     const [y, m] = mes.split('-').map(Number);
     const afp = quintoHabil(y, m);
     const conPlanilla = EMP.filter((e) => e.trabajadores > 0).length;
@@ -348,7 +358,7 @@
 
   function mesTrae() {
     const ev = eventosDelMes(MES_VENC).filter((e) => !e.emps && !e.feriado);
-    const venc = `<li><span class="fecha-cubo"><b>${dia(VENC[0])}</b><small>al ${dia(VENC[6])}</small></span><span class="items__t"><b>Declaraciones de ${mesDe(PER)}</b>621 y PLAME de las ${EMP.length} empresas, según el último número del RUC.</span></li>`;
+    const venc = `<li><span class="fecha-cubo"><b>${dia(VENC[0])}</b><small>al ${dia(VENC[6])}</small></span><span class="items__t"><b>Declaraciones de ${mesDe(PER)}</b>621 de ${EMP.filter((e) => !e.nrus).length} empresas, PLAME de ${EMP.filter((e) => e.trabajadores > 0).length} y la cuota del Nuevo RUS de ${EMP.filter((e) => e.nrus).length}, según el último dígito del RUC.</span></li>`;
     const fer = Object.keys(D.feriados).filter((f) => f.slice(0, 7) === MES_VENC).map(dia);
     return `<ul class="mes-trae">${venc}${ev.map((e) => `<li><span class="fecha-cubo${e.c === 'rojo' ? ' rojo' : ''}"><b>${dia(e.f)}</b><small>${DIAS_C[dsem(e.f)]}</small></span><span class="items__t"><b>${esc(e.t)}</b>${esc(e.d)}</span></li>`).join('')}
       ${fer.length ? `<li><span class="fecha-cubo"><b>${fer.length}</b><small>feriados</small></span><span class="items__t"><b>Feriados: ${fer.join(', ').replace(/, (\d+)$/, ' y $1')}</b>El sistema ya los descuenta al calcular los plazos del buzón SOL.</span></li>` : ''}</ul>`;
@@ -362,7 +372,7 @@
     const prox = VENC.find((v) => v >= HOY);
     const t = `<span class="burbuja__de">Sistema del estudio</span>Buenos días, Serapio. Hoy:\n` +
       `• ${porFirmar.length} declaraciones esperan su firma${prox ? ` (la primera vence el ${corta(prox)})` : ''}.\n` +
-      `• ${nuevas.length} notificaciones nuevas en el buzón SOL: ${nuevas.slice(0, 2).map((b) => `${porId[b.emp].corto} (${b.tipo.toLowerCase()})`).join(' y ')}${nuevas.length > 2 ? ' y ' + (nuevas.length - 2) + ' más' : ''}.\n` +
+      `• ${nuevas.length} notificaciones nuevas en el buzón SOL: ${nuevas.slice(0, 2).map((b) => `${porId[b.emp].corto} (${b.tipo.toLowerCase()})`).join(nuevas.length > 2 ? ', ' : ' y ')}${nuevas.length > 2 ? ' y ' + (nuevas.length - 2) + ' más' : ''}.\n` +
       `• ${docs.length} empresas no mandan todo todavía: ya se les pidió.\n` +
       `• Honorarios: ${soles(c.cobrado)} de ${soles(c.total)}.\n\nPara firmar, abra el sistema en su tablet.`;
     return `<p class="burbuja">${t}<time>7:00</time></p><p class="burbuja mia">Gracias. Firmo en la tarde.<time>7:12</time></p>`;
@@ -426,7 +436,7 @@
         e.nrus ? celda('na', '—', 'No aplica: Nuevo RUS') : celda(p > 0 ? 'ok' : 'va', p > 0 ? '✓' : '…', p > 0 ? 'Propuesta descargada' : 'Bajando'),
         e.nrus ? celda('na', '—', 'No aplica') : p > 1 ? celda('ok', '✓', 'Cruce listo') : celda(diferenciasDe(e).length ? 'mal' : 'va', diferenciasDe(e).length || '…', diferenciasDe(e).length + ' diferencias'),
         p > 2 ? celda('ok', '✓', 'Completos') : celda(faltantesDe(e).length ? 'ojo' : 'va', faltantesDe(e).length || '…', faltantesDe(e).length + ' por llegar'),
-        p >= 6 ? celda('ok', '✓', 'Presentada') : p >= 4 ? celda('va', p === 5 ? 'F' : '✎', p === 5 ? 'Firmada' : 'Por firmar') : celda(st.k === 'riesgo' ? 'mal' : '', '·', 'En preparación'),
+        e.nrus ? celda('na', '—', 'No aplica: paga la cuota del Nuevo RUS') : p >= 6 ? celda('ok', '✓', 'Presentada') : p >= 4 ? celda('va', p === 5 ? 'F' : '✎', p === 5 ? 'Firmada' : 'Por firmar') : celda(st.k === 'riesgo' ? 'mal' : '', '·', 'En preparación'),
         e.trabajadores ? (p >= 6 ? celda('ok', '✓', 'Presentada') : celda('', e.trabajadores, e.trabajadores + ' trabajadores')) : celda('na', '—', 'Sin planilla'),
         e.detraccion ? celda('ok', e.detraccion.tasa + '%', 'SPOT ' + e.detraccion.que) : celda('na', '—', 'No aplica'),
         b.length ? celda(b.some((x) => x.plazo) ? 'mal' : 'ojo', b.length, b.length + ' notificaciones') : celda('ok', '✓', 'Sin notificaciones'),
@@ -457,7 +467,7 @@
     return `<article class="ficha">
       <a class="ficha__volver" href="#/empresas">${ico('atras', 'ico-s')} Empresas</a>
       <div class="tarjeta"><div class="ficha__cab"><div><p class="etq">${esc(e.rubro)}</p><h1 class="ficha__razon" style="margin-top:6px">${esc(e.razon)}</h1>
-        <p class="ficha__datos"><span>RUC <b class="ruc">${e.ruc}</b></span><span>621: <b>${corta(v)}</b> (${nombreGrupo(grupo(e))})</span>${e.nrus ? '' : `<span>RVIE y RCE: <b>${corta(venceSire(e))}</b></span>`}<span>${esc(e.contacto)} · ${e.cel}</span></p>
+        <p class="ficha__datos"><span>RUC <b class="ruc">${e.ruc}</b></span><span>${e.nrus ? 'Cuota del Nuevo RUS' : '621'}: <b>${corta(v)}</b> (${nombreGrupo(grupo(e))})</span>${e.nrus ? '' : `<span>RVIE y RCE: <b>${corta(venceSire(e))}</b></span>`}<span>${esc(e.contacto)} · ${e.cel}</span></p>
         <div class="ficha__chips">${chips.join('')}</div></div>
         <div class="ficha__acc"><button class="btn btn-wa btn-chico" type="button" data-acc="wa" data-id="${e.id}">${ico('wa', 'ico-s')} WhatsApp</button><button class="btn btn-3 btn-chico" type="button" data-acc="cliente" data-id="${e.id}">${ico('ojo', 'ico-s')} Lo que ve el cliente</button></div></div>
         <div style="padding:0 18px 18px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 class="h3">Cierre de ${mesDe(PER)}</h2><span class="nota">${p >= 6 ? 'Completo' : dl > 0 ? `Faltan ${dl} ${dl === 1 ? 'día' : 'días'} para el vencimiento` : dl === 0 ? 'Vence hoy' : 'Venció'}</span></div>
@@ -468,9 +478,9 @@
           <p class="nota" style="margin-top:14px">Ventas de los últimos 6 meses</p>${chispa(e.ventasHist, 'var(--azul)')}</section>
         <section class="tarjeta pad"><h2 class="h3">${falt.length || difs.length ? 'Lo que falta para cerrar' : 'Documentos del mes'}</h2>
           ${falt.length || difs.length ? `<ul class="items">${difs.map((d) => `<li style="--c:var(--rojo);--c-f:var(--rojo-f)"><span class="items__ico">${ico('alerta', 'ico-s')}</span><span class="items__t"><b>${d.tipo === 'nohabido' ? 'Proveedor no habido' : d.tipo === 'anulado' ? 'Comprobante dado de baja' : d.tipo === 'fecha' ? 'Fecha de otro periodo' : 'En SUNAT y no en el estudio'}</b>${esc(d.texto)}</span><span class="items__m">${d.monto ? soles(d.monto) : ''}</span></li>`).join('')}
-            ${falt.map((f) => `<li style="--c:var(--ambar);--c-f:var(--ambar-f)"><span class="items__ico">${ico('doc', 'ico-s')}</span><span class="items__t"><b>${esc(f.tipo)} ${esc(f.doc)}</b>${esc(f.emisor)}</span><span class="items__m">${f.monto ? soles2(f.monto) : ''}</span></li>`).join('')}</ul>
-            ${falt.length ? `<button class="btn btn-wa" type="button" data-acc="pedir" data-id="${e.id}" style="margin-top:12px">${ico('wa', 'ico-s')} ${S.pedidos[e.id] ? 'Volver a pedir' : 'Pedir por WhatsApp'}</button>${S.pedidos[e.id] ? `<p class="nota" style="margin-top:8px">Pedido hoy a las ${S.pedidos[e.id]}.</p>` : '<p class="nota" style="margin-top:8px">El sistema ya lo pidió a las 8:00; el siguiente recordatorio sale solo el día 6.</p>'}` : ''}`
-        : `<ul class="items"><li style="--c:var(--verde);--c-f:var(--verde-f)"><span class="items__ico">${ico('check', 'ico-s')}</span><span class="items__t"><b>Todo llegó</b>Facturas de compra y venta cuadradas con la propuesta de SUNAT.</span></li></ul>`}</section>
+            ${falt.map((f) => `<li style="--c:var(--ambar);--c-f:var(--ambar-f)"><span class="items__ico">${ico('doc', 'ico-s')}</span><span class="items__t"><b>${esc(f.tipo)} ${esc(f.doc)}</b>${esc(f.emisor || 'Lo manda el cliente')}</span><span class="items__m">${f.monto ? soles2(f.monto) : ''}</span></li>`).join('')}</ul>
+            ${falt.length ? `<button class="btn btn-wa" type="button" data-acc="pedir" data-id="${e.id}" style="margin-top:12px">${ico('wa', 'ico-s')} ${S.pedidos[e.id] ? 'Volver a pedir' : 'Pedir por WhatsApp'}</button>${S.pedidos[e.id] ? `<p class="nota" style="margin-top:8px">Pedido hoy, ${S.pedidos[e.id]}</p>` : '<p class="nota" style="margin-top:8px">El sistema ya lo pidió esta mañana; el siguiente recordatorio sale solo en 3 días.</p>'}` : ''}`
+        : `<ul class="items"><li style="--c:var(--verde);--c-f:var(--verde-f)"><span class="items__ico">${ico('check', 'ico-s')}</span><span class="items__t"><b>Todo llegó</b>${e.nrus ? 'Boletas y compras del mes completas.' : 'Facturas de compra y venta cuadradas con la propuesta de SUNAT.'}</span></li></ul>`}</section>
         <section class="tarjeta pad"><h2 class="h3">Buzón SOL</h2>${b.length ? `<ul class="items">${b.map((x) => { const hecho = S.buzonHecho[x.id]; return `<li style="--c:${hecho ? 'var(--verde)' : x.plazo ? 'var(--rojo)' : 'var(--gris)'};--c-f:${hecho ? 'var(--verde-f)' : x.plazo ? 'var(--rojo-f)' : 'var(--gris-f)'}"><span class="items__ico">${ico(hecho ? 'check' : 'buzon', 'ico-s')}</span><span class="items__t"><b>${esc(x.tipo)}</b>${esc(x.titulo)}</span><button class="btn btn-2 btn-chico" type="button" data-acc="noti" data-id="${x.id}">Abrir</button></li>`; }).join('')}</ul>` : `<ul class="items"><li style="--c:var(--verde);--c-f:var(--verde-f)"><span class="items__ico">${ico('check', 'ico-s')}</span><span class="items__t"><b>Sin notificaciones</b>Revisado hoy a las 6:00 a. m.</span></li></ul>`}</section>
         <section class="tarjeta pad"><h2 class="h3">Honorario</h2><ul class="items"><li style="--c:${co.estado === 'pagado' ? 'var(--verde)' : co.estado === 'vencido' ? 'var(--rojo)' : 'var(--ambar)'};--c-f:${co.estado === 'pagado' ? 'var(--verde-f)' : co.estado === 'vencido' ? 'var(--rojo-f)' : 'var(--ambar-f)'}"><span class="items__ico">${ico('cobros', 'ico-s')}</span><span class="items__t"><b>${co.estado === 'pagado' ? `Pagado el ${co.dia} de ${MESES[mesI(HOY)]} · ${co.medio}` : co.estado === 'vencido' ? 'Debe noviembre y diciembre' : 'Por cobrar'}</b>${soles(e.honorario)} al mes${co.estado !== 'pagado' ? ' · el recordatorio sale solo el día 5' : ''}</span>${co.estado !== 'pagado' ? `<button class="btn btn-2 btn-chico" type="button" data-acc="pago" data-id="${e.id}">Registrar pago</button>` : ''}</li></ul>
           ${e.obs.length ? `<p class="nota" style="margin-top:10px">${e.obs.map(esc).join(' · ')}</p>` : ''}</section>
@@ -487,7 +497,7 @@
       t = `<b>${e.nrus ? 'Cuota del Nuevo RUS pagada' : 'Presentada'}${pr ? ' · N.° de orden ' + pr.orden : ''}</b>La constancia ya le llegó a ${esc(primerNombre(e))} por WhatsApp y está en su portal.`;
       b = `<button class="btn btn-3" type="button" data-acc="cliente" data-id="${e.id}">${ico('ojo', 'ico-s')} Ver su portal</button>`;
     } else if (p === 5) {
-      t = `<b>Firmada por usted</b>Falta generar los registros en el SIRE y presentar el 621 antes del ${larga(v)}. Al registrar el número de orden, la constancia le llega al cliente sola.`;
+      t = `<b>Firmada por usted</b>Falta generar los registros en el SIRE y presentar el 621 hasta el ${larga(v)}. Al registrar el número de orden, la constancia le llega al cliente sola.`;
       b = `<button class="btn btn-1" type="button" data-acc="presentar" data-id="${e.id}">${ico('check', 'ico-s')} Registrar presentación</button>`;
     } else if (p === 4) {
       t = e.nrus ? `<b>Cuota lista</b>Revise y firme. Vence el ${larga(v)}.` : `<b>Lista para su firma</b>Revise los montos y firme con el dedo. Primero se generan el RVIE y el RCE (hasta el ${corta(venceSire(e))}) y luego se presenta el 621 (hasta el ${corta(v)}).`;
@@ -511,20 +521,26 @@
   function tablaCuentas(e, cu) {
     if (cu.nrus) return `<table class="cuentas"><tbody><tr><td>Ingresos del mes</td><td>${soles(cu.ingresos)}</td></tr><tr><td>Compras del mes</td><td>${soles(cu.compras)}</td></tr><tr><td>Categoría del Nuevo RUS</td><td>${cu.categoria}</td></tr><tr class="total"><td>Cuota a pagar</td><td>${soles(cu.cuota)}</td></tr></tbody></table>`;
     const c = (n) => `<span class="casilla">${n}</span>`;
-    const pct = (x) => String(+(x * 100).toFixed(1)).replace('.', ',') + ' %';
+    const pct = (x) => String(+(x * 100).toFixed(1)) + ' %';
+    const R = e.restaurante;
     const filas = [];
     if (cu.exportacion) filas.push([`${c(106)}Exportaciones facturadas`, soles(cu.exportacion)]);
-    filas.push([`${c(100)}Ventas netas gravadas (base)`, soles(cu.gravadas)], [`${c(101)}IGV de las ventas (${pct(cu.tasaV)}${e.restaurante ? ': restaurante MYPE' : ''})`, soles(cu.igvV)], [`${c(107)}Compras netas para ventas gravadas`, soles(e.compras)]);
-    filas.push([`${c(108)}Crédito fiscal (IGV de las compras)`, '− ' + soles(cu.igvC), 'menos']);
+    filas.push([`${c(R ? 154 : 100)}${R ? 'Ventas gravadas con tasa especial (base)' : 'Ventas netas gravadas (base)'}`, soles(cu.gravadas)]);
+    filas.push([`${c(R ? 155 : 101)}IGV de las ventas (${pct(cu.tasaV)}${R ? ', restaurante MYPE' : ''})`, soles(cu.igvV)]);
+    filas.push([`${c(R ? 156 : 107)}Compras netas destinadas a ventas gravadas`, soles(e.compras)]);
+    filas.push([`${c(R ? 157 : 108)}Crédito fiscal (${pct(cu.tasaV)})`, '− ' + soles(cu.igvC), 'menos']);
+    filas.push([`${c(140)}${cu.c140 < 0 ? 'Saldo a favor del periodo' : 'Impuesto resultante'}`, soles(Math.abs(cu.c140))]);
     if (cu.saldo) filas.push([`${c(145)}Saldo a favor del periodo anterior`, '− ' + soles(cu.saldo), 'menos']);
-    if (cu.perc) filas.push([`${c(171)}Percepciones del periodo`, '− ' + soles(cu.perc), 'menos']);
-    filas.push([cu.saldoSig ? `${c(184)}IGV: queda saldo a favor de ${soles(cu.saldoSig)}` : `${c(184)}IGV a pagar`, soles(cu.igv)]);
-    const rentaT = /RER/.test(e.regimen) ? `Cuota del RER (${pct(cu.tasaRenta)} de ${soles(e.ventas)})` : /MYPE/.test(e.regimen) ? `${c(312)}Pago a cuenta de renta (${pct(cu.tasaRenta)} de ${soles(e.ventas)})` : `${c(312)}Pago a cuenta de renta (${pct(cu.tasaRenta)}: mayor que su coeficiente)`;
+    filas.push([`${c(184)}${cu.c184 < 0 ? (cu.sfe ? 'Saldo a favor del exportador' : 'Saldo a favor para el próximo mes') : 'Tributo a pagar'}`, soles(Math.abs(cu.c184))]);
+    if (cu.perc) { filas.push([`${c(171)}Percepciones del periodo`, '− ' + soles(cu.perc), 'menos']); filas.push([`${c(188)}IGV por pagar${cu.percSig ? ' (quedan ' + soles(cu.percSig) + ' de percepciones)' : ''}`, soles(cu.igv)]); }
+    filas.push([`${c(301)}Ingresos netos`, soles(e.ventas)]);
+    const rentaT = /RER/.test(e.regimen) ? `Cuota del RER (${pct(cu.tasaRenta)})` : /MYPE/.test(e.regimen) ? `${c(312)}Pago a cuenta de renta (${pct(cu.tasaRenta)})` : `${c(312)}Pago a cuenta de renta: el mayor entre el coeficiente (380) y el ${pct(cu.tasaRenta)} (315)`;
     filas.push([rentaT, soles(cu.renta)]);
+    if (cu.sfeAplicado) filas.push([`${c(305)}Saldo a favor del exportador aplicado a la renta`, '− ' + soles(cu.sfeAplicado), 'menos']);
     let extra = '';
     if (e.trabajadores) extra += `<tr><td>PLAME: EsSalud (9 % de ${soles(cu.remun)})<br><span class="nota">${e.trabajadores} trabajadores · se paga aparte</span></td><td>${soles(cu.essalud)}</td></tr>`;
     if (cu.detra) extra += `<tr><td>Detracciones recibidas en el Banco de la Nación<br><span class="nota">Se pueden usar para pagar estos impuestos</span></td><td>${soles(cu.detra)}</td></tr>`;
-    return `<table class="cuentas"><tbody>${filas.map(([a, b, c]) => `<tr${c ? ` class="${c}"` : ''}><td>${a}</td><td>${b}</td></tr>`).join('')}<tr class="total"><td>Total a pagar (IGV + renta)</td><td>${soles(cu.total)}</td></tr>${extra}</tbody></table>`;
+    return `<table class="cuentas"><tbody>${filas.map(([a, b, c]) => `<tr${c ? ` class="${c}"` : ''}><td>${a}</td><td>${b}</td></tr>`).join('')}<tr class="total"><td>Total a pagar (IGV + renta)</td><td>${soles(cu.total)}</td></tr>${cu.sfe ? `<tr><td colspan="2"><span class="nota">Queda ${soles(cu.sfe - cu.sfeAplicado)} de saldo a favor del exportador para compensar o pedir en devolución.</span></td></tr>` : ''}${extra}</tbody></table>`;
   }
 
   function conversacion(e) {
@@ -535,7 +551,7 @@
     m.push(['mia', `Buenos días, ${saludo}. Le escribe el estudio Serapio Torocahua. Su declaración de ${mesDe(PER)} vence el ${larga(vence(e))}.`, '8:00']);
     const falt = D.faltantes[e.id] || [];
     if (falt.length && p <= 3) {
-      m.push(['mia', `Para cerrar el mes nos faltan:\n${falt.map((f) => `• ${f.tipo} ${f.doc} de ${f.emisor}${f.monto ? ` (${soles2(f.monto)})` : ''}`).join('\n')}\nPuede mandarlas por aquí como foto.`, '8:00']);
+      m.push(['mia', `Para cerrar el mes nos faltan:\n${falt.map((f) => `• ${nombreDoc(f)}${f.monto ? ` (${soles2(f.monto)})` : ''}`).join('\n')}\nPuede mandarlas por aquí como foto.`, '8:00']);
       const r = D.recibidos.find((x) => x.emp === e.id);
       if (r) { m.push(['', 'Buenos días, ya le mando', '8:41']); m.push(['', `<svg class="foto-mini" viewBox="0 0 300 400" aria-hidden="true">${comprobante(r, 'x').replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>${esc(r.doc)}`, '8:43', true]); m.push(['mia', S.recibidos[r.id] === 'ok' ? 'Recibido y registrado. Gracias.' : 'Recibido. Lo estamos revisando.', '8:43']); }
       if (S.pedidos[e.id]) m.push(['mia', `Le recordamos lo que falta para cerrar ${mesDe(PER)}. Con eso presentamos a tiempo.`, S.pedidos[e.id]]);
@@ -594,7 +610,7 @@
     }
     const delDia = ev.filter((x) => x.f === diaCal);
     const panel = `<aside class="tarjeta pad cal-dia" aria-live="polite"><p class="etq">${diaCal === HOY ? 'Hoy' : DIAS[dsem(diaCal)]}</p><h3>${dia(diaCal)} de ${MESES[mesI(diaCal)]}</h3>
-      ${delDia.length ? delDia.map((x) => `<div style="margin-top:12px"><span class="estado e-${x.c}">${esc(x.t)}</span><p style="margin-top:8px;font-size:15px">${esc(x.d)}</p>${x.emps ? `<div style="display:grid;gap:6px;margin-top:10px">${x.emps.map((e) => { const st = estado(e); return `<a class="chip" href="#/empresas/${e.id}" style="--c:${COLOR[st.c]}"><span class="av av-s">${iniciales(e)}</span><span class="chip__t"><span class="chip__n">${esc(e.corto)}</span><span class="chip__e">${x.per === PER ? st.t : 'Presentada'}</span></span></a>`; }).join('')}</div>` : ''}${x.buzon ? `<button class="btn btn-2 btn-chico" type="button" data-acc="noti" data-id="${x.buzon}" style="margin-top:10px">Abrir notificación</button>` : ''}</div>`).join('') : `<p class="sub" style="margin-top:8px">${esHabil(diaCal) ? 'Nada vence este día.' : 'Día no hábil.'}</p>`}</aside>`;
+      ${delDia.length ? delDia.map((x) => `<div style="margin-top:12px"><span class="estado e-${x.c}">${esc(x.t)}</span><p style="margin-top:8px;font-size:15px">${esc(x.d)}</p>${x.emps ? `<div style="display:grid;gap:6px;margin-top:10px">${x.emps.map((e) => { const st = estado(e); return `<a class="chip" href="#/empresas/${e.id}" style="--c:${COLOR[st.c]}"><span class="av av-s">${iniciales(e)}</span><span class="chip__t"><span class="chip__n">${esc(e.corto)}</span><span class="chip__e">${x.per === PER ? st.t : x.per < PER ? 'Presentada' : 'Pendiente'}</span></span></a>`; }).join('')}</div>` : ''}${x.buzon ? `<button class="btn btn-2 btn-chico" type="button" data-acc="noti" data-id="${x.buzon}" style="margin-top:10px">Abrir notificación</button>` : ''}</div>`).join('') : `<p class="sub" style="margin-top:8px">${esHabil(diaCal) ? 'Nada vence este día.' : 'Día no hábil.'}</p>`}</aside>`;
     return `<section class="vista"><div class="cab"><div><h1 class="h1">Calendario</h1><p class="sub">Lo que vence en sus ${EMP.length} empresas, con feriados y plazos del buzón SOL.</p></div></div>
       <div class="cal-envoltura"><div class="tarjeta pad"><div class="cal-cab"><button class="btn btn-3" type="button" data-acc="mes" data-m="${i - 1}" ${i <= 0 ? 'disabled' : ''} aria-label="Mes anterior">${ico('atras', 'ico-s')}</button><h2 class="h2">${cap(MESES[mesI(primero)])} ${primero.slice(0, 4)}</h2><button class="btn btn-3" type="button" data-acc="mes" data-m="${i + 1}" ${i >= meses.length - 1 ? 'disabled' : ''} aria-label="Mes siguiente">${ico('flecha', 'ico-s')}</button></div>
       <div class="cal">${['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'].map((d) => `<span class="cal__sem">${d}</span>`).join('')}${celdas}</div>
@@ -653,6 +669,7 @@
   const hoja = $('#hoja');
   let alCerrar = null;
   function abrirHoja({ etq, titulo, cuerpo, pie = '', ancha = false, despues }) {
+    const av = document.getElementById('aviso'); if (av && av.parentNode === hoja) document.body.appendChild(av);
     hoja.className = 'hoja' + (ancha ? ' ancha' : '');
     hoja.innerHTML = `<div class="hoja__cab"><h2 id="hoja-titulo">${etq ? `<span class="etq">${etq}</span>` : ''}${titulo}</h2><button class="hoja__cerrar" type="button" data-acc="cerrar" aria-label="Cerrar">${ico('cerrar')}</button></div><div class="hoja__cuerpo">${cuerpo}</div>${pie ? `<div class="hoja__pie">${pie}</div>` : ''}`;
     if (!hoja.open) hoja.showModal();
@@ -660,7 +677,7 @@
     if (despues) despues();
   }
   function cerrarHoja() { if (hoja.open) hoja.close(); }
-  hoja.addEventListener('close', () => { const f = alCerrar; alCerrar = null; if (f) f(); });
+  hoja.addEventListener('close', () => { const av = document.getElementById('aviso'); if (av && av.parentNode === hoja) document.body.appendChild(av); const f = alCerrar; alCerrar = null; if (f) f(); });
   hoja.addEventListener('click', (ev) => { if (ev.target === hoja) cerrarHoja(); });
 
   function aviso(t) {
@@ -680,16 +697,16 @@
       etq: `${pos >= 0 && colaFirma.length > 1 ? `Firma ${pos + 1} de ${colaFirma.length} · ` : ''}Vence el ${larga(vence(e))}`,
       titulo: esc(e.razon),
       cuerpo: `<div class="bloques" style="margin-top:0"><div><p class="etq" style="margin-bottom:6px">${e.nrus ? 'Nuevo RUS' : 'Formulario Virtual 621'} · borrador · ${mesDe(PER)} ${PER.slice(0, 4)}</p>${tablaCuentas(e, cu)}</div>
-        <div><p class="etq" style="margin-bottom:6px">Su visto bueno</p><p class="sub">Revisó los montos: firme para aprobarlos. Su firma queda en el expediente de ${esc(e.corto)} con la fecha y la hora.</p>
-        <div id="zona-firma">${guardada ? `<div class="firmada" style="margin-top:12px"><img src="${guardada}" alt="Su firma guardada"><span class="firmada__t"><b>Su firma guardada</b>Toque «Firmar» para usarla, o firme de nuevo.</span></div><button class="enlace" type="button" data-acc="firmar-nueva" style="margin-top:10px;background:none">Firmar de nuevo con el dedo</button>` : padHTML()}</div></div></div>`,
+        <div><p class="etq" style="margin-bottom:6px">Su visto bueno</p><p class="sub">¿Revisó los montos? Firme para aprobarlos. Su firma queda en el expediente de ${esc(e.corto)} con la fecha y la hora.</p>
+        <div id="zona-firma">${guardada ? `<div class="firmada" style="margin-top:12px"><img src="${guardada}" alt="Su firma guardada"><span class="firmada__t"><b>Su firma guardada</b>Toque «Firmar» para usarla, o firme de nuevo.</span></div><button class="btn btn-3 btn-chico" type="button" data-acc="firmar-nueva" style="margin-top:10px">Firmar de nuevo con el dedo</button>` : padHTML()}</div></div></div>`,
       pie: `<button class="btn btn-3" type="button" data-acc="cerrar">Ahora no</button><button class="btn btn-1" type="button" id="btn-firmar" data-acc="confirmar-firma" data-id="${id}"${guardada ? '' : ' disabled'}>${ico('firma', 'ico-s')} Firmar y aprobar</button>`,
       despues: () => { if (!guardada) montarPad(); }
     });
   }
-  function padHTML() { return `<div class="firma-caja"><canvas id="pad" aria-label="Espacio para firmar con el dedo o el lápiz"></canvas><span class="firma-caja__vacio" id="pad-vacio">Firme aquí</span><span class="firma-caja__x">×</span><span class="firma-caja__guia"></span><span class="firma-caja__pie">CPC ${esc(D.estudio.nombre)}</span></div><button class="enlace" type="button" data-acc="limpiar-firma" style="margin-top:10px;background:none">Borrar y firmar otra vez</button>`; }
+  function padHTML() { return `<div class="firma-caja"><canvas id="pad" aria-label="Espacio para firmar con el dedo o el lápiz"></canvas><span class="firma-caja__vacio" id="pad-vacio">Firme aquí</span><span class="firma-caja__x">×</span><span class="firma-caja__guia"></span><span class="firma-caja__pie">CPC ${esc(D.estudio.nombre)}</span></div><button class="btn btn-3 btn-chico" type="button" data-acc="limpiar-firma" style="margin-top:10px">Borrar y firmar otra vez</button>`; }
   let pad = null;
   function montarPad() {
-    const c = $('#pad'); if (!c) return;
+    const c = $('#pad'); if (!c) return; const vacio = $('#pad-vacio'); if (vacio) vacio.style.opacity = 1; const bf = $('#btn-firmar'); if (bf) bf.disabled = true;
     const r = c.getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio || 1, 3);
     c.width = r.width * dpr; c.height = r.height * dpr;
     const ctx = c.getContext('2d'); ctx.scale(dpr, dpr); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1F3AA8'; ctx.fillStyle = '#1F3AA8';
@@ -707,6 +724,7 @@
     const fin = () => { if (ult) { trazos++; ult = null; const b = $('#btn-firmar'); if (b && trazos) b.disabled = false; } };
     c.onpointerup = fin; c.onpointercancel = fin; c.onpointerleave = fin;
     pad = {
+      ancho: r.width,
       vacio: () => trazos === 0,
       limpiar: () => { ctx.clearRect(0, 0, c.width, c.height); trazos = 0; Object.assign(caja, { x0: 1e9, y0: 1e9, x1: -1, y1: -1 }); $('#pad-vacio').style.opacity = 1; const b = $('#btn-firmar'); if (b) b.disabled = true; },
       imagen: () => {
@@ -726,7 +744,7 @@
     $('#zona-firma').innerHTML = `<div class="firmada" style="margin-top:12px"><img src="${img}" alt="Firma de Serapio Torocahua"><span class="firmada__t"><b>Aprobado</b>${esc(D.estudio.nombre)} · CPC<br>${corta(HOY)}, ${ahora}</span>${sello('s' + id)}</div>`;
     $('.sello-svg', hoja).classList.add('cae');
     $('.hoja__pie', hoja).innerHTML = sig && paso(porId[sig]) === 4
-      ? `<button class="btn btn-3" type="button" data-acc="cerrar">Terminar</button><button class="btn btn-1" type="button" data-acc="firmar" data-id="${sig}">Siguiente: ${esc(porId[sig].corto)} ${ico('flecha', 'ico-s')}</button>`
+      ? `<button class="btn btn-3" type="button" data-acc="cerrar">Terminar</button><button class="btn btn-1" type="button" data-acc="firmar" data-sig="1" data-id="${sig}">Siguiente: ${esc(porId[sig].corto)} ${ico('flecha', 'ico-s')}</button>`
       : `<button class="btn btn-1" type="button" data-acc="cerrar">Listo</button>`;
     alCerrar = () => pintar(true);
     aviso(`${esc(e.corto)}: aprobada con su firma.`);
@@ -756,7 +774,7 @@
 
   function hojaPedir(id) {
     const e = porId[id]; const falt = faltantesDe(e);
-    const texto = `Buenos días, ${trato(e) ? trato(e) + ' ' + e.contacto.split(' ').slice(-1)[0] : primerNombre(e)}. Para cerrar ${mesDe(PER)} nos faltan:\n${falt.map((f) => `• ${f.tipo} ${f.doc} de ${f.emisor}${f.monto ? ` (${soles2(f.monto)})` : ''}`).join('\n')}\nPuede mandarlas por aquí como foto. Su declaración vence el ${larga(vence(e))}.`;
+    const texto = `Buenos días, ${trato(e) ? trato(e) + ' ' + e.contacto.split(' ').slice(-1)[0] : primerNombre(e)}. Para cerrar ${mesDe(PER)} nos faltan:\n${falt.map((f) => `• ${nombreDoc(f)}${f.monto ? ` (${soles2(f.monto)})` : ''}`).join('\n')}\nPuede mandarlas por aquí como foto. Su declaración vence el ${larga(vence(e))}.`;
     abrirHoja({
       etq: esc(e.corto), titulo: 'Pedir los documentos',
       cuerpo: `<p class="sub">Sale del WhatsApp del estudio a ${esc(e.contacto)} (${e.cel}).</p><div class="wa-pant" style="margin-top:12px"><p class="burbuja mia">${esc(texto)}<time>ahora</time></p></div><p class="nota" style="margin-top:10px">En la demo no se envía nada.</p>`,
@@ -789,9 +807,9 @@
     const n = b.plazo ? habilesEntre(HOY, fechaLimite(b)) : null;
     abrirHoja({
       etq: `${esc(b.tipo)} · ${esc(e.corto)}`, titulo: esc(b.titulo),
-      cuerpo: `${b.plazo ? `<div class="ahora" style="margin-top:0;--c:var(--rojo)"><p class="ahora__t"><b style="color:var(--rojo)">Responder hasta el ${larga(fechaLimite(b))}</b>${b.plazo} días hábiles desde que llegó (${n <= 0 ? 'vence hoy' : `quedan ${n}`}). Ya descuenta fines de semana y feriados.</p></div>` : '<p class="estado e-gris">Solo informa: no pide respuesta</p>'}
+      cuerpo: `${b.plazo ? `<div class="ahora" style="margin-top:0;--c:var(--rojo)"><p class="ahora__t"><b style="color:var(--rojo)">Responder hasta el ${larga(fechaLimite(b))}</b>${b.plazo} días hábiles desde que llegó${b.multa ? ' para reclamar (art. 137 del Código Tributario)' : ''} (${n <= 0 ? 'vence hoy' : `quedan ${n}`}). Ya descuenta fines de semana y feriados.</p></div>` : (b.exigible ? '<p class="estado e-ambar">Exigible: se paga o se rectifica si hay error</p>' : '<p class="estado e-gris">Solo informa: no pide respuesta</p>')}
         <h3 class="h3" style="margin-top:18px">Qué dice</h3><p style="margin-top:6px">${esc(b.detalle)}</p>
-        ${b.multa ? `<div class="tarjeta pad" style="margin-top:14px;box-shadow:none"><p class="etq">Multa</p><p class="grande" style="margin-top:6px">${soles(T.uit)}</p><p class="sub" style="margin-top:6px">1 UIT (Régimen General, art. 176 num. 1). La rebaja por gradualidad depende de cuándo se pague: el sistema la recalcula cada día.</p></div>` : ''}
+        ${b.multa ? `<div class="tarjeta pad" style="margin-top:14px;box-shadow:none"><p class="etq">Multa antes de la rebaja</p><p class="grande" style="margin-top:6px">${soles(T.uit)}</p><p class="sub" style="margin-top:6px">1 UIT (Régimen General, art. 176 num. 1). Con el régimen de gradualidad baja según cuándo se pague; el sistema muestra cada día el monto rebajado y hasta qué fecha vale.</p></div>` : ''}
         <h3 class="h3" style="margin-top:18px">Qué hay que hacer</h3><ul style="margin-top:6px">${b.pasos.map((t, k) => `<li><label style="display:flex;gap:12px;align-items:center;min-height:44px;font-size:15px;cursor:pointer"><input type="checkbox" data-acc="noti-paso" data-id="${id}" data-k="${k}" ${hechos[k] ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--azul)"> ${esc(t)}</label></li>`).join('')}</ul>
         <h3 class="h3" style="margin-top:18px">Responsable</h3><div class="filtros" style="margin-top:8px">${D.estudio.equipo.map((p) => `<button class="filtro" type="button" data-acc="noti-quien" data-id="${id}" data-p="${p.id}" aria-pressed="${quien === p.id}">${esc(p.nombre.split(' ')[0])}</button>`).join('')}</div>`,
       pie: `<button class="btn btn-3" type="button" data-acc="cerrar">Cerrar</button>${S.buzonHecho[id] ? '<span class="estado e-verde" style="align-self:center">Resuelta</span>' : `<button class="btn btn-1" type="button" data-acc="noti-ok" data-id="${id}">${ico('check', 'ico-s')} Marcar resuelta</button>`}`
@@ -804,7 +822,7 @@
     const quedan = D.recibidos.filter((r) => !S.recibidos[r.id]);
     if (!quedan.length) {
       const ok = D.recibidos.filter((r) => S.recibidos[r.id] === 'ok').length; const gasto = D.recibidos.filter((r) => S.recibidos[r.id] === 'gasto').length;
-      abrirHoja({ etq: 'Llegaron por WhatsApp', titulo: 'Todo registrado', cuerpo: `<p class="vacio">${ico('check')}<br>${ok} ${ok === 1 ? 'factura registrada' : 'facturas registradas'} con su crédito fiscal${gasto ? ` y ${gasto} como gasto sin IGV` : ''}. Las empresas que estaban esperando esos documentos avanzaron solas en su cierre.</p>`, pie: '<button class="btn btn-1" type="button" data-acc="cerrar">Listo</button>' });
+      abrirHoja({ etq: 'Llegaron por WhatsApp', titulo: 'Todo registrado', cuerpo: `<p class="vacio">${ico('check')}<br>${ok} ${ok === 1 ? 'factura registrada' : 'facturas registradas'} con su crédito fiscal${gasto ? ` y ${gasto} como gasto sin IGV` : ''}. Ya están en el registro de compras de cada empresa y salieron de su lista de pendientes.</p>`, pie: '<button class="btn btn-1" type="button" data-acc="cerrar">Listo</button>' });
       alCerrar = () => pintar(true); return;
     }
     const r = quedan[0]; const e = porId[r.emp];
@@ -820,7 +838,7 @@
   function hojaPago(id) {
     const e = porId[id];
     abrirHoja({
-      etq: esc(e.corto), titulo: `Pagó ${soles(e.honorario)}`,
+      etq: esc(e.corto), titulo: cobroDe(e).estado === 'vencido' ? `Pagó ${soles(e.honorario * 2)} (noviembre y diciembre)` : `Pagó ${soles(e.honorario)}`,
       cuerpo: `<p class="sub">¿Cómo pagó? El sistema le manda a ${esc(primerNombre(e))} su comprobante y deja de recordarle.</p><div class="filtros" style="margin-top:14px;flex-wrap:wrap">${['Yape', 'Plin', 'Transferencia', 'Efectivo'].map((m, k) => `<button class="filtro" type="button" data-acc="medio" data-m="${m}" aria-pressed="${k === 0}">${m}</button>`).join('')}</div>`,
       pie: `<button class="btn btn-3" type="button" data-acc="cerrar">Cancelar</button><button class="btn btn-1" type="button" data-acc="confirmar-pago" data-id="${id}">${ico('check', 'ico-s')} Registrar pago</button>`
     });
@@ -829,7 +847,7 @@
   function hojaNueva() {
     abrirHoja({
       etq: 'Nueva empresa', titulo: 'Con el RUC basta',
-      cuerpo: `<p class="sub">El sistema consulta SUNAT y arma la ficha: razón social, estado, régimen y su fecha de vencimiento cada mes.</p>
+      cuerpo: `<p class="sub">Con el RUC trae de SUNAT la razón social y si está activo y habido; el régimen sale de la Ficha RUC, con el usuario secundario. Y le calcula su fecha de vencimiento cada mes.</p>
         <label for="nruc" style="display:block;margin-top:16px;font-weight:700;font-size:14px">RUC</label>
         <input id="nruc" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="11 dígitos" style="width:100%;min-height:52px;margin-top:6px;padding:0 14px;border-radius:12px;border:1.5px solid var(--linea2);background:var(--hoja);font-size:20px;letter-spacing:.08em">
         <div id="nruc-res" aria-live="polite" style="margin-top:14px"></div>`,
@@ -843,7 +861,7 @@
     if (r.length < 11) { out.innerHTML = ''; return; }
     if (!rucValido(r)) { out.innerHTML = `<div class="validez no">${ico('alerta', 'ico-s')}<span>Ese RUC no es válido: el último dígito no cuadra. Revise el número.</span></div>`; return; }
     const g = GRUPO_DIG[+r[10]];
-    out.innerHTML = `<div class="tarjeta pad" style="box-shadow:none">${ejemplo ? `<p class="etq">Ficha RUC · ejemplo</p><p class="h3" style="margin-top:6px">Distribuidora Santa Beatriz S.A.C.</p><p class="ficha__chips"><span class="estado e-verde">Activo</span><span class="estado e-verde">Habido</span><span class="estado e-gris">MYPE Tributario</span></p><p class="sub" style="margin-top:8px">Av. Petit Thouars 2187, Lince · inicio de actividades: 2018</p>` : `<div class="validez si" style="margin-top:0">${ico('check', 'ico-s')}<span>RUC válido. En su sistema, aquí aparecen la razón social, el estado y el régimen que trae SUNAT; en la demo no se consulta.</span></div>`}
+    out.innerHTML = `<div class="tarjeta pad" style="box-shadow:none">${ejemplo ? `<p class="etq">Ficha RUC · ejemplo</p><p class="h3" style="margin-top:6px">Distribuidora Santa Beatriz S.A.C.</p><p class="ficha__chips"><span class="estado e-verde">Activo</span><span class="estado e-verde">Habido</span><span class="estado e-gris">MYPE Tributario · de la Ficha RUC</span></p><p class="sub" style="margin-top:8px">Av. Petit Thouars 2187, Lince · inicio de actividades: 2018</p>` : `<div class="validez si" style="margin-top:0">${ico('check', 'ico-s')}<span>RUC válido. En su sistema, aquí aparecen la razón social y el estado que trae SUNAT, y el régimen de la Ficha RUC; en la demo no se consulta.</span></div>`}
       <hr class="sep"><p style="font-size:15px">Termina en <b>${r[10]}</b>: su declaración de ${mesDe(PER)} vence el <b>${larga(D.cronograma[PER][g])}</b>.</p><button class="btn btn-1" type="button" data-acc="agregar" style="margin-top:14px">${ico('mas', 'ico-s')} Agregar a mis empresas</button></div>`;
   }
 
@@ -894,7 +912,7 @@
       case 'filtroBuzon': filtroBuzon = el.dataset.f; pintar(true); break;
       case 'filtroCobro': filtroCobro = el.dataset.f; pintar(true); break;
       case 'vistaEmp': S.vistaEmp = el.dataset.v; guardar(); if (S.vistaEmp === 'matriz' && ruta().a) location.hash = '#/empresas'; else pintar(true); break;
-      case 'firmar': hojaFirma(id, EMP.filter((e) => paso(e) === 4).sort((x, y) => vence(x).localeCompare(vence(y))).map((e) => e.id)); break;
+      case 'firmar': hojaFirma(id, el.dataset.sig ? null : EMP.filter((e) => paso(e) === 4).sort((x, y) => vence(x).localeCompare(vence(y))).map((e) => e.id)); break;
       case 'firmar-nueva': $('#zona-firma').innerHTML = padHTML(); $('#btn-firmar').disabled = true; montarPad(); break;
       case 'limpiar-firma': if (pad) pad.limpiar(); break;
       case 'confirmar-firma': confirmarFirma(id); break;
@@ -922,7 +940,7 @@
       case 'confirmar-pago': S.pagos[id] = { dia: dia(HOY), medio: medioPago }; guardar(); alCerrar = () => pintar(true); cerrarHoja(); aviso(`Pago de ${esc(porId[id].corto)} registrado.`); break;
       case 'recordar': S.recordados[id] = true; guardar(); pintar(true); aviso(`Recordatorio enviado a ${esc(porId[id].contacto)}.`); break;
       case 'nueva': hojaNueva(); break;
-      case 'ruc-ejemplo': { const i = $('#nruc'); i.value = '20614872209'; verRuc(i.value, true); break; }
+      case 'ruc-ejemplo': { const i = $('#nruc'); i.value = '20614872200'; verRuc(i.value, true); break; }
       case 'agregar': cerrarHoja(); aviso('En su sistema quedaría agregada, con su cronograma y su buzón SOL.'); break;
       case 'auto': { const au = D.automaticos.find((x) => x.id === id); const v = !(S.autos[id] != null ? S.autos[id] : au.activo); S.autos[id] = v; guardar(); el.setAttribute('aria-checked', v); aviso(v ? 'Activado.' : 'Pausado.'); break; }
       case 'mes': mesCal = ['2026-11', '2026-12', '2027-01'][+el.dataset.m]; diaCal = null; pintar(true); break;
@@ -974,7 +992,8 @@
     rutaPrevia = clave;
     document.title = `${{ hoy: 'Hoy', empresas: r.a && porId[r.a] ? porId[r.a].corto : 'Empresas', calendario: 'Calendario', buzon: 'Buzón SOL', cobros: 'Honorarios', automatico: 'Automático' }[v]} · ${D.estudio.nombre}`;
   }
-  window.addEventListener('hashchange', () => pintar(false));
+  window.addEventListener('hashchange', () => { if (hoja.open) { alCerrar = null; hoja.close(); } pintar(false); });
+  window.addEventListener('resize', () => { clearTimeout(montarPad.t); montarPad.t = setTimeout(() => { const c = $('#pad'); if (c && pad && pad.ancho !== c.getBoundingClientRect().width) montarPad(); }, 150); });
   const tamano = () => ancho() + '|' + (innerWidth < 560);
   let anchoPrevio = tamano();
   window.addEventListener('resize', () => { const a = tamano(); if (a !== anchoPrevio) { anchoPrevio = a; pintar(true); } });
