@@ -258,26 +258,28 @@ setTimeout(function () { if (!window.kAnimListo) r.classList.remove("k-anim"); }
           
           
           
-          <a class="flex items-start gap-2 py-3 -my-3 hover:underline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Jr.%20Jorge%20Chavez%20405%2C%20Imperial%2015701%2C%20Ca%C3%B1ete" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 mt-0.5 shrink-0 opacity-80" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>
+          <p class="flex items-start gap-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 mt-0.5 shrink-0 opacity-80" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg>
             <span>
-              Jr. Jorge Chavez 405, Imperial 15701, Cañete
+              De 10:00 a. m. a 10:00 p. m.
               
-              <span class="hidden sm:inline"> ·</span> <span class="block sm:inline font-semibold whitespace-nowrap" style="color: var(--color-acento-claro)">Cómo llegar &rarr;</span>
               
+              
+              
+                <span data-estado-horario="De 10:00 a. m. a 10:00 p. m."></span>
               
             </span>
-          </a>
+          </p>
         
           
           
           
-          <a class="flex items-start gap-2 py-3 -my-3 hover:underline" href="https://wa.me/51927439626?text=Hola%20%22AXIS%20VITAL%22%20Centro%20de%20Masajes%20y%20Terapia%20F%C3%ADsica%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20reservar%20una%20cita." target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 mt-0.5 shrink-0 opacity-80" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>
+          <a class="flex items-start gap-2 py-3 -my-3 hover:underline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Jr.%2028%20de%20Julio%20728%2C%20Imperial%2C%20Ca%C3%B1ete" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 mt-0.5 shrink-0 opacity-80" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>
             <span>
-              +51 927 439 626
+              Jr. 28 de Julio 728, Imperial, Cañete
               
-              
+              <span class="hidden sm:inline"> ·</span> <span class="block sm:inline font-semibold whitespace-nowrap" style="color: var(--color-acento-claro)">Cómo llegar &rarr;</span>
               
               
             </span>
@@ -916,10 +918,18 @@ setTimeout(function () { if (!window.kAnimListo) r.classList.remove("k-anim"); }
       
         <details class="group py-4 reveal">
           <summary class="flex items-center justify-between gap-4 cursor-pointer list-none min-h-[44px] text-lg font-semibold">
+            <span>¿Cuál es su horario?</span>
+            <span class="shrink-0 transition-transform group-open:rotate-45 text-2xl leading-none" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 text-base leading-relaxed texto-suave">De 10:00 a. m. a 10:00 p. m.</p>
+        </details>
+      
+        <details class="group py-4 reveal">
+          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none min-h-[44px] text-lg font-semibold">
             <span>¿Dónde quedan?</span>
             <span class="shrink-0 transition-transform group-open:rotate-45 text-2xl leading-none" aria-hidden="true">+</span>
           </summary>
-          <p class="mt-3 text-base leading-relaxed texto-suave">Estamos en Jr. Jorge Chavez 405, Imperial 15701, Cañete. Toque «Cómo llegar» en la sección de contacto y se abre la ruta.</p>
+          <p class="mt-3 text-base leading-relaxed texto-suave">Estamos en Jr. 28 de Julio 728, Imperial, Cañete. Toque «Cómo llegar» en la sección de contacto y se abre la ruta.</p>
         </details>
       
     </div>
@@ -944,7 +954,7 @@ setTimeout(function () { if (!window.kAnimListo) r.classList.remove("k-anim"); }
     
     <h2 class="text-3xl md:text-4xl font-bold reveal">Reserve su cita</h2>
 
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-1 text-sm">
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-2 text-sm">
       
       
       
@@ -955,16 +965,21 @@ setTimeout(function () { if (!window.kAnimListo) r.classList.remove("k-anim"); }
       
         <div class="reveal">
           <p class="font-semibold uppercase tracking-wide text-sm opacity-75">Dirección</p>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Jr.%20Jorge%20Chavez%20405%2C%20Imperial%2015701%2C%20Ca%C3%B1ete"
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Jr.%2028%20de%20Julio%20728%2C%20Imperial%2C%20Ca%C3%B1ete"
              target="_blank" rel="noopener"
              
              class="mt-1 inline-flex items-start gap-1.5 min-h-[44px] py-1 text-lg font-medium hover:underline">
             <svg class="w-5 h-5 mt-0.5 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             
-            <span>Jr. Jorge Chavez 405, Imperial 15701, Cañete<span class="block mt-1 text-sm font-semibold opacity-80">Cómo llegar →</span></span>
+            <span>Jr. 28 de Julio 728, Imperial, Cañete<span class="block mt-1 text-sm font-semibold opacity-80">Cómo llegar →</span></span>
           </a>
         </div>
       
+      
+        <div class="reveal">
+          <p class="font-semibold uppercase tracking-wide text-sm opacity-75">Horario</p>
+          <p class="mt-1 text-lg font-medium">De 10:00 a. m. a 10:00 p. m.</p>
+        </div>
       
     </div>
     
@@ -1039,7 +1054,7 @@ setTimeout(function () { if (!window.kAnimListo) r.classList.remove("k-anim"); }
         Reservar cita
       </a>
       
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Jr.%20Jorge%20Chavez%20405%2C%20Imperial%2015701%2C%20Ca%C3%B1ete"
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Jr.%2028%20de%20Julio%20728%2C%20Imperial%2C%20Ca%C3%B1ete"
            target="_blank" rel="noopener"
            class="flex min-h-[52px] items-center justify-center gap-1.5 rounded-full border border-[var(--color-borde)] px-5 font-semibold">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
