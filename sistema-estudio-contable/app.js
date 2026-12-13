@@ -23,7 +23,10 @@
     if (!/\p{L}/u.test(n)) return '';
     // TODO EN MAYÚSCULAS o todo en minúsculas (como suele venir de Google Maps) → Tipo Título; lo demás se respeta.
     if (n === n.toUpperCase() || n === n.toLowerCase()) {
-      n = n.toLowerCase().replace(/(^|[\s(&/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase())
+      const sigla = (w) => (w.length === 2 && !/^(de|la|el|en|lo|al|su|mi|tu|ya)$/i.test(w)) ||
+        (w.length >= 3 && w.length <= 4 && (!/[aeiouáéíóú]/i.test(w) || /[^aeiouáéíóúy]{2}$/i.test(w)));
+      n = n.split(' ').map((w) => (/^\p{L}+$/u.test(w) && sigla(w) ? w.toUpperCase() : w.toLowerCase())).join(' ')
+        .replace(/(^|[\s(&/-])(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase())
         .replace(/\b(De|Del|La|Las|Los|El|Y|E|En)\b/g, (w, x, i) => (i ? w.toLowerCase() : w))
         .replace(/\b(S\.?a\.?c\.?|E\.?i\.?r\.?l\.?|S\.?r\.?l\.?|S\.?a\.?a\.?|Cpc|Sac|Eirl|Srl)(?=\s|$|\.)/gi, (w) => w.toUpperCase());
     }
@@ -34,7 +37,8 @@
   const ESTUDIO = D.estudio.nombre;
   // Lo propio del nombre (sin «Estudio Contable», «Asesores», «S.A.C.»…): para el sello y el monograma.
   const GENERICAS = /^(estudios?|contables?|contadore?s?|contadoras?|asesor(?:es|as|a)?|asesor[ií]as?|consultor(?:es|as|a)?|consultor[ií]as?|auditor(?:es|as|a)?|auditor[ií]as?|tributari[oa]s?|asociad[oa]s?|cpc|c\.?p\.?c\.?|empresariales?|integrales?|servicios?|corporaci[oó]n|grupo|group|financier[oa]s?|finanzas|contabilidad(?:es)?|soluci[oó]n|soluciones|jur[ií]dic[oa]s?|abogad[oa]s?|legal(?:es)?|per[uú]|lima|y|e|&|de|del|la|las|el|los|en|s\.?a\.?c\.?|e\.?i\.?r\.?l\.?|s\.?r\.?l\.?|s\.?a\.?a?\.?|sac|eirl|srl)$/i;
-  const palabrasPropias = (n) => n.replace(/[.,;:()"'«»]/g, ' ').split(/[\s/–—-]+/).filter((w) => w && w !== '&' && !GENERICAS.test(w));
+  const SIN_SOCIEDAD = (n) => n.replace(/(^|\s)(s\.\s?a\.\s?c\.?|e\.\s?i\.\s?r\.\s?l\.?|s\.\s?r\.\s?l\.?|s\.\s?a\.\s?a\.?|s\.\s?a\.?|sac|eirl|srl|saa)(?=\s|$)/gi, ' ');
+  const palabrasPropias = (n) => SIN_SOCIEDAD(n).replace(/(^|\s)(\p{Lu})\s*&\s*(\p{Lu})(?=\s|$)/gu, '$1$2&$3').replace(/[.,;:()"'«»|]/g, ' ').split(/[\s/–—-]+/).filter((w) => w && w !== '&' && !GENERICAS.test(w));
   const conAsociados = /(&|\by\b)\s*asociad[oa]s/i.test(ESTUDIO);
   const PROPIO = (() => {
     const p = palabrasPropias(ESTUDIO);
@@ -54,7 +58,9 @@
   const SLUG = (NOMBRE_URL ? 'sec-' + NOMBRE_URL.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '') : '') || 'sistema-estudio-contable';
   window.KALLARI_DEMO_SLUG = SLUG;
   // Al instalarla en el iPhone o iPad, el ícono lleva el nombre de su estudio.
-  try { const m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m && NOMBRE_URL) m.content = (PROPIO || ESTUDIO).slice(0, 24); } catch (e) { /* nada */ }
+  // En tablet (720-1279 px) el riel solo muestra el monograma: el nombre va como antetítulo de cada vista (app.css).
+  try { document.getElementById('contenido').dataset.estudio = ESTUDIO; } catch (e) { /* nada */ }
+  try { const m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m && NOMBRE_URL) { const t = PROPIO || ESTUDIO; m.content = t.length <= 24 ? t : t.slice(0, 25).replace(/\s+\S*$/, '') || t.slice(0, 24); } } catch (e) { /* nada */ }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -222,10 +228,11 @@
     // El nombre sin «Estudio (Contable)» delante si entra cómodo; si no, lo propio (salvo que sea una sigla o palabra corta).
     const sinEstudio = ESTUDIO.replace(/^estudio\s+(contable\s+)?/i, '') || ESTUDIO;
     const propioSirve = PROPIO.replace(/\s*&\s*Asociad[oa]s$/i, '').replace(/[^\p{L}\p{N}]/gu, '').length >= 5;
-    let t = (sinEstudio.length <= 24 || !propioSirve ? sinEstudio : PROPIO).toUpperCase();
+    let t = SIN_SOCIEDAD(sinEstudio.length <= 24 || !propioSirve ? sinEstudio : PROPIO).replace(/\s+/g, ' ').toUpperCase()
+      .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}.)]+$/gu, '').trim() || 'ESTUDIO CONTABLE';
     if (t.length > 30) t = t.replace(/\s*&\s*ASOCIAD[OA]S$/, '');
     if (t.length > 30) { const c = t.slice(0, 30); t = c.slice(0, Math.max(c.lastIndexOf(' '), 12)).trim(); }
-    return t;
+    return t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}.)]+$/gu, '').trim() || 'ESTUDIO CONTABLE'; // sin «-» ni «&» colgando tras el recorte
   }
   function sello(id) {
     const s = Object.assign({}, D.estudio.sello, { arriba: textoSello() });
@@ -480,9 +487,9 @@
   let filtro = 'todas';
   const ancho = () => matchMedia('(min-width: 1000px)').matches;
 
-  function filtrar() {
+  function filtrar(todas) {
     const q = busqueda.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-    const f = FILTROS.find((x) => x.id === filtro) || FILTROS[0];
+    const f = todas ? FILTROS[0] : FILTROS.find((x) => x.id === filtro) || FILTROS[0];
     return EMP.filter(f.f).filter((e) => !q || (e.razon + ' ' + e.corto + ' ' + e.ruc + ' ' + e.rubro + ' ' + e.contacto).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q))
       .sort((a, b) => vence(a).localeCompare(vence(b)) || estado(a).orden - estado(b).orden);
   }
@@ -636,7 +643,7 @@
     const saludo = tr ? `${tr} ${e.contacto.split(' ').slice(-1)[0]}` : n;
     const cu = cuentas(e); const p = paso(e);
     const m = [];
-    m.push(['mia', `Buenos días, ${saludo}. Le escribimos ${DEL_ESTUDIO}. Su declaración de ${mesDe(PER)} vence el ${larga(vence(e))}.`, '8:00']);
+    m.push(['mia', `Buenos días, ${saludo}. Le escribimos ${DEL_ESTUDIO}${/\.$/.test(DEL_ESTUDIO) ? '' : '.'} Su declaración de ${mesDe(PER)} vence el ${larga(vence(e))}.`, '8:00']);
     const falt = D.faltantes[e.id] || [];
     if (falt.length && p <= 3) {
       m.push(['mia', `Para cerrar el mes nos faltan:\n${falt.map((f) => `• ${nombreDoc(f)}${f.monto ? ` (${soles2(f.monto)})` : ''}`).join('\n')}\nPuede mandarlas por aquí como foto.`, '8:00']);
@@ -972,7 +979,7 @@
       cuerpo: `<label class="buscador"><span class="sr">Buscar empresa o RUC</span>${ico('buscar', 'ico-s')}<input id="busca-hoja" type="search" autocomplete="off" placeholder="Nombre, RUC o rubro"></label><div id="busca-res" class="lista" style="margin-top:10px;padding:0"></div>`,
       despues: () => {
         const i = $('#busca-hoja'); const res = $('#busca-res');
-        const ver = () => { busqueda = i.value; const l = filtrar(); res.innerHTML = l.slice(0, 8).map((e) => filaEmpresa(e)).join('') || '<p class="vacio">Ninguna coincide.</p>'; };
+        const ver = () => { busqueda = i.value; const l = filtrar(true); res.innerHTML = l.slice(0, 8).map((e) => filaEmpresa(e)).join('') || '<p class="vacio">Ninguna coincide.</p>'; };
         i.addEventListener('input', ver); ver(); setTimeout(() => i.focus(), 60);
       }
     });
@@ -1028,7 +1035,7 @@
       case 'confirmar-pago': S.pagos[id] = { dia: dia(HOY), medio: medioPago }; guardar(); alCerrar = () => pintar(true); cerrarHoja(); aviso(`Pago de ${esc(porId[id].corto)} registrado.`); break;
       case 'recordar': S.recordados[id] = true; guardar(); pintar(true); aviso(`Recordatorio enviado a ${esc(porId[id].contacto)}.`); break;
       case 'nueva': hojaNueva(); break;
-      case 'ruc-ejemplo': { const i = $('#nruc'); i.value = '20614872200'; verRuc(i.value, true); break; }
+      case 'ruc-ejemplo': { const i = $('#nruc'); i.value = '20698225280'; verRuc(i.value, true); break; }
       case 'agregar': cerrarHoja(); aviso('En su sistema quedaría agregada, con su cronograma y su buzón SOL.'); break;
       case 'auto': { const au = D.automaticos.find((x) => x.id === id); const v = !(S.autos[id] != null ? S.autos[id] : au.activo); S.autos[id] = v; guardar(); el.setAttribute('aria-checked', v); aviso(v ? 'Activado.' : 'Pausado.'); break; }
       case 'mes': mesCal = MESES_CAL[+el.dataset.m] || mesCal; diaCal = null; pintar(true); break;

@@ -63,9 +63,9 @@ window.DATOS = {
   /* perfil = en qué paso está cada empresa al empezar el mes (0 = SIRE … 5 = presentada). */
   empresas: [
     { id: 'rimac', razon: 'Inversiones Rímac Dorado S.A.C.', corto: 'Rímac Dorado', ruc: '20623774300', regimen: 'MYPE Tributario', rubro: 'Distribuidora de abarrotes', contacto: 'Jorge Salinas', cel: '987 ••• 530', honorario: 450, trabajadores: 6, perfil: 4, ventas: 128400, compras: 104300, saldo: 0, ventasHist: [112, 109, 118, 115, 123, 128], obs: ['Cliente desde 2019', 'Factura a bodegas y minimarkets del distrito'] },
-    { id: 'huascar', razon: 'Transportes Huáscar E.I.R.L.', corto: 'Transportes Huáscar', ruc: '20609281601', regimen: 'Régimen General', rubro: 'Transporte de carga', contacto: 'Edwin Huáscar', cel: '956 ••• 118', honorario: 650, trabajadores: 9, perfil: 1, ventas: 128900, compras: 74300, saldo: 0, detraccion: { tasa: 4, que: 'transporte de bienes' }, ventasHist: [118, 124, 109, 131, 126, 129], obs: ['Detracciones en el Banco de la Nación', '4 unidades propias'] },
+    { id: 'mantaro', razon: 'Transportes Ruta Mantaro E.I.R.L.', corto: 'Transportes Ruta Mantaro', ruc: '20694546561', regimen: 'Régimen General', rubro: 'Transporte de carga', contacto: 'Edwin Mantari', cel: '956 ••• 118', honorario: 650, trabajadores: 9, perfil: 1, ventas: 128900, compras: 74300, saldo: 0, detraccion: { tasa: 4, que: 'transporte de bienes' }, ventasHist: [118, 124, 109, 131, 126, 129], obs: ['Detracciones en el Banco de la Nación', '4 unidades propias'] },
     { id: 'rosa', razon: 'Rosa Huamán Quispe', corto: 'La Sazón de Doña Rosa', ruc: '10254074182', persona: true, regimen: 'Régimen Especial (RER)', rubro: 'Restaurante · menú', contacto: 'Rosa Huamán', cel: '945 ••• 902', honorario: 250, trabajadores: 4, perfil: 2, restaurante: true, ventas: 38600, compras: 17800, saldo: 0, ventasHist: [33, 35, 34, 37, 36, 39], obs: ['Persona natural con negocio', 'Manda sus boletas por foto'] },
-    { id: 'sanjudas', razon: 'Ferretería San Judas Tadeo E.I.R.L.', corto: 'Ferretería San Judas', ruc: '20607461423', regimen: 'MYPE Tributario', rubro: 'Ferretería', contacto: 'Martín Rojas', cel: '981 ••• 447', honorario: 350, trabajadores: 3, perfil: 4, ventas: 72300, compras: 58800, saldo: 1240, ventasHist: [64, 66, 69, 71, 70, 72], obs: ['Cliente desde 2021'] },
+    { id: 'clavo', razon: 'Ferretería El Clavo de Oro E.I.R.L.', corto: 'Ferretería El Clavo de Oro', ruc: '20697747843', regimen: 'MYPE Tributario', rubro: 'Ferretería', contacto: 'Martín Rojas', cel: '981 ••• 447', honorario: 350, trabajadores: 3, perfil: 4, ventas: 72300, compras: 58800, saldo: 1240, ventasHist: [64, 66, 69, 71, 70, 72], obs: ['Cliente desde 2021'] },
     { id: 'andina', razon: 'Corporación Andina de Servicios Generales S.A.C.', corto: 'Corporación Andina', ruc: '20624678924', regimen: 'Régimen General', rubro: 'Limpieza y mantenimiento', contacto: 'Patricia Valdivia', cel: '998 ••• 263', honorario: 1200, trabajadores: 38, perfil: 3, ventas: 214500, compras: 61800, saldo: 0, detraccion: { tasa: 12, que: 'limpieza (servicios)' }, ventasHist: [198, 201, 205, 210, 212, 214], obs: ['38 trabajadores en planilla', 'Clientes: 6 edificios corporativos'] },
     { id: 'quispe', razon: 'Taller Hermanos Quispe S.R.L.', corto: 'Taller Hermanos Quispe', ruc: '20619672675', regimen: 'MYPE Tributario', rubro: 'Taller mecánico', contacto: 'Wilber Quispe', cel: '963 ••• 801', honorario: 350, trabajadores: 5, perfil: 2, ventas: 54200, compras: 31700, saldo: 0, ventasHist: [47, 51, 49, 53, 52, 54], obs: ['Compra repuestos a 4 proveedores fijos'] },
     { id: 'vallejo', razon: 'Odontología Vallejo S.A.C.', corto: 'Odontología Vallejo', ruc: '20681414216', regimen: 'MYPE Tributario', rubro: 'Clínica dental', contacto: 'Dra. Lucía Vallejo', cel: '914 ••• 655', honorario: 400, trabajadores: 4, perfil: 5, ventas: 61800, compras: 22400, saldo: 0, ventasHist: [55, 58, 57, 60, 59, 62], obs: ['Siempre manda todo el día 3'] },
@@ -74,9 +74,9 @@ window.DATOS = {
     { id: 'kuntur', razon: 'Confecciones Kuntur Textil S.A.C.', corto: 'Kuntur Textil', ruc: '20639192319', regimen: 'MYPE Tributario', rubro: 'Confecciones · Gamarra', contacto: 'Sonia Apaza', cel: '989 ••• 376', honorario: 450, trabajadores: 7, perfil: 2, ventas: 98700, compras: 70200, saldo: 0, ventasHist: [81, 86, 92, 95, 104, 99], obs: ['Temporada alta: noviembre y diciembre'] },
     { id: 'lenador', razon: 'Pollería El Leñador E.I.R.L.', corto: 'Pollería El Leñador', ruc: '20648718480', regimen: 'MYPE Tributario', rubro: 'Pollería', contacto: 'César Lévano', cel: '941 ••• 228', honorario: 450, trabajadores: 8, perfil: 4, restaurante: true, ventas: 93100, compras: 41000, saldo: 0, ventasHist: [85, 88, 87, 90, 91, 93], obs: ['Ventas por delivery con 2 apps'] },
     { id: 'tecno', razon: 'Importaciones Tecno Lima S.A.C.', corto: 'Tecno Lima', ruc: '20646988951', regimen: 'Régimen General', rubro: 'Importación de accesorios', contacto: 'Kevin Chang', cel: '955 ••• 690', honorario: 800, trabajadores: 6, perfil: 3, ventas: 265800, compras: 203400, saldo: 3820, percepcion: true, ventasHist: [231, 244, 250, 239, 258, 266], obs: ['Percepciones en la importación'] },
-    { id: 'salud', razon: 'Botica Salud Total E.I.R.L.', corto: 'Botica Salud Total', ruc: '20627672072', regimen: 'MYPE Tributario', rubro: 'Botica', contacto: 'Milagros Torres', cel: '976 ••• 054', honorario: 350, trabajadores: 3, perfil: 1, ventas: 47900, compras: 36200, saldo: 0, ventasHist: [44, 45, 46, 46, 47, 48], obs: [] },
+    { id: 'salud', razon: 'Botica Vida Plena del Norte E.I.R.L.', corto: 'Botica Vida Plena', ruc: '20627672072', regimen: 'MYPE Tributario', rubro: 'Botica', contacto: 'Milagros Torres', cel: '976 ••• 054', honorario: 350, trabajadores: 3, perfil: 1, ventas: 47900, compras: 36200, saldo: 0, ventasHist: [44, 45, 46, 46, 47, 48], obs: [] },
     { id: 'andes', razon: 'Minimarket Los Andes S.A.C.', corto: 'Minimarket Los Andes', ruc: '20666920334', regimen: 'MYPE Tributario', rubro: 'Minimarket', contacto: 'Hugo Mamani', cel: '920 ••• 318', honorario: 400, trabajadores: 5, perfil: 4, ventas: 104300, compras: 88900, saldo: 0, ventasHist: [96, 97, 99, 101, 102, 104], obs: [] },
-    { id: 'espiga', razon: 'Panificadora La Espiga de Oro S.A.C.', corto: 'La Espiga de Oro', ruc: '20614509245', regimen: 'MYPE Tributario', rubro: 'Panadería y pastelería', contacto: 'Teresa Llanos', cel: '992 ••• 461', honorario: 400, trabajadores: 6, perfil: 3, ventas: 67500, compras: 41300, saldo: 0, ventasHist: [58, 59, 60, 62, 64, 68], obs: ['Diciembre: panetones por encargo'] },
+    { id: 'espiga', razon: 'Panificadora La Espiga de Oro S.A.C.', corto: 'La Espiga de Oro', ruc: '20695571845', regimen: 'MYPE Tributario', rubro: 'Panadería y pastelería', contacto: 'Teresa Llanos', cel: '992 ••• 461', honorario: 400, trabajadores: 6, perfil: 3, ventas: 67500, compras: 41300, saldo: 0, ventasHist: [58, 59, 60, 62, 64, 68], obs: ['Diciembre: panetones por encargo'] },
     { id: 'torre', razon: 'Inmobiliaria Torre Arequipa S.A.C.', corto: 'Torre Arequipa', ruc: '20685360676', regimen: 'Régimen General', rubro: 'Alquiler de oficinas', contacto: 'Alfredo Gamarra', cel: '999 ••• 507', honorario: 700, trabajadores: 2, perfil: 4, detraccion: { tasa: 10, que: 'arrendamiento de bienes' }, ventas: 88000, compras: 12600, saldo: 0, ventasHist: [88, 88, 88, 88, 88, 88], obs: ['12 oficinas alquiladas'] },
     { id: 'burbujas', razon: 'Lavandería Burbujas E.I.R.L.', corto: 'Lavandería Burbujas', ruc: '20630947317', regimen: 'Régimen Especial (RER)', rubro: 'Lavandería', contacto: 'Carla Ñique', cel: '968 ••• 935', honorario: 250, trabajadores: 2, perfil: 2, ventas: 21800, compras: 9700, saldo: 0, ventasHist: [19, 20, 21, 20, 22, 22], obs: [] },
     { id: 'fuerza', razon: 'Gimnasio Fuerza Total E.I.R.L.', corto: 'Gimnasio Fuerza Total', ruc: '20685891248', regimen: 'MYPE Tributario', rubro: 'Gimnasio', contacto: 'Diego Paredes', cel: '917 ••• 862', honorario: 350, trabajadores: 4, perfil: 3, ventas: 41200, compras: 15800, saldo: 2160, ventasHist: [36, 37, 39, 40, 41, 41], obs: [] },
@@ -88,12 +88,12 @@ window.DATOS = {
 
   /* Lo que falta para cerrar el mes, por empresa (sale del cruce con la propuesta SIRE). */
   faltantes: {
-    huascar: [
-      { tipo: 'Factura de compra', emisor: 'Grifos del Norte S.A.C.', doc: 'F003-018842', monto: 1840.5 },
+    mantaro: [
+      { tipo: 'Factura de compra', emisor: 'Grifos Ruta Norte Chancay S.A.C.', doc: 'F003-018842', monto: 1840.5 },
       { tipo: 'Factura de compra', emisor: 'Llantas Perú Andino S.A.C.', doc: 'F001-004517', monto: 3260 }
     ],
     rosa: [
-      { tipo: 'Factura de compra', emisor: 'Distribuidora Mercado Central E.I.R.L.', doc: 'F001-020331', monto: 2180.4 },
+      { tipo: 'Factura de compra', emisor: 'Distribuidora Mercado Tres Cruces E.I.R.L.', doc: 'F001-020331', monto: 2180.4 },
       { tipo: 'Factura de compra', emisor: 'Avícola San Fernando del Sur S.A.C.', doc: 'F002-117260', monto: 1475 },
       { tipo: 'Recibo de luz', emisor: '', doc: 'de {m0}', monto: 612.3 }
     ],
@@ -103,7 +103,7 @@ window.DATOS = {
       { tipo: 'Factura de compra', emisor: 'Lubricantes del Centro S.A.C.', doc: 'F001-002218', monto: 980 }
     ],
     pachacutec: [
-      { tipo: 'Factura de compra', emisor: 'Aceros Industriales Lima S.A.C.', doc: 'F002-087143', monto: 48600 },
+      { tipo: 'Factura de compra', emisor: 'Aceros Perfilados Huachipa S.A.C.', doc: 'F002-087143', monto: 48600 },
       { tipo: 'Valorización', emisor: 'Obra Condominio Los Sauces', doc: 'N.° 3', monto: 0 }
     ],
     kuntur: [
@@ -118,18 +118,18 @@ window.DATOS = {
       { tipo: 'Recibo de agua', emisor: '', doc: 'de {m0}', monto: 286.9 }
     ],
     courier: [
-      { tipo: 'Factura de compra', emisor: 'Combustibles Express S.A.C.', doc: 'F005-220187', monto: 2214 }
+      { tipo: 'Factura de compra', emisor: 'Combustibles Pampa Grande Sur S.A.C.', doc: 'F005-220187', monto: 2214 }
     ]
   },
 
   /* Diferencias que encontró el cruce (propuesta SUNAT vs. lo registrado). */
   diferencias: {
-    huascar: [
+    mantaro: [
       { tipo: 'anulado', texto: 'Factura F001-000231 de Servicios Mecánicos Rímac: el emisor la dio de baja en SUNAT. No se puede usar como crédito fiscal.', monto: 1180 },
       { tipo: 'falta', texto: '2 facturas de compra están en la propuesta de SUNAT pero el cliente no las mandó.', monto: 5100.5 }
     ],
     pachacutec: [
-      { tipo: 'nohabido', texto: 'Proveedor Inversiones Ferromax S.A.C. figura como NO HABIDO: revisar antes de usar el crédito fiscal de su factura.', monto: 15340 },
+      { tipo: 'nohabido', texto: 'Proveedor Inversiones Ferrocorp Andina S.A.C. figura como NO HABIDO: revisar antes de usar el crédito fiscal de su factura.', monto: 15340 },
       { tipo: 'falta', texto: 'La factura de acero de {m0} está en SUNAT y no llegó al estudio.', monto: 48600 }
     ],
     salud: [
@@ -143,7 +143,7 @@ window.DATOS = {
   /* Buzón SOL de todas las empresas. recibido = días antes de hoy; plazo = días hábiles para responder (0 = solo informativa). */
   buzon: [
     { id: 'b1', emp: 'rimac', tipo: 'Esquela', titulo: 'Inconsistencias entre el IGV declarado y el registro de compras', detalle: 'SUNAT compara el crédito fiscal del 621 de {m2} con el registro de compras del SIRE y encuentra S/ 2,864 de diferencia. Pide sustentar o rectificar.', recibido: 0, plazo: 5, nueva: true, quien: 'cpc', pasos: ['Revisar el registro de compras de {m2} contra el 621', 'Si la diferencia es real, rectificar antes de responder', 'Responder la esquela con el sustento'] },
-    { id: 'b2', emp: 'huascar', tipo: 'Comunicación', titulo: 'Inconsistencias en la cuenta de detracciones', detalle: 'SUNAT avisa que hay declaraciones de periodos anteriores con diferencias; si no se corrigen, los fondos de detracción podrían ingresar como recaudación.', recibido: 1, plazo: 10, nueva: true, quien: 'gs', pasos: ['Ubicar los periodos observados', 'Corregir o sustentar', 'Confirmar que el saldo de detracciones quede libre'] },
+    { id: 'b2', emp: 'mantaro', tipo: 'Comunicación', titulo: 'Inconsistencias en la cuenta de detracciones', detalle: 'SUNAT avisa que hay declaraciones de periodos anteriores con diferencias; si no se corrigen, los fondos de detracción podrían ingresar como recaudación.', recibido: 1, plazo: 10, nueva: true, quien: 'gs', pasos: ['Ubicar los periodos observados', 'Corregir o sustentar', 'Confirmar que el saldo de detracciones quede libre'] },
     { id: 'b3', emp: 'pachacutec', tipo: 'Resolución de multa', titulo: 'Multa por presentar fuera de plazo (marzo 2026)', detalle: 'Es de antes de que la empresa llegara al estudio. Con la gradualidad, si se paga con la rebaja antes de que se vuelva exigible, el monto baja mucho.', recibido: 3, plazo: 20, nueva: false, quien: 'cpc', multa: true, pasos: ['Calcular la rebaja por gradualidad a la fecha de pago', 'Decidir: pagar con la rebaja o reclamar (20 días hábiles, art. 137)', 'Guardar la constancia en la ficha'] },
     { id: 'b4', emp: 'lenador', tipo: 'Carta inductiva', titulo: 'Ingresos por pagos con tarjetas y billeteras digitales', detalle: 'SUNAT cruzó lo que la pollería cobró con tarjeta, Yape y Plin contra sus ventas declaradas y pide revisar si todo está declarado.', recibido: 2, plazo: 7, nueva: true, quien: 'gs', pasos: ['Bajar el reporte de cobros del POS y billeteras', 'Comparar con las ventas declaradas', 'Responder con el sustento'] },
     { id: 'b5', emp: 'tecno', tipo: 'Requerimiento', titulo: 'Sustentar las percepciones aplicadas en {m3}', detalle: 'SUNAT pide los comprobantes de percepción del IGV en importación que la empresa aplicó en el 621 de {m3} de {a3}.', recibido: 1, plazo: 3, nueva: true, quien: 'gs', pasos: ['Juntar las DAM y los comprobantes de percepción de {m3}', 'Cruzarlos con lo aplicado en la casilla 171', 'Presentar el sustento en el plazo'] },
@@ -153,10 +153,10 @@ window.DATOS = {
 
   /* Comprobantes que los clientes mandaron por WhatsApp y el sistema ya leyó. */
   recibidos: [
-    { id: 'r1', emp: 'rosa', emisor: 'Distribuidora Mercado Central E.I.R.L.', ruc: '20512077634', doc: 'F001-020331', dia: 28, base: 1847.8, igv: 332.6, valido: true, foto: 'factura' },
-    { id: 'r2', emp: 'quispe', emisor: 'Repuestos Wilson E.I.R.L.', ruc: '20601993041', doc: 'F001-009934', dia: 26, base: 2449.15, igv: 440.85, valido: true, foto: 'factura' },
+    { id: 'r1', emp: 'rosa', emisor: 'Distribuidora Mercado Tres Cruces E.I.R.L.', ruc: '20512077634', doc: 'F001-020331', dia: 28, base: 1847.8, igv: 332.6, valido: true, foto: 'factura' },
+    { id: 'r2', emp: 'quispe', emisor: 'Repuestos Wilson E.I.R.L.', ruc: '20694233601', doc: 'F001-009934', dia: 26, base: 2449.15, igv: 440.85, valido: true, foto: 'factura' },
     { id: 'r3', emp: 'kuntur', emisor: 'Textiles Hilandería del Sur S.A.C.', ruc: '20455128910', doc: 'F001-055602', dia: 30, base: 10576.27, igv: 1903.73, valido: true, foto: 'factura' },
-    { id: 'r4', emp: 'burbujas', emisor: 'Químicos Limpios Perú S.A.C.', ruc: '20603318227', doc: 'F001-006611', dia: 20, base: 694.92, igv: 125.08, valido: true, foto: 'ticket' },
+    { id: 'r4', emp: 'burbujas', emisor: 'Químicos Limpios Perú S.A.C.', ruc: '20695221127', doc: 'F001-006611', dia: 20, base: 694.92, igv: 125.08, valido: true, foto: 'ticket' },
     { id: 'r5', emp: 'rosa', emisor: 'Comercial Don Lucho E.I.R.L.', ruc: '20548811903', doc: 'B001-004471', dia: 29, base: 245.76, igv: 44.24, valido: false, motivo: 'Es una BOLETA: no da crédito fiscal. Se registra como gasto sin IGV.', foto: 'ticket' }
   ],
 
@@ -164,8 +164,8 @@ window.DATOS = {
   honorariosHist: [9.1, 9.4, 9.4, 10.2, 10.6, 10.6, 11.1, 11.1, 11.4, 11.8, 12.3, 12.48],
   /* Cómo va el cobro del mes: pagado (con día y medio), pendiente o vencido (también debe el mes anterior). */
   cobros: {
-    rimac: { estado: 'pagado', dia: 1, medio: 'Transferencia' }, huascar: { estado: 'pendiente' }, rosa: { estado: 'pagado', dia: 1, medio: 'Yape' },
-    sanjudas: { estado: 'pagado', dia: 2, medio: 'Yape' }, andina: { estado: 'pagado', dia: 1, medio: 'Transferencia' }, quispe: { estado: 'vencido', debe: 2 },
+    rimac: { estado: 'pagado', dia: 1, medio: 'Transferencia' }, mantaro: { estado: 'pendiente' }, rosa: { estado: 'pagado', dia: 1, medio: 'Yape' },
+    clavo: { estado: 'pagado', dia: 2, medio: 'Yape' }, andina: { estado: 'pagado', dia: 1, medio: 'Transferencia' }, quispe: { estado: 'vencido', debe: 2 },
     vallejo: { estado: 'pagado', dia: 1, medio: 'Transferencia' }, pachacutec: { estado: 'pendiente' }, esperanza: { estado: 'pagado', dia: 2, medio: 'Yape' },
     kuntur: { estado: 'pendiente' }, lenador: { estado: 'pagado', dia: 1, medio: 'Plin' }, tecno: { estado: 'pagado', dia: 1, medio: 'Transferencia' },
     salud: { estado: 'pendiente' }, andes: { estado: 'pagado', dia: 2, medio: 'Yape' }, espiga: { estado: 'pendiente' },

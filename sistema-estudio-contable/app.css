@@ -364,7 +364,7 @@ svg { display: block; }
 
 .cuentas { width: 100%; border-collapse: collapse; font-size: 15px; }
 .cuentas td { padding: 9px 0; border-bottom: 1px solid var(--linea); }
-.cuentas td:last-child { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 12px; }
+.cuentas td:last-child:not([colspan]) { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 12px; }
 .cuentas tr.total td { border-bottom: 0; padding-top: 12px; font-size: 17px; }
 .cuentas tr.total td:last-child { font-family: var(--display); font-size: 28px; color: var(--azul); }
 .cuentas .menos td:last-child { color: var(--verde); }
@@ -585,3 +585,7 @@ a.kpi, a.chip, a.fila, .fila__n { text-decoration: none; }
 /* La firma no se come la columna del texto (con nombres de estudio largos quedaba una palabra por línea). */
 .firmada img { max-width: 46%; object-fit: contain; object-position: left center; }
 .firmada__t { flex: 1 1 8.5rem; min-width: 0; overflow-wrap: anywhere; }
+/* Tablet: el nombre del estudio como antetítulo (el riel angosto solo lleva el monograma). */
+@media (min-width: 720px) and (max-width: 1279px) {
+  .contenido::before { content: attr(data-estudio); display: block; max-width: 1240px; margin: -8px auto 12px; font-family: var(--texto); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
