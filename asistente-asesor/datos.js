@@ -94,8 +94,8 @@ window.DATOS = {
     },
     {
       id: 'lin', op: 'alquiler', tipo: 'Departamento', distrito: 'Lince', ref: 'Cerca de la Av. Arequipa',
-      titulo: 'Departamento de 2 dormitorios', corto: 'el depa de Lince', precio: 2400, moneda: 'PEN',
-      area: 68, techada: 68, dorm: 2, banos: 1, est: 0, piso: '3 de 7', antig: '10 años', mant: 240,
+      titulo: 'Departamento de 1 dormitorio', corto: 'el depa de Lince', precio: 1850, moneda: 'PEN',
+      area: 50, techada: 50, dorm: 1, banos: 1, est: 0, piso: '3 de 7', antig: '10 años', mant: 190,
       mantIncluye: 'agua y vigilancia', condiciones: '1 mes adelantado y 1 de garantía · contrato de 1 año',
       extras: ['Amoblado', 'Ascensor', 'Mascotas pequeñas', 'Cerca del Metropolitano'],
       fotos: ['lin-sala'], portales: ['Adondevivir', 'Marketplace'],

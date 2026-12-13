@@ -44,7 +44,7 @@
   const hab = (n) => { let d = HOY; let k = 0; const p = n > 0 ? 1 : -1; while (k < Math.abs(n)) { d = sumar(d, p); if (diaDeVisitas(d)) k++; } return d; };
   const mins = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
   const horaTxt = (h) => { const [a, b] = h.split(':').map(Number); let x = a % 12; if (x === 0) x = 12; return `${x}:${String(b).padStart(2, '0')}${NBSP}${a >= 12 ? 'p.' + NBSP + 'm.' : 'a.' + NBSP + 'm.'}`; };
-  const reloj12 = (h) => horaTxt(h).split(' ')[0];
+  const reloj12 = (h) => horaTxt(h).split(/[ \u00a0]/)[0];
   const diaN = (s) => `${DIAS[dsem(s)]} ${dnum(s)}`;
   const diaC = (s) => `${DIAS_C[dsem(s)]} ${dnum(s)}`;
   const diaLargo = (s) => `${DIAS[dsem(s)]} ${dnum(s)} de ${MESES[+s.slice(5, 7) - 1]}`;
@@ -315,7 +315,7 @@
   function filaVisita(a, conDia) {
     const quien = a.tipo === 'llamada' ? `Llamada a ${a.p.nombre} · propietario` : a.p.nombre;
     const que = a.inm ? etiqueta(a.inm) : `${a.p.capta.inmueble} · lo llama usted`;
-    const [hn, hs] = horaTxt(a.h).split(/ (.+)/);
+    const [hn, hs] = horaTxt(a.h).split(/[ \u00a0](.+)/);
     return `<a class="visita" href="#/interesado/${a.p.id}"><span class="visita__h"><b>${hn}</b><small>${hs}</small>${conDia ? `<small class="visita__d">${esc(relDia(a.f))}</small>` : ''}</span>` +
       `<span class="visita__c"><b>${esc(quien)}</b><span>${esc(que)}${a.con ? ' · ' + esc(a.con.toLowerCase()) : ''}</span></span>` +
       `<span class="estado ${a.estado === 'Por confirmar' ? 'e-pend' : 'e-ok'}">${esc(a.estado)}</span></a>`;
