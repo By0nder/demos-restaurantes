@@ -13,13 +13,13 @@
   --tx: #111C2E; --tx-2: #44516A; --tx-3: #5F6A82;
   --azul: #1C3B6E; --azul-h: #15305C; --azul-tx: #1F4A8F; --azul-suave: #E7EDF8; --foco: #2F6FE0;
   --ambar: #E39B2D; --ambar-tx: #8A5300; --ambar-suave: #FDF3E2;
-  --caliente: #B8381F; --caliente-f: #C8402B; --caliente-suave: #FBE9E5;
+  --caliente: #B8381F; --caliente-f: #C8402B; --punto-bg: #C8402B; --caliente-suave: #FBE9E5;
   --tibio: #9A5900; --tibio-f: #F0A63A; --tibio-suave: #FDF1DC;
   --frio: #4A6485; --frio-f: #7B93B2; --frio-suave: #E8EEF5;
   --ok: #157A42; --ok-suave: #E3F4EA;
   --noche-suave: #ECEAFB; --noche-tx: #4535C0;
-  --wa-fondo: #EFEAE2; --wa-in: #FFFFFF; --wa-out: #D9FDD3; --wa-tx: #111B21; --wa-tx-2: #667781; --wa-cab: #FFFFFF;
-  --wa-borde: #E9EDEF; --wa-dia: #FFFFFF; --wa-link: #027EB5; --wa-tick: #53BDEB; --wa-ficha: rgba(11, 20, 26, .06);
+  --wa-fondo: #EFEAE2; --wa-in: #FFFFFF; --wa-out: #D9FDD3; --wa-tx: #111B21; --wa-tx-2: #55646C; --wa-cab: #FFFFFF;
+  --wa-borde: #E9EDEF; --wa-dia: #FFFFFF; --wa-link: #006A99; --wa-tick: #53BDEB; --wa-out-tx-2: #55646C; --wa-ficha: rgba(11, 20, 26, .06);
   --wa-nota-bg: #FFF5C4; --wa-nota-tx: #54470F; --wa-prog: #8CCB97;
   --g-fuera: #5B4BD6; --g-dentro: #BA7F16; --g-col: #F6F7FA; --g-banda: rgba(91, 75, 214, .09); --g-linea: rgba(17, 28, 46, .07);
   --sombra: 0 1px 2px rgba(17, 28, 46, .05), 0 4px 14px rgba(17, 28, 46, .05);
@@ -31,13 +31,13 @@
   --tx: #E7ECF4; --tx-2: #B3BED0; --tx-3: #8F9BB0;
   --azul: #3C6AC7; --azul-h: #4A78D4; --azul-tx: #9DB9F0; --azul-suave: #1A2A47; --foco: #7FA8FF;
   --ambar: #E39B2D; --ambar-tx: #F2B65A; --ambar-suave: #2A2214;
-  --caliente: #FF8A72; --caliente-f: #E8644B; --caliente-suave: #3A1F1B;
+  --caliente: #FF8A72; --caliente-f: #E8644B; --punto-bg: #C23A24; --caliente-suave: #3A1F1B;
   --tibio: #F5C26B; --tibio-f: #E0A43C; --tibio-suave: #33280F;
   --frio: #9FB7D8; --frio-f: #6F8AAB; --frio-suave: #1C2A3D;
   --ok: #4CC38A; --ok-suave: #12301F;
   --noche-suave: #221F45; --noche-tx: #B3A9FF;
   --wa-fondo: #0B141A; --wa-in: #202C33; --wa-out: #005C4B; --wa-tx: #E9EDEF; --wa-tx-2: #8696A0; --wa-cab: #202C33;
-  --wa-borde: #2A3942; --wa-dia: #182229; --wa-link: #53BDEB; --wa-ficha: rgba(0, 0, 0, .22);
+  --wa-borde: #2A3942; --wa-dia: #182229; --wa-link: #53BDEB; --wa-ficha: rgba(0, 0, 0, .22); --wa-out-tx-2: #BCC9CE;
   --wa-nota-bg: #1D2A30; --wa-nota-tx: #E8D48B; --wa-prog: #2E7D68;
   --g-fuera: #8574F0; --g-dentro: #C98A22; --g-col: #142035; --g-banda: rgba(133, 116, 240, .13); --g-linea: rgba(231, 236, 244, .07);
   --sombra: 0 1px 2px rgba(0, 0, 0, .3);
@@ -125,7 +125,7 @@ ul, ol { padding: 0; list-style: none; }
 .pestana[aria-current]::before { content: ""; position: absolute; top: 0; left: 24%; right: 24%; height: 3px; border-radius: 0 0 3px 3px; background: currentColor; }
 .punto {
   position: absolute; top: 7px; left: calc(50% + 5px); display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
-  border-radius: 9px; background: var(--caliente-f); color: #fff; font-size: 11px; font-weight: 800; line-height: 1; box-shadow: 0 0 0 2px var(--sup);
+  border-radius: 9px; background: var(--punto-bg); color: #fff; font-size: 11px; font-weight: 800; line-height: 1; box-shadow: 0 0 0 2px var(--sup);
 }
 .contenido { min-width: 0; padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 .contenido:focus { outline: none; }
@@ -192,7 +192,7 @@ ul, ol { padding: 0; list-style: none; }
 .sec-t { display: flex; align-items: center; gap: 10px; margin: 30px 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
 .sec-t a { margin-left: auto; padding: 10px 0; font-size: 14px; font-weight: 650; color: var(--azul-tx); text-decoration: none; }
 .sec-t a:hover { text-decoration: underline; }
-.cuenta { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--caliente-f); color: #fff; font-size: 13px; }
+.cuenta { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--punto-bg); color: #fff; font-size: 13px; }
 .sec-sub { margin: -4px 0 12px; font-size: 14px; color: var(--tx-3); }
 .nota { margin-top: 10px; font-size: 12.5px; color: var(--tx-3); }
 .lista { display: grid; gap: 8px; }
@@ -281,7 +281,7 @@ ul, ol { padding: 0; list-style: none; }
 .noche__sub { margin-top: 12px; font-size: 15.5px; line-height: 1.5; color: #BAC6DA; max-width: 58ch; }
 .noche__datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; max-width: 560px; }
 .noche__datos li { padding: 10px 11px; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .09); }
-.noche__datos b { display: block; font-size: 20px; font-weight: 800; color: #fff; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.noche__datos b { display: block; font-size: clamp(16px, 4.7vw, 20px); font-weight: 800; color: #fff; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .noche__datos span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.3; color: #A9B6CC; }
 @media (min-width: 720px) { .noche { padding: 30px 30px 26px; } .noche__datos b { font-size: 24px; } }
 .noche__notis { display: none; }
@@ -330,6 +330,7 @@ ul, ol { padding: 0; list-style: none; }
   background: var(--wa-in); color: var(--wa-tx); font-size: 14.5px; line-height: 1.38; box-shadow: 0 1px .5px rgba(11, 20, 26, .13); overflow-wrap: anywhere;
 }
 .burbuja.mia { align-self: flex-end; background: var(--wa-out); }
+.burbuja.mia time, .burbuja.mia .wa-ficha__t span:not(.wa-ficha__ver), .burbuja.mia .wa-prev__t span, .burbuja.mia .wa-prev__t small { color: var(--wa-out-tx-2); }
 .burbuja time { float: right; display: inline-flex; align-items: center; gap: 3px; margin: 7px 0 -4px 10px; font-size: 11px; line-height: 1; color: var(--wa-tx-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .burbuja time .visto { color: var(--wa-tick); }
 .burbuja.prog { background: transparent; box-shadow: none; border: 1.5px dashed var(--wa-prog); }

@@ -6,13 +6,15 @@
   const D = window.DATOS;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = (s) => nb(String(s == null ? '' : s)).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ico = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const punto = (t) => (/[.!?]$/.test(t) ? t : t + '.');
   const del = (corto) => corto.replace(/^el /, 'del ').replace(/^la /, 'de la ');
   const NBSP = '\u00a0';
+  // Que «S/ 1,900», «10:00 a. m.», «24 h» o «68 m²» nunca se partan al final de una línea.
+  const nb = (t) => t.replace(/(S\/|US\$) (?=\d)/g, '$1' + NBSP).replace(/(\d) ([ap])\. m\./g, '$1' + NBSP + '$2.' + NBSP + 'm.').replace(/(\d) (h|m²)(?=[\s.,;:)<]|$)/g, '$1' + NBSP + '$2');
   const prom = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
   const WA_KALLARI = 'https://wa.me/51941571821?text=Hola%20Jos%C3%A9%2C%20vi%20la%20demo%20del%20asistente%20para%20asesores';
   const reducido = matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,7 +43,7 @@
   const diaDeVisitas = (s) => dsem(s) !== 0 && !esFeriado(s);
   const hab = (n) => { let d = HOY; let k = 0; const p = n > 0 ? 1 : -1; while (k < Math.abs(n)) { d = sumar(d, p); if (diaDeVisitas(d)) k++; } return d; };
   const mins = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
-  const horaTxt = (h) => { const [a, b] = h.split(':').map(Number); let x = a % 12; if (x === 0) x = 12; return `${x}:${String(b).padStart(2, '0')} ${a >= 12 ? 'p. m.' : 'a. m.'}`; };
+  const horaTxt = (h) => { const [a, b] = h.split(':').map(Number); let x = a % 12; if (x === 0) x = 12; return `${x}:${String(b).padStart(2, '0')}${NBSP}${a >= 12 ? 'p.' + NBSP + 'm.' : 'a.' + NBSP + 'm.'}`; };
   const reloj12 = (h) => horaTxt(h).split(' ')[0];
   const diaN = (s) => `${DIAS[dsem(s)]} ${dnum(s)}`;
   const diaC = (s) => `${DIAS_C[dsem(s)]} ${dnum(s)}`;
@@ -86,7 +88,7 @@
   const duracion = (min) => { const h = Math.floor(min / 60); const m = Math.round(min % 60); return h ? (m ? `${h} h ${m} min` : `${h} h`) : `${m} min`; };
 
   /* ───────── Dinero ───────── */
-  const dinero = (n, mon) => (mon === 'USD' ? 'US$ ' : 'S/ ') + nf.format(Math.round(n));
+  const dinero = (n, mon) => (mon === 'USD' ? 'US$' : 'S/') + NBSP + nf.format(Math.round(n));
   const precio = (i) => dinero(i.precio, i.moneda) + (i.op === 'alquiler' ? ' al mes' : '');
   function precioOtro(i) {
     const paso = i.op === 'venta' ? 1000 : 10;
@@ -278,7 +280,7 @@
   }
   function controles() {
     const fin = REP.n >= repTotal();
-    return `<div class="rep-ctrl" id="rep-ctrl">${fin ? `<button class="btn btn-3 btn-chico" type="button" data-acc="rep-otra">${ico('repetir', 'ico-s')} Ver de nuevo</button>` : `<button class="btn btn-3 btn-chico" type="button" data-acc="rep-saltar">${ico('saltar', 'ico-s')} Ver todo de una vez</button>`}<span class="rep-ctrl__t">${fin ? 'Así lo encontró Lucía al despertar.' : 'Conversación de anoche, a velocidad real.'}</span></div>`;
+    return `<div class="rep-ctrl" id="rep-ctrl">${fin ? `<button class="btn btn-3 btn-chico" type="button" data-acc="rep-otra">${ico('repetir', 'ico-s')} Ver de nuevo</button>` : `<button class="btn btn-3 btn-chico" type="button" data-acc="rep-saltar">${ico('saltar', 'ico-s')} Ver todo de una vez</button>`}<span class="rep-ctrl__t">${fin ? 'Así lo encontró Sofía al despertar.' : 'Conversación de anoche, en repetición rápida.'}</span></div>`;
   }
   function otrosAvisos() {
     const c = ESTRELLA;
@@ -318,7 +320,7 @@
       `<span class="visita__c"><b>${esc(quien)}</b><span>${esc(que)}${a.con ? ' · ' + esc(a.con.toLowerCase()) : ''}</span></span>` +
       `<span class="estado ${a.estado === 'Por confirmar' ? 'e-pend' : 'e-ok'}">${esc(a.estado)}</span></a>`;
   }
-  function notis() { // pantalla bloqueada de Lucía esa noche (solo en pantallas anchas)
+  function notis() { // pantalla bloqueada de Sofía esa noche (solo en pantallas anchas)
     const c = ESTRELLA; const ag = c.msgs.find((m) => m.agenda);
     const n = (i, app, h, t, sub) => `<div class="noti"><span class="noti__app">${ico(i, 'ico-xs')}${app}<time>${horaTxt(h)}</time></span><b>${esc(t)}</b><span>${esc(sub)}</span></div>`;
     return `<div class="noche__notis" aria-hidden="true">` +
@@ -359,12 +361,12 @@
       const e = $('#tel-escribe'); if (e) e.remove();
       const prev = REP.n ? ESTRELLA.msgs[REP.n - 1].f : null;
       if (m.f !== prev) ch.insertAdjacentHTML('beforeend', `<div class="wa-dia">${esc(relLargo(m.f))}</div>`);
-      ch.insertAdjacentHTML('beforeend', burbuja(m));
+      ch.insertAdjacentHTML('beforeend', nb(burbuja(m)));
       REP.n++;
       ch.scrollTop = ch.scrollHeight;
       const hora = $('#tel-hora'); if (hora) hora.textContent = reloj12(m.h);
       const est = $('#tel-estado'); if (est) est.textContent = 'en línea';
-      if (m.anota) { const li = $(`#anota li[data-k="${m.anota}"]`); if (li) { const a = ANOTA.find((x) => x[0] === m.anota); li.dataset.ok = '1'; li.innerHTML = `<span class="anota__i">${ico('check', 'ico-s')}</span><span><span class="anota__k">${a[1]}</span><span class="anota__v">${esc(a[2]())}</span></span>`; li.classList.add('recien'); } }
+      if (m.anota) { const li = $(`#anota li[data-k="${m.anota}"]`); if (li) { const a = ANOTA.find((x) => x[0] === m.anota); li.dataset.ok = '1'; li.innerHTML = nb(`<span class="anota__i">${ico('check', 'ico-s')}</span><span><span class="anota__k">${a[1]}</span><span class="anota__v">${esc(a[2]())}</span></span>`); li.classList.add('recien'); } }
       REP.t = setTimeout(repPaso, m.de === 'el' ? 500 : 650);
     }, espera);
   }
@@ -381,8 +383,8 @@
     REP.obs.observe(tel);
   }
   function repRedibujar() {
-    const t = $('.telefono'); if (t) t.outerHTML = telefono();
-    const a = $('#anota'); if (a) a.outerHTML = checklist();
+    const t = $('.telefono'); if (t) t.outerHTML = nb(telefono());
+    const a = $('#anota'); if (a) a.outerHTML = nb(checklist());
     const c = $('#rep-ctrl'); if (c) c.outerHTML = controles();
     const ch = $('#tel-chat'); if (ch) ch.scrollTop = ch.scrollHeight;
   }
@@ -394,7 +396,8 @@
     const lista = filtro === 'todos' ? INT : INT.filter((p) => p.temp === filtro);
     const chip = (id, t) => `<button class="filtro" type="button" data-acc="filtro" data-f="${id}" aria-pressed="${filtro === id}">${t}</button>`;
     return `<section class="vista">${cinta()}<div class="cab"><h1>Interesados</h1><p class="sub">Ordenados por qué tan cerca están de comprar o alquilar. El asistente los califica en la misma conversación: forma de pago, presupuesto y fecha de mudanza.</p></div>` +
-      `<div class="filtros" role="group" aria-label="Filtrar por temperatura">${chip('todos', `Todos <b>${INT.length}</b>`)}${chip('caliente', `Calientes <b>${n('caliente')}</b>`)}${chip('tibio', `Tibios <b>${n('tibio')}</b>`)}${chip('frio', `Fríos <b>${n('frio')}</b>`)}</div>` +
+      `<div class="filtros" role="group" aria-label="Filtrar por temperatura">${chip('todos', `En conversación <b>${INT.length}</b>`)}${chip('caliente', `Calientes <b>${n('caliente')}</b>`)}${chip('tibio', `Tibios <b>${n('tibio')}</b>`)}${chip('frio', `Fríos <b>${n('frio')}</b>`)}</div>` +
+      `<p class="nota nota-int">En los últimos 7 días le escribieron ${K.total}; aquí están los ${INT.length} que siguen en conversación con su asistente. El conteo completo de la semana está en Resumen.</p>` +
       `<div class="lista" id="lista-int">${lista.map((p) => filaInt(p)).join('')}</div>` +
       `<p class="nota">Puntaje de 0 a 100: sube si la forma de pago, el presupuesto y la fecha calzan con el inmueble; baja si solo está mirando.</p>${pie()}</section>`;
   }
@@ -452,8 +455,8 @@
       const sem = SEMANA.filter((x) => x.inm === i.id).length;
       const ag = AGENDA.filter((a) => a.inm === i).length;
       return `<article class="inm tarjeta"><a class="inm__foto" href="#/ficha/${i.id}">${foto(i.fotos[0], '', '(min-width: 1200px) 360px, (min-width: 640px) 50vw, 100vw')}<span class="inm__op">${i.op === 'venta' ? 'Venta' : 'Alquiler'}</span></a>` +
-        `<div class="inm__c"><p class="inm__p">${esc(precio(i))}</p><h2 class="inm__t">${esc(i.titulo)}</h2><p class="inm__d">${esc(i.distrito)} · ${i.area} m² · ${i.dorm} dorm.${i.mant ? ` · mant. S/ ${nf.format(i.mant)}` : ''}</p>` +
-        `<p class="inm__s"><span><b>${sem}</b> interesados esta semana</span><span><b>${ag}</b> en agenda</span></p><p class="inm__pt">${esc(i.portales.join(' · '))}</p>` +
+        `<div class="inm__c"><p class="inm__p">${esc(precio(i))}</p><h2 class="inm__t">${esc(i.titulo)}</h2><p class="inm__d">${esc(i.distrito)} · ${i.area}${NBSP}m² · ${i.dorm} dorm.${i.mant ? ` · mant. S/${NBSP}${nf.format(i.mant)}` : ''}</p>` +
+        `<p class="inm__s"><span><b>${sem}</b> le escribieron esta semana</span><span><b>${ag}</b> en agenda</span></p><p class="inm__pt">${esc(i.portales.join(' · '))}</p>` +
         `<div class="inm__b"><a class="btn btn-3 btn-chico" href="#/ficha/${i.id}">Ver ficha</a><button class="btn btn-wa btn-chico" type="button" data-acc="compartir" data-id="${i.id}">${ico('wa', 'ico-s')} Compartir</button></div></div></article>`;
     };
     return `<section class="vista">${cinta()}<div class="cab"><h1>Cartera</h1><p class="sub">${D.inmuebles.length} inmuebles publicados en sus portales. De cada uno, el asistente sabe el precio, el mantenimiento, las condiciones y las respuestas a las preguntas de siempre.</p></div>` +
@@ -470,9 +473,9 @@
       `<div class="ficha-c"><p class="ficha-op">${i.op === 'venta' ? 'Venta' : 'Alquiler'} · ${esc(i.tipo)}</p><h1>${esc(i.titulo)}</h1><p class="ficha-lug">${ico('pin', 'ico-s')}${esc(i.distrito)} · ${esc(i.ref)}</p>` +
       `<p class="ficha-precio">${esc(precio(i))}<small>${esc(precioOtro(i))}</small></p>` +
       `<div class="specs">${spec(`${i.area} m²`, i.terreno ? `de terreno · ${i.techada} m² construidos` : `${i.techada} m² techados`, 'area')}${spec(i.dorm, i.dorm === 1 ? 'dormitorio' : 'dormitorios', 'cama')}${spec(i.banos, i.banos === 1 ? 'baño' : 'baños', 'bano')}${spec(i.est || 'Sin', i.est === 1 ? 'estacionamiento' : 'estacionamientos', 'auto')}${spec(esc(i.piso), i.terreno ? 'casa' : 'piso', 'cartera')}${spec(esc(i.antig), 'antigüedad', 'reloj')}</div>` +
-      (i.mant ? `<p class="ficha-mant"><b>Mantenimiento: S/ ${nf.format(i.mant)} al mes.</b> Incluye ${esc(i.mantIncluye)}.</p>` : '') +
+      (i.mant ? `<p class="ficha-mant"><b>Mantenimiento: S/${NBSP}${nf.format(i.mant)} al mes.</b> Incluye ${esc(i.mantIncluye)}.</p>` : '') +
       (i.condiciones ? `<p class="ficha-mant"><b>Para entrar:</b> ${esc(i.condiciones)}.</p>` : '') +
-      (i.op === 'venta' ? `<p class="ficha-mv">${ico(mv ? 'check' : 'info', 'ico-s')}${mv ? `Entra en crédito Mivivienda (valor máximo S/ ${nf.format(D.mivivienda)}).` : `No entra en Mivivienda: pasa el valor máximo de S/ ${nf.format(D.mivivienda)}.`}</p>` : '') +
+      (i.op === 'venta' ? `<p class="ficha-mv">${ico(mv ? 'check' : 'info', 'ico-s')}${mv ? `Entra en crédito Mivivienda (valor máximo S/${NBSP}${nf.format(D.mivivienda)}).` : `No entra en Mivivienda: pasa el valor máximo de S/ ${nf.format(D.mivivienda)}.`}</p>` : '') +
       `<ul class="chips">${i.extras.map((x) => `<li class="chip">${esc(x)}</li>`).join('')}</ul>` +
       `<div class="acciones"><button class="btn btn-1" type="button" data-acc="agendar" data-id="${i.id}">${ico('visitas', 'ico-s')} Agendar visita</button><button class="btn btn-wa" type="button" data-acc="compartir" data-id="${i.id}">${ico('wa', 'ico-s')} Compartir por WhatsApp</button></div></div></div>` +
       `<section class="tarjeta pad qa"><h2 class="mini-t">Lo que el asistente responde solo de este inmueble</h2><dl>${i.preguntas.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join('')}</dl><p class="nota">Si le preguntan algo que no está aquí, no inventa: se lo pasa a usted.</p></section>${pie()}</section>`;
@@ -515,13 +518,13 @@
       `<section class="tarjeta pad"><h2 class="mini-t">A qué hora le escriben</h2>${grafico()}${tablaSemana()}</section>` +
       `<div class="versus"><section class="vs vs--sin"><h2>${ico('luna', 'ico-s')} Sin asistente</h2><ul><li>Esperaban <b>${h} horas</b> en promedio, hasta que usted volvía a atender.</li><li>El de las 11 p. m. ya escribió a <b>otros 4 avisos</b>.</li><li>Los califica uno por uno, <b>al día siguiente</b>.</li></ul></section>` +
       `<section class="vs vs--con"><h2>${ico('rayo', 'ico-s')} Con su asistente</h2><ul><li>Respuesta en <b>${K.resp} segundos</b>, a cualquier hora.</li><li><b>${K.citasFuera} citas</b> agendadas mientras usted no atendía.</li><li>Cada uno llega <b>calificado</b>: pago, presupuesto y fecha.</li></ul></section></div>` +
-      `<p class="costo">${ico('oferta', 'ico-s')}<span>Un aviso destacado en Urbania cuesta S/ ${D.urbaniaDestacado} al mes más IGV (tarifa para profesionales, diciembre de 2026). Cada interesado que se va sin respuesta es plata de ese aviso que se pierde.</span></p>` +
+      `<p class="costo">${ico('oferta', 'ico-s')}<span>Un aviso destacado en Urbania cuesta S/${NBSP}${D.urbaniaDestacado} al mes más IGV (tarifa para profesionales, diciembre de 2026). Cada interesado que se va sin respuesta es plata de ese aviso que se pierde.</span></p>` +
       `<h2 class="sec-t">Los que le escribieron fuera de su horario</h2><ul class="rl">${FUERA.map(fila).join('')}</ul>${cta('¿Y sus avisos? Que nadie se quede sin respuesta')}${pie()}</section>`;
   }
 
   /* ───────── AJUSTES ───────── */
   const AJ = [
-    { g: 'Lo que contesta solo', items: [['precio', 'Precio, mantenimiento y lo que incluye'], ['ficha', 'Manda la ficha con fotos'], ['regl', 'Mascotas, estacionamiento y reglamento'], ['req', 'Requisitos para alquilar'], ['mv', `Si entra en Mivivienda (valor máximo S/ ${nf.format(D.mivivienda)})`], ['agenda', 'Agenda visitas en sus horarios']] },
+    { g: 'Lo que contesta solo', items: [['precio', 'Precio, mantenimiento y lo que incluye'], ['ficha', 'Manda la ficha con fotos'], ['regl', 'Mascotas, estacionamiento y reglamento'], ['req', 'Requisitos para alquilar'], ['mv', `Si entra en Mivivienda (valor máximo S/${NBSP}${nf.format(D.mivivienda)})`], ['agenda', 'Agenda visitas en sus horarios']] },
     { g: 'Lo que siempre le pasa a usted', fijo: true, items: [['ofertas', 'Ofertas y pedidos de descuento'], ['comision', 'Preguntas por comisión'], ['prop', 'Propietarios que quieren vender o alquilar'], ['quejas', 'Quejas o lo que no sabe responder']] },
     { g: 'Seguimiento', items: [['recordar', 'Recordatorio con la ubicación el día de la visita, 8:00 a. m.'], ['despues', '«¿Qué le pareció?» 24 horas después de la visita'], ['parecido', 'Avisa a quien buscaba algo parecido cuando entra un inmueble nuevo'], ['insiste', 'Si no le contestan, no insiste: se lo deja a usted']] }
   ];
@@ -544,7 +547,7 @@
   let alCerrar = null;
   function abrirHoja({ etq, titulo, cuerpo, pie: piso = '' }) {
     const a = $('#aviso'); if (a && a.parentNode === hoja) document.body.appendChild(a);
-    hoja.innerHTML = `<div class="hoja__cab"><h2 id="hoja-titulo">${etq ? `<span class="etq">${etq}</span>` : ''}${titulo}</h2><button class="hoja__cerrar" type="button" data-acc="cerrar" aria-label="Cerrar">${ico('cerrar')}</button></div><div class="hoja__cuerpo">${cuerpo}</div>${piso ? `<div class="hoja__pie">${piso}</div>` : ''}`;
+    hoja.innerHTML = nb(`<div class="hoja__cab"><h2 id="hoja-titulo">${etq ? `<span class="etq">${etq}</span>` : ''}${titulo}</h2><button class="hoja__cerrar" type="button" data-acc="cerrar" aria-label="Cerrar">${ico('cerrar')}</button></div><div class="hoja__cuerpo">${cuerpo}</div>${piso ? `<div class="hoja__pie">${piso}</div>` : ''}`);
     if (!hoja.open) hoja.showModal();
     const c = $('.hoja__cuerpo', hoja); if (c) c.scrollTop = 0;
   }
@@ -553,7 +556,7 @@
   hoja.addEventListener('click', (ev) => { if (ev.target === hoja) cerrarHoja(); });
   function aviso(t) {
     const a = $('#aviso'); const dentro = hoja.open ? hoja : document.body; if (a.parentNode !== dentro) dentro.appendChild(a);
-    a.innerHTML = `${ico('check', 'ico-s')}<span>${t}</span>`; a.classList.add('ver');
+    a.innerHTML = nb(`${ico('check', 'ico-s')}<span>${t}</span>`); a.classList.add('ver');
     clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('ver'), 3400);
   }
   const urlFicha = (id) => location.href.split('#')[0].split('?')[0] + '#/ficha/' + id;
@@ -562,7 +565,7 @@
     abrirHoja({
       etq: 'Compartir por WhatsApp', titulo: esc(etiqueta(i)),
       cuerpo: `<p class="sub">Así le llega al interesado: el enlace se abre con las fotos y los datos, sin descargar nada.</p>` +
-        `<div class="wa-prev"><div class="burbuja mia"><span class="wa-prev__card">${foto(i.fotos[0], '', '320px', false)}<span class="wa-prev__t"><b>${esc(etiqueta(i))} · ${esc(precio(i))}</b><span>${i.area} m² · ${i.dorm} dorm. · ${i.banos} baño${i.banos > 1 ? 's' : ''}${i.mant ? ` · mantenimiento S/ ${nf.format(i.mant)}` : ''}</span><small>${esc(location.host || 'su-ficha')}</small></span></span><span class="burbuja__t">Le comparto la ficha de ${esc(i.corto)}: ${esc(url)}</span><time>${horaTxt(String(AHORA.getUTCHours()).padStart(2, '0') + ':' + String(AHORA.getUTCMinutes()).padStart(2, '0'))}</time></div></div>` +
+        `<div class="wa-prev"><div class="burbuja mia"><span class="wa-prev__card">${foto(i.fotos[0], '', '320px', false)}<span class="wa-prev__t"><b>${esc(etiqueta(i))} · ${esc(precio(i))}</b><span>${i.area}${NBSP}m² · ${i.dorm} dorm. · ${i.banos} baño${i.banos > 1 ? 's' : ''}${i.mant ? ` · mantenimiento S/${NBSP}${nf.format(i.mant)}` : ''}</span><small>${esc(location.host || 'su-ficha')}</small></span></span><span class="burbuja__t">Le comparto la ficha ${esc(del(i.corto))}: ${esc(url)}</span><time>${horaTxt(String(AHORA.getUTCHours()).padStart(2, '0') + ':' + String(AHORA.getUTCMinutes()).padStart(2, '0'))}</time></div></div>` +
         `<p class="nota">En la demo no se envía nada. El enlace de esta ficha sí funciona: puede copiarlo y abrirlo.</p>`,
       pie: `<button class="btn btn-1" type="button" data-acc="copiar" data-url="${esc(url)}">${ico('copiar', 'ico-s')} Copiar enlace</button><button class="btn btn-3" type="button" data-acc="cerrar">Cerrar</button>`
     });
@@ -574,7 +577,7 @@
       etq: 'Agendar visita', titulo: esc(etiqueta(i)),
       cuerpo: `<p class="sub">Cuando un interesado pide visitar, el asistente le ofrece horarios libres de su agenda y anota la cita. Toque uno para ver qué pasa:</p>` +
         `<div class="horas">${op.map(([f, h]) => `<button class="hora" type="button" data-acc="hora" data-t="${esc(diaN(f) + ', ' + horaTxt(h))}">${esc(cap(diaN(f)))}<b>${horaTxt(h)}</b></button>`).join('')}</div>` +
-        `<p class="nota">Sus horarios de visita: ${esc(D.visitasTexto.toLowerCase())}. Nunca ofrece una hora que ya está ocupada.</p>`,
+        `<p class="nota">${esc(punto('Sus horarios de visita: ' + D.visitasTexto.toLowerCase()))} Nunca ofrece una hora que ya está ocupada.</p>`,
       pie: '<button class="btn btn-3" type="button" data-acc="cerrar">Cerrar</button>'
     });
   }
@@ -680,7 +683,7 @@
     const html = v === 'interesados' ? vistaInteresados() : v === 'interesado' ? vistaInteresado(r.a) : v === 'visitas' ? vistaVisitas()
       : v === 'cartera' ? vistaCartera() : v === 'ficha' ? vistaFicha(r.a) : v === 'resumen' ? vistaResumen() : v === 'ajustes' ? vistaAjustes() : vistaHoy();
     const main = $('#contenido'); const clave = v + '/' + (r.a || ''); const y = window.scrollY;
-    main.innerHTML = html;
+    main.innerHTML = nb(html);
     const vista = $('.vista', main);
     if (mantener === true || clave === rutaPrevia) { if (vista) vista.style.animation = 'none'; window.scrollTo(0, y); }
     else { window.scrollTo(0, 0); if (rutaPrevia) main.focus({ preventScroll: true }); }
