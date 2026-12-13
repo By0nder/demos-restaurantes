@@ -26,7 +26,7 @@
       const sigla = (w) => (w.length === 2 && !/^(de|la|el|en|lo|al|su|mi|tu|ya)$/i.test(w)) ||
         (w.length >= 3 && w.length <= 4 && (!/[aeiouáéíóú]/i.test(w) || /[^aeiouáéíóúy]{2}$/i.test(w)));
       n = n.split(' ').map((w) => (/^\p{L}+$/u.test(w) && sigla(w) ? w.toUpperCase() : w.toLowerCase())).join(' ')
-        .replace(/(^|[\s(&/-])(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase())
+        .replace(/(^|[\s(&/"«-])(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase())
         .replace(/\b(De|Del|La|Las|Los|El|Y|E|En)\b/g, (w, x, i) => (i ? w.toLowerCase() : w))
         .replace(/\b(S\.?a\.?c\.?|E\.?i\.?r\.?l\.?|S\.?r\.?l\.?|S\.?a\.?a\.?|Cpc|Sac|Eirl|Srl)(?=\s|$|\.)/gi, (w) => w.toUpperCase());
     }
@@ -36,18 +36,21 @@
   if (NOMBRE_URL) D.estudio.nombre = NOMBRE_URL;
   const ESTUDIO = D.estudio.nombre;
   // Lo propio del nombre (sin «Estudio Contable», «Asesores», «S.A.C.»…): para el sello y el monograma.
-  const GENERICAS = /^(estudios?|contables?|contadore?s?|contadoras?|asesor(?:es|as|a)?|asesor[ií]as?|consultor(?:es|as|a)?|consultor[ií]as?|auditor(?:es|as|a)?|auditor[ií]as?|tributari[oa]s?|asociad[oa]s?|cpc|c\.?p\.?c\.?|empresariales?|integrales?|servicios?|corporaci[oó]n|grupo|group|financier[oa]s?|finanzas|contabilidad(?:es)?|soluci[oó]n|soluciones|jur[ií]dic[oa]s?|abogad[oa]s?|legal(?:es)?|per[uú]|lima|y|e|&|de|del|la|las|el|los|en|s\.?a\.?c\.?|e\.?i\.?r\.?l\.?|s\.?r\.?l\.?|s\.?a\.?a?\.?|sac|eirl|srl)$/i;
+  const GENERICAS = /^(estudios?|contables?|contadore?s?|contadoras?|asesor(?:es|as|a)?|asesor[ií]as?|consultor(?:es|as|a)?|consultor[ií]as?|auditor(?:es|as|a)?|auditor[ií]as?|tributari[oa]s?|asociad[oa]s?|cpc|c\.?p\.?c\.?|empresariales?|integrales?|servicios?|corporaci[oó]n|grupo|group|financier[oa]s?|finanzas|contabilidad(?:es)?|soluci[oó]n|soluciones|jur[ií]dic[oa]s?|abogad[oa]s?|legal(?:es)?|per[uú]|lima|mi|tu|su|y|e|&|de|del|la|las|el|los|en|s\.?a\.?c\.?|e\.?i\.?r\.?l\.?|s\.?r\.?l\.?|s\.?a\.?a?\.?|sac|eirl|srl)$/i;
   const SIN_SOCIEDAD = (n) => n.replace(/(^|\s)(s\.\s?a\.\s?c\.?|e\.\s?i\.\s?r\.\s?l\.?|s\.\s?r\.\s?l\.?|s\.\s?a\.\s?a\.?|s\.\s?a\.?|sac|eirl|srl|saa)(?=\s|$)/gi, ' ');
-  const palabrasPropias = (n) => SIN_SOCIEDAD(n).replace(/(^|\s)(\p{Lu})\s*&\s*(\p{Lu})(?=\s|$)/gu, '$1$2&$3').replace(/[.,;:()"'«»|]/g, ' ').split(/[\s/–—-]+/).filter((w) => w && w !== '&' && !GENERICAS.test(w));
+  const palabrasPropias = (n) => SIN_SOCIEDAD(n).replace(/(^|\s)(\p{Lu})\s*&\s*(\p{Lu})(?=\s|$)/gu, '$1$2&$3').replace(/(?<!\p{L})'|'(?!\p{L})/gu, ' ').replace(/[.,;:()"«»|]/g, ' ').split(/[\s/–—-]+/).filter((w) => w && w !== '&' && !GENERICAS.test(w));
   const conAsociados = /(&|\by\b)\s*asociad[oa]s/i.test(ESTUDIO);
   const PROPIO = (() => {
     const p = palabrasPropias(ESTUDIO);
     if (!p.length) return '';
+    // «Prado & Cuzcano»: el & entre las dos palabras propias se queda.
+    const re = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (p.length === 2 && new RegExp(re(p[0]) + '\\s*&\\s*' + re(p[1]), 'iu').test(ESTUDIO)) return p[0] + ' & ' + p[1];
     return p.join(' ') + (conAsociados ? ' & Asociados' : '');
   })();
   const MONOGRAMA = (() => {
     const p = palabrasPropias(ESTUDIO).filter((w) => /[\p{L}\p{N}]/u.test(w[0]));
-    if (!p.length) return 'EC';
+    if (!p.length) { const w = SIN_SOCIEDAD(ESTUDIO).replace(/^estudio\s+/i, '').split(/\s+/).filter((x) => /^\p{L}/u.test(x)); return w.length >= 2 ? (w[0][0] + w[1][0]).toUpperCase() : 'EC'; }
     if (p.length === 1 && p[0].length <= 3) return p[0].toUpperCase(); // «J&M», «ABC»
     if (p.length === 1) return (p[0][0] + (conAsociados ? '&A' : '')).toUpperCase();
     return (p[0][0] + p[1][0]).toUpperCase();
@@ -60,7 +63,7 @@
   // Al instalarla en el iPhone o iPad, el ícono lleva el nombre de su estudio.
   // En tablet (720-1279 px) el riel solo muestra el monograma: el nombre va como antetítulo de cada vista (app.css).
   try { document.getElementById('contenido').dataset.estudio = ESTUDIO; } catch (e) { /* nada */ }
-  try { const m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m && NOMBRE_URL) { const t = PROPIO || ESTUDIO; m.content = t.length <= 24 ? t : t.slice(0, 25).replace(/\s+\S*$/, '') || t.slice(0, 24); } } catch (e) { /* nada */ }
+  try { const m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m && NOMBRE_URL) { const t = ESTUDIO.length <= 24 ? ESTUDIO : PROPIO || ESTUDIO; m.content = t.length <= 24 ? t : t.slice(0, 25).replace(/\s+\S*$/, '') || t.slice(0, 24); } } catch (e) { /* nada */ }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -226,7 +229,7 @@
   // Arriba del sello va lo propio del nombre del estudio; la letra se achica para que entre en el arco (≈ 184 unidades útiles).
   function textoSello() {
     // El nombre sin «Estudio (Contable)» delante si entra cómodo; si no, lo propio (salvo que sea una sigla o palabra corta).
-    const sinEstudio = ESTUDIO.replace(/^estudio\s+(contable\s+)?/i, '') || ESTUDIO;
+    const sinEstudio = ESTUDIO.replace(/^estudio\s+(contable(\s+|$))?/i, '') || ESTUDIO; // «Estudio Contable» a secas se queda entero
     const propioSirve = PROPIO.replace(/\s*&\s*Asociad[oa]s$/i, '').replace(/[^\p{L}\p{N}]/gu, '').length >= 5;
     let t = SIN_SOCIEDAD(sinEstudio.length <= 24 || !propioSirve ? sinEstudio : PROPIO).replace(/\s+/g, ' ').toUpperCase()
       .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}.)]+$/gu, '').trim() || 'ESTUDIO CONTABLE';
