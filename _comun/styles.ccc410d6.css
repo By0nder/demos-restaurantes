@@ -1,0 +1,826 @@
+/* Tema generado automáticamente — colores del cliente */
+:root {
+  --color-primario: #6A2B52;
+  --color-secundario: #E6E2D8;
+  --color-acento: #F2A883;
+  --color-acento-texto: #17191c;
+  --color-acento-fuerte: #8f6855;
+  --color-acento-claro: #F2A883;
+  --color-primario-texto: #ffffff;
+  --color-primario-oscuro: #481d38;
+  --color-fondo: #F8F7F4;
+  --color-texto: #1C2320;
+}
+
+/* MODO OSCURO: solo cambian el papel y la tinta; los colores del negocio
+   (primario, secundario, acento) se respetan, que para eso son su marca.
+   Van aquí y no en styles.css porque necesitan pisar a las de arriba. */
+:root[data-tema="oscuro"] {
+  --color-fondo: #0f1216;
+  --color-texto: #e9ebee;
+  --color-superficie: #171b21;
+  --color-borde: rgba(255, 255, 255, 0.12);
+  --color-suave: rgba(255, 255, 255, 0.06);
+  /* El primario de varios rubros es oscuro (el gris acero de talleres, por
+     ejemplo). Sobre fondo negro sería ilegible, así que para los títulos se
+     usa una versión aclarada del mismo color: se mantiene la identidad y se
+     puede leer. */
+  --color-titulo: color-mix(in srgb, var(--color-primario) 30%, #ffffff);
+  /* En oscuro, el acento-de-texto legible es la versión clara. */
+  --color-acento-fuerte: #F2A883;
+}
+/* ============================================
+   Estilos base del sitio (independientes del tema)
+   Las variables de color se inyectan arriba en el build.
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------------------------------------------------------------------------
+   TIPOGRAFÍA (2026-08-13)
+   Antes todo salía con la fuente por defecto del sistema. Funciona, pero es
+   exactamente lo que hace que una página "no se vea hecha por alguien": es la
+   misma letra del bloc de notas. Dos familias, cargadas con display=swap para
+   que el texto se vea aunque la fuente demore:
+     - Archivo para los títulos: grotesca ancha, aguanta mayúsculas y se lee
+       fuerte en un celular al sol.
+     - Inter para el texto corrido: hecha para pantalla, no cansa.
+   Se declaran como variables para que un rubro pueda cambiarlas sin tocar HTML.
+--------------------------------------------------------------------------- */
+:root {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-texto: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Valores del modo claro. El oscuro los pisa en el bloque de tema que el
+     generador escribe arriba de este archivo. Se llaman "superficie", "borde"
+     y "suave" en vez de blanco/negro justamente para poder darlos vuelta. */
+  --color-superficie: #ffffff;
+  --color-borde: rgba(0, 0, 0, 0.10);
+  --color-suave: rgba(0, 0, 0, 0.035);
+  --color-titulo: var(--color-primario);
+}
+
+/* Sin transición al cambiar de tema, y es a propósito.
+   Al animar `background-color` en <body> mientras cambia una variable CSS,
+   Chrome se queda con el color viejo: se medía --color-fondo en #f7f8f9 y el
+   body seguía pintado de #0f1216. El fondo quedaba oscuro con las tarjetas
+   blancas encima. El cambio instantáneo se ve bien y no tiene ese riesgo. */
+
+body {
+  font-family: var(--font-texto);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Evita que un título quede con una palabra sola colgando en la última línea */
+h1, h2 {
+  text-wrap: balance;
+}
+
+/* ---------------------------------------------------------------------------
+   ANCLAS BAJO EL HEADER FIJO
+   El header se queda pegado arriba (~68px). Al tocar "Servicios" en el menú,
+   el navegador dejaba el título JUSTO debajo del header, tapado. Se veía como
+   si el enlace estuviera roto.
+--------------------------------------------------------------------------- */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* ---------------------------------------------------------------------------
+   APARICIÓN AL HACER SCROLL (activada por main.js). Sprint 1, 2026-09-05:
+   - Solo se esconde algo si el JS corre: `html.js` lo pone el script del tema
+     en el <head>. Sin JS nada nace invisible.
+   - El hero YA NO lleva .reveal: el nombre y el botón de WhatsApp se pintan en
+     el primer frame. Antes eran invisibles hasta que main.js (al final del body,
+     detrás del CDN) corría, el observer disparaba y pasaban 600 ms; y Chrome no
+     cuenta como LCP un elemento con opacity 0.
+   - 0.35 s y 12 px en vez de 0.6 s y 24 px: se nota menos "a plantilla".
+--------------------------------------------------------------------------- */
+.reveal {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+html.js .reveal:not(.visible) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* Respeta la preferencia de menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  html.js .reveal:not(.visible) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Comillas tipográficas de las reseñas, por CSS: fuera el SVG gigante al 20 %
+   que llevaba cada testimonio (seña de plantilla, QA 2026-09-02). */
+.cita::before { content: "\201C"; }
+.cita::after { content: "\201D"; }
+
+::selection {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------------
+   FOCO VISIBLE PARA TECLADO (2026-08-13)
+   Medido en la demo publicada: de 11 elementos interactivos, 8 no mostraban
+   NADA al navegarlos con Tab. Solo lo tenían los que llevaban la clase de
+   focus-visible escrita a mano. Quien navega con teclado quedaba perdido sin
+   saber dónde está parado.
+   `:focus-visible` (y no `:focus`) es a propósito: solo se pinta cuando el
+   navegador detecta navegación por teclado, así que al tocar con el dedo o
+   hacer clic no aparece el recuadro.
+   Se usa el color primario del negocio para que no desentone con la paleta.
+--------------------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Sobre el hero y el pie, que van sobre fondo oscuro, el primario puede perderse.
+   Ahí el contorno va en blanco, que siempre contrasta. */
+#hero a:focus-visible,
+footer a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ---------------------------------------------------------------------------
+   HERO: velo en degradado, no un plano negro al 50%
+   El plano apagaba la foto por igual: el taller se veía gris y el texto igual
+   de contrastado arriba que abajo. Con degradado la foto respira en el medio
+   y el texto se apoya en la parte más oscura.
+--------------------------------------------------------------------------- */
+.hero-velo {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.5) 45%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+/* Barra de datos reales bajo el hero (dirección, reseñas, lo que sí sabemos) */
+.franja-dato {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------------------------------------------------------------------------
+   FOTO VIVA EN EL HERO (2026-08-13)
+   El pedido era "que no se vea tan simple, algo tipo video pero que no pese".
+   Esto es eso: la foto se acerca despacio (Ken Burns) y, si hay galería, las
+   otras fotos se turnan encima. Cero kilobytes de video.
+   Solo se animan `transform` y `opacity`, que el navegador resuelve en la GPU:
+   no obliga a recalcular el diseño de la página y por eso no traba ni en un
+   celular de gama baja.
+--------------------------------------------------------------------------- */
+/* Sin `will-change` (30-oct-2026): el transform animado ya va a la GPU; fijo,
+   dejaba las 3 fotos del hero como capas permanentes en la memoria del celular. */
+.hero-foto {
+  animation: kenburns 28s ease-in-out infinite alternate;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(0, -1.5%, 0);
+  }
+}
+
+/* Las fotos de relevo empiezan invisibles y aparecen por turnos. La primera
+   nunca se apaga: siempre hay algo debajo, así que jamás se ve un hueco. */
+.hero-capa {
+  opacity: 0;
+  animation: kenburns 28s ease-in-out infinite alternate,
+             hero-crossfade 24s linear infinite;
+}
+
+@keyframes hero-crossfade {
+  0%, 30% { opacity: 0; }
+  33%, 63% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------------
+   BARRA DE ACCIÓN EN EL CELULAR
+   Reemplaza al botón flotante en pantallas chicas: ocupa el ancho completo,
+   con el pulgar cae justo encima, y suma "cómo llegar" que es la otra cosa
+   que la gente busca. `env(safe-area-inset-bottom)` evita quedar debajo de la
+   barra de gestos del iPhone.
+--------------------------------------------------------------------------- */
+.barra-movil {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+body.con-barra-movil {
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 768px) {
+  body.con-barra-movil {
+    padding-bottom: 0;
+  }
+}
+
+/* Punto verde que late cuando el negocio está abierto ahora mismo */
+.punto-abierto {
+  animation: latido 2.4s ease-in-out infinite;
+}
+
+@keyframes latido {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-foto,
+  .hero-capa,
+  .punto-abierto {
+    animation: none;
+  }
+  .hero-capa {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   TARJETAS DE SERVICIO
+   Se levantan un poco al pasar el mouse y marcan el borde con el acento. En
+   celular no hay hover, así que el peso visual lo lleva el borde superior.
+--------------------------------------------------------------------------- */
+.tarjeta {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-acento);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta:hover {
+    transform: none;
+  }
+}
+
+/* LOGO POR TEMA.
+   El logo del cliente suele venir recortado de su tarjeta: tinta negra sobre
+   blanco. Quitarle el fondo lo deja invisible en modo oscuro, y dejarle una
+   placa blanca le mete un parche que no es parte de su marca. La solución son
+   dos archivos —el mismo logo con la tinta negra y con la tinta blanca— y se
+   muestra el que corresponde. Si el cliente no tiene versión oscura, no pasa
+   nada: `.logo-oscuro` simplemente no existe en su HTML. */
+.logo-oscuro { display: none; }
+:root[data-tema="oscuro"] .logo-claro { display: none; }
+:root[data-tema="oscuro"] .logo-oscuro { display: block; }
+
+/* Modo oscuro también para lo que dibuja el navegador (30-oct-2026): la barra de
+   scroll, la lista de un <select> y el calendario salían claros en 1,223 demos
+   oscuras (gimnasios, barberías). Los campos ya traen su fondo y su color. */
+:root[data-tema="oscuro"] { color-scheme: dark; }
+
+/* TEXTO ATENUADO POR COLOR, NO POR OPACIDAD (destilado de Los Bull's y Ercovoz).
+   opacity-70 en un parrafo tambien atenua a sus HIJOS: el enlace "Pedir por
+   WhatsApp" dentro del bloque quedaba bajo el contraste minimo. Atenuar por
+   color-mix deja el gris deseado en el parrafo y a los hijos con su color pleno. */
+.texto-suave { color: color-mix(in srgb, var(--color-texto) 82%, var(--color-fondo)); }
+.texto-tenue { color: color-mix(in srgb, var(--color-texto) 70%, var(--color-fondo)); }
+
+/* ---------------------------------------------------------------------------
+   CARTA EN ACORDEÓN (destilado de Los Bull's, 2026-09-01)
+   Con 100 platos la carta abierta medía ~29,000 px: en el celular era un
+   scroll sin fin y nadie llegaba a los postres. Cada categoría es un <details>
+   nativo: cerrada ocupa una línea y se abre con un toque, sin JS de por medio
+   (main.js solo abre la que pide el ancla). Se enciende por cliente con
+   `cartaAcordeon: true`; sin el flag no hay `.categoria` y este bloque no
+   pinta nada.
+--------------------------------------------------------------------------- */
+.categoria summary {
+  cursor: pointer;
+  min-height: 44px; /* área táctil mínima: el pulgar no falla */
+  list-style: none; /* fuera el triángulo del navegador: el chevron propio marca el estado */
+}
+
+/* Safari todavía dibuja su marcador aunque summary lleve list-style: none */
+.categoria summary::-webkit-details-marker {
+  display: none;
+}
+
+/* El chevron gira en vez de cambiar de icono: un solo SVG, y el giro dice
+   "esto se abre y se cierra" sin texto. */
+.chevron {
+  transition: transform 0.25s ease;
+}
+
+.categoria[open] .chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+/* --- Encuadre del hero (QA 2026-09-02) ---
+   Con object-position centrado, a 1366 px el recorte cortaba la cara del perro
+   de la veterinaria y dejaba solo el hocico. El punto de interés de una foto de
+   comida o de local casi siempre está en el tercio superior. */
+.hero-foto, .hero-media img, #hero img {
+  object-position: 50% 35%;
+}
+
+
+/* Velo del héroe teñido con el primario y texto del héroe legible encima (lib/paleta-rubro.js, 1-dic-2026) */
+.hero-velo {
+  background: linear-gradient(
+    to bottom,
+    rgba(69, 28, 53, 0.86) 0%,
+    rgba(69, 28, 53, 0.72) 45%,
+    rgba(69, 28, 53, 0.9) 100%
+  );
+}
+#hero .text-white\/90 { color: #ffffff; }
+#hero .text-white\/75 { color: rgba(255, 255, 255, 0.92); }
+#hero .text-white\/70 { color: rgba(255, 255, 255, 0.88); }
+:root.k-anim {
+--k-suave: cubic-bezier(.16, 1, .3, 1);
+--k-rebote: cubic-bezier(.34, 1.56, .64, 1);
+}
+:root.k-anim #hero > .absolute.inset-0 {
+transform-origin: 50% 40%;
+animation: k-asentar 1.8s var(--k-suave) backwards;
+}
+:root.k-anim #hero .max-w-3xl > * {
+animation: k-subir .9s var(--k-suave) backwards;
+}
+:root.k-anim #hero .max-w-3xl > :nth-child(1) { animation-delay: .06s; }
+:root.k-anim #hero .max-w-3xl > :nth-child(2) { animation-delay: .14s; }
+:root.k-anim #hero .max-w-3xl > :nth-child(3) { animation-delay: .24s; }
+:root.k-anim #hero .max-w-3xl > :nth-child(4) { animation-delay: .32s; }
+:root.k-anim #hero .max-w-3xl > :nth-child(5) { animation-delay: .4s; }
+:root.k-anim #hero .max-w-3xl > :nth-child(n+6) { animation-delay: .48s; }
+:root.k-anim #hero .max-w-3xl > h1 {
+animation-name: k-titulo;
+animation-duration: 1.1s;
+}
+:root.k-anim #hero > .franja-dato {
+animation: k-subir .9s var(--k-suave) .55s backwards;
+}
+:root.k-anim #hero .max-w-3xl > p:first-child > span[aria-hidden="true"] {
+display: inline-block;
+animation: k-estrella .8s var(--k-rebote) 1.15s backwards;
+}
+:root.k-anim .reveal:not(.k-in) {
+opacity: 0;
+transform: translate3d(0, 28px, 0);
+}
+:root.k-anim .reveal.k-in:not(.k-hecho) {
+transition: opacity .85s var(--k-suave), transform .85s var(--k-suave);
+}
+:root.k-anim .reveal:not(.k-in) > .k-hijo {
+opacity: 0;
+transform: translate3d(0, 16px, 0);
+}
+:root.k-anim .reveal.k-in:not(.k-hecho) > .k-hijo {
+transition: opacity .7s var(--k-suave), transform .7s var(--k-suave);
+transition-delay: calc(var(--k-d, 0ms) + 140ms + var(--k-i, 0) * 70ms);
+}
+:root.k-anim .reveal.overflow-hidden:not(.k-in) img {
+transform: scale(1.14);
+}
+:root.k-anim .reveal.overflow-hidden.k-in:not(.k-hecho) img {
+transition: transform 1.5s var(--k-suave) var(--k-d, 0ms);
+}
+:root.k-anim .k-num {
+display: inline-block;
+font-variant-numeric: tabular-nums;
+text-align: right;
+}
+:root.k-anim .barra-movil {
+animation: k-barra .8s var(--k-suave) .6s backwards;
+}
+:root.k-anim .barra-movil a {
+transition: transform .18s var(--k-suave);
+}
+:root.k-anim #hero .max-w-3xl a[href^="https://wa.me/"],
+:root.k-anim .barra-movil a[href^="https://wa.me/"] {
+position: relative;
+}
+:root.k-anim #hero .max-w-3xl a[href^="https://wa.me/"],
+:root.k-anim .barra-movil a[href^="https://wa.me/"],
+:root.k-anim body > a[aria-label="Escribir por WhatsApp"] {
+isolation: isolate;
+}
+:root.k-anim #hero .max-w-3xl a[href^="https://wa.me/"]::after,
+:root.k-anim .barra-movil a[href^="https://wa.me/"]::after,
+:root.k-anim body > a[aria-label="Escribir por WhatsApp"]::after {
+content: "";
+position: absolute;
+inset: 0;
+z-index: -1;
+border-radius: inherit;
+pointer-events: none;
+background: linear-gradient(105deg, transparent 43%, rgba(255, 255, 255, .55) 50%, transparent 57%) no-repeat;
+background-size: 250% 100%;
+background-position: 100% 0;
+}
+:root.k-anim #hero .max-w-3xl a[href^="https://wa.me/"]::after {
+animation: k-brillo 1.3s ease-in-out 1.3s backwards;
+}
+:root.k-anim .barra-movil a[href^="https://wa.me/"]::after {
+animation: k-brillo 1.3s ease-in-out 1.6s backwards;
+}
+:root.k-anim body > a[aria-label="Escribir por WhatsApp"]::after {
+animation: k-brillo 1.3s ease-in-out 2s backwards;
+}
+:root.k-anim #hero .max-w-3xl a[href^="https://wa.me/"]:hover::after,
+:root.k-anim body > a[aria-label="Escribir por WhatsApp"]:hover::after,
+:root.k-anim .barra-movil a.k-guino[href^="https://wa.me/"]::after,
+:root.k-anim body > a.k-guino[aria-label="Escribir por WhatsApp"]::after {
+animation: k-brillo-otra-vez 1.1s ease-in-out backwards;
+}
+:root.k-anim body > a[aria-label="Escribir por WhatsApp"] {
+animation: k-flotante .75s var(--k-rebote) 1.2s backwards;
+}
+:root.k-anim body > a[aria-label="Escribir por WhatsApp"]::before {
+content: "";
+position: absolute;
+inset: 0;
+border-radius: inherit;
+pointer-events: none;
+animation: k-onda 1.6s ease-out 2.2s 2 backwards;
+}
+:root.k-anim a[href^="https://wa.me/"]:hover > svg:first-child,
+:root.k-anim a.k-guino > svg:first-child {
+animation: k-saludo .7s var(--k-suave);
+}
+:root.k-anim a[href^="https://wa.me/"].rounded-full:active {
+transform: scale(.97);
+}
+:root.k-anim #hoja-dueno:not([hidden]) {
+animation: k-subir .5s var(--k-suave) both;
+}
+@keyframes k-asentar {
+from { transform: scale(1.1); }
+to { transform: none; }
+}
+@keyframes k-subir {
+from { opacity: 0; transform: translate3d(0, 24px, 0); }
+to { opacity: 1; transform: none; }
+}
+@keyframes k-titulo {
+from { opacity: 0; transform: translate3d(0, .5em, 0); clip-path: inset(0 -.3em 100% -.3em); }
+to { opacity: 1; transform: none; clip-path: inset(-.3em -.3em -.4em -.3em); }
+}
+@keyframes k-estrella {
+from { opacity: 0; transform: scale(.2) rotate(-40deg); }
+60% { opacity: 1; }
+to { opacity: 1; transform: none; }
+}
+@keyframes k-barra {
+from { transform: translate3d(0, 110%, 0); }
+to { transform: none; }
+}
+@keyframes k-brillo {
+from { background-position: 100% 0; }
+to { background-position: 0 0; }
+}
+@keyframes k-brillo-otra-vez {
+from { background-position: 100% 0; }
+to { background-position: 0 0; }
+}
+@keyframes k-flotante {
+from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.8); }
+to { opacity: 1; transform: none; }
+}
+@keyframes k-onda {
+from { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
+to { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+}
+@keyframes k-saludo {
+0% { transform: none; }
+25% { transform: rotate(-14deg); }
+55% { transform: rotate(10deg); }
+80% { transform: rotate(-4deg); }
+100% { transform: none; }
+}
+@media print {
+:root.k-anim .reveal, :root.k-anim .k-hijo, :root.k-anim .reveal img {
+opacity: 1 !important;
+transform: none !important;
+}
+}
+/* ESCENAS (21-dic-2026, lib/escena.js): la portada que se toca. */
+.esc{position:relative;background:var(--esc-fondo);color:var(--esc-t);overflow:hidden;font-variant-numeric:lining-nums}
+.esc-claro{--esc-t:#1d1a1a;--esc-t2:rgba(29,26,26,.74);--esc-l:rgba(29,26,26,.2);--esc-s:rgba(255,255,255,.66);--esc-on:#1d1a1a;--esc-ont:#fff}
+.esc-oscuro{--esc-t:#fff;--esc-t2:rgba(255,255,255,.78);--esc-l:rgba(255,255,255,.26);--esc-s:rgba(255,255,255,.1);--esc-on:#fff;--esc-ont:#15151a}
+.esc-cab{padding:.85rem 1rem 0;position:relative;z-index:2}
+.esc .esc-h1{margin:0;color:inherit;font-weight:800;line-height:1;letter-spacing:-.015em;text-wrap:balance;font-size:2.5rem}
+.esc .esc-h1-1{font-size:2.05rem}.esc .esc-h1-2{font-size:1.6rem}.esc .esc-h1-3{font-size:1.35rem;line-height:1.08}
+.esc-sub{margin:.55rem 0 0;font-size:.95rem;line-height:1.35;color:var(--esc-t2);display:flex;flex-wrap:wrap;gap:.1rem .7rem}
+.esc-nota{color:var(--esc-t);font-weight:600;white-space:nowrap}.esc-nota span{color:var(--color-acento)}
+.esc-oscuro .esc-nota span{color:var(--color-acento-claro)}
+.esc-escenario{position:relative;min-width:0}
+.esc-titular{position:relative;z-index:3;margin:.55rem 1rem .4rem;font:700 1.18rem/1.2 var(--font-texto),system-ui,sans-serif;pointer-events:none}
+.esc-lienzo{position:relative;width:100%;aspect-ratio:var(--esc-ratio);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.esc-lienzo>img,.esc-lienzo>canvas{object-position:50% var(--esc-y,50%);position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.esc-m-limpiar canvas{touch-action:pan-y;cursor:crosshair;transition:opacity .7s}.esc-m-limpiar canvas.esc-fuera{opacity:0;pointer-events:none}
+.esc-mano{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.28);box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none}
+.esc-otra{position:absolute;right:1rem;bottom:.8rem;z-index:4;min-height:44px;padding:0 1.05rem;border-radius:999px;background:rgba(20,20,24,.72);color:#fff;font-weight:600;font-size:.92rem;border:1px solid rgba(255,255,255,.28)}
+.esc-m-limpiar .esc-otra{visibility:hidden}.esc-m-limpiar.esc-listo .esc-otra{visibility:visible}
+.esc-ayuda{position:relative;z-index:3;margin:.1rem 1rem .2rem;font-size:.84rem;color:var(--esc-t2);pointer-events:none}
+.esc-tocado .esc-ayuda{opacity:0;transition:opacity .4s}
+/* Las fotos se funden con el fondo de la portada: no hay un recuadro pegado. */
+.esc-m-limpiar .esc-lienzo:after,.esc-m-partes .esc-lienzo:after,.esc-m-probar .esc-lienzo:after{z-index:1;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--esc-fondo),transparent 9%,transparent 88%,var(--esc-fondo))}
+.esc-lienzo>img.esc-tatu{inset:auto;height:auto;object-fit:contain;mix-blend-mode:multiply;opacity:.86;touch-action:none;cursor:grab}
+.esc-m-probar .esc-lienzo:after{background:linear-gradient(var(--esc-fondo),transparent 7%,transparent 90%,var(--esc-fondo)),linear-gradient(90deg,var(--esc-fondo),transparent 14%,transparent 86%,var(--esc-fondo))}
+/* Puntos */
+.esc-f2{opacity:0;transition:opacity .9s}.esc-abierto .esc-f2{opacity:1}
+.esc-punto{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;opacity:0;transition:opacity .5s .5s;pointer-events:none;color:#15151a}
+.esc-abierto .esc-punto{opacity:1;pointer-events:auto}
+.esc-punto i{width:16px;height:16px;border-radius:50%;background:var(--color-acento);border:3px solid #fff;box-shadow:0 0 0 0 rgba(255,255,255,.7),0 2px 8px rgba(0,0,0,.5);animation:esc-lat 2.4s infinite}
+.esc-punto[aria-pressed="true"] i{width:22px;height:22px;animation:none}
+.esc-punto span{position:absolute;left:34px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:.28rem .6rem;border-radius:6px;background:#fff;font-size:.82rem;font-weight:700;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.esc-punto.esc-izq span{left:auto;right:34px}.esc-punto.esc-sobre span{left:50%;top:auto;bottom:36px;transform:translateX(-50%)}.esc-punto.esc-bajo span{left:50%;top:36px;transform:translateX(-50%)}.esc-m-partes .esc-punto span{pointer-events:none}
+.esc-punto[aria-pressed="true"] span{display:block}.esc-punto[aria-pressed="true"]{z-index:5}
+@keyframes esc-lat{70%{box-shadow:0 0 0 13px rgba(255,255,255,0),0 2px 8px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 2px 8px rgba(0,0,0,.5)}}
+.esc-ver{right:1rem;bottom:auto;top:.15rem}.esc-m-partes:not(.esc-lugar) .esc-titular{margin-right:7.4rem}
+.esc-piel{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}.esc-piel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}.esc-piel>img.esc-tatu{inset:auto;height:auto;object-fit:contain;mix-blend-mode:multiply;opacity:.86;pointer-events:auto;touch-action:none;cursor:grab}
+.esc-info{margin:.1rem 0 .7rem;font-size:.95rem;line-height:1.4;color:var(--esc-t2);min-height:2.7em}
+/* Mando */
+.esc-mando{padding:.7rem 1rem 1.1rem;position:relative;z-index:2;min-width:0}
+.esc-pest{display:flex;gap:1.15rem;overflow-x:auto;scrollbar-width:none;margin:0 -1rem .1rem;padding:0 1rem}
+.esc-pest::-webkit-scrollbar,.esc-fila::-webkit-scrollbar{display:none}
+.esc-pest button{flex:none;min-height:44px;font-weight:600;font-size:.97rem;color:var(--esc-t2);border-bottom:3px solid transparent}
+.esc-pest button[aria-selected="true"]{color:var(--esc-t);border-color:var(--color-acento)}
+.esc-oscuro .esc-pest button[aria-selected="true"]{border-color:var(--color-acento-claro)}
+.esc-fila{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;margin:0 -1rem;padding:.55rem 1rem .75rem;min-height:66px;align-items:center}
+.esc-fila[hidden]{display:none}
+.esc-op{flex:none;display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:0 1.05rem;border-radius:10px;background:var(--esc-s);color:var(--esc-t);border:1.5px solid var(--esc-l);font-weight:600;font-size:.95rem;white-space:nowrap;transition:background .15s,color .15s}
+.esc-op[aria-pressed="true"]{background:var(--esc-on);color:var(--esc-ont);border-color:var(--esc-on)}
+.esc-t-color .esc-op{padding:0 .8rem 0 .45rem}.esc-t-color i{width:32px;height:32px;border-radius:7px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.esc-t-imagen .esc-op{padding:4px;width:62px;height:62px;background:#fff;justify-content:center}.esc-t-imagen .esc-op img{width:100%;height:100%;object-fit:contain}
+.esc-t-imagen .esc-op[aria-pressed="true"]{background:#fff;border:3px solid var(--color-acento)}
+.esc-t-rango input{flex:1;min-width:0;height:44px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.esc-t-rango input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--esc-on) var(--p,50%),var(--esc-l) var(--p,50%))}
+.esc-t-rango input::-moz-range-track{height:6px;border-radius:6px;background:var(--esc-l)}
+.esc-t-rango input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid var(--color-acento);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.esc-val{flex:none;min-width:4.6rem;text-align:right;font-weight:700;font-size:1.15rem}
+.esc-t-texto input{width:100%;height:48px;padding:0 .9rem;border-radius:10px;border:1.5px solid var(--esc-l);background:var(--esc-s);color:var(--esc-t);font-size:1.05rem;font-weight:600}
+.esc-cant{flex:none;display:flex;border-radius:10px;border:1.5px solid var(--esc-l);background:var(--esc-s);overflow:hidden}
+.esc-cant .esc-op{border:0;border-radius:0;background:none;padding-right:.7rem}.esc-cant em{font-style:normal;display:grid;place-items:center;min-width:26px;height:26px;border-radius:7px;background:var(--esc-l);font-weight:700}
+.esc-cant.es-on em{background:var(--color-acento);color:var(--color-acento-texto)}
+.esc-menos{display:none;width:44px;border-left:1.5px solid var(--esc-l);font-size:1.3rem}.es-on .esc-menos{display:block}
+.esc-cta{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:0 1.2rem;border-radius:12px;background:var(--color-acento);color:var(--color-acento-texto);font-weight:700;font-size:1.1rem;text-decoration:none;transition:filter .15s}
+.esc-cta:hover{filter:brightness(1.08)}.esc-cta svg{width:22px;height:22px;flex:none}
+.esc-pie{margin:0;padding:.7rem 1rem 1rem;font-size:.88rem;line-height:1.4;color:var(--esc-t2)}.esc-pie a{text-decoration:underline;text-underline-offset:3px}.esc-pie small{display:block;margin-top:.35rem;font-size:.82rem}
+.esc button:focus-visible,.esc a:focus-visible,.esc input:focus-visible{outline:3px solid var(--color-acento);outline-offset:2px}
+@keyframes esc-gira{to{transform:rotate(1turn)}}
+/* Celular: portada, pieza y opciones entran en la primera pantalla (127 = barra del dueño + cabecera; 77 = barra de abajo). */
+@media (max-width:899px){
+  .esc-pant{display:flex;flex-direction:column;height:calc(100svh - 127px);min-height:425px;max-height:820px}
+  .con-barra-movil .esc-pant{height:calc(100svh - 204px)}
+  .esc-escenario{flex:1;min-height:0;display:flex;flex-direction:column}
+  .esc-lienzo{flex:1;min-height:0;aspect-ratio:auto}
+  .esc-m-partes:not(.esc-lugar) .esc-escenario{container-type:size}
+  .esc-m-partes .esc-lienzo{flex:none;aspect-ratio:var(--esc-ratio);margin:auto}
+  .esc-m-partes:not(.esc-lugar) .esc-lienzo{width:min(100cqw,calc((100cqh - 2.3rem)*var(--esc-ratio)))}
+  .esc-m-probar .esc-lienzo{width:auto;height:auto;aspect-ratio:1;align-self:center;max-width:100%}
+  .esc-mando{padding-bottom:.2rem}
+}
+@media (max-width:767px){.con-barra-movil .esc-cta{display:none}}
+@media (max-width:379px){.esc-m-partes:not(.esc-lugar) .esc-titular{font-size:1.02rem;margin-right:6.6rem}.con-barra-movil .barra-movil a{font-size:.94rem;padding-left:.8rem;padding-right:.8rem;gap:.35rem}}
+@media (max-width:899px) and (max-height:700px){.esc-sub span+span:last-child{display:none}.esc-id-tatuajes .esc-ayuda{display:none}.esc .esc-h1-0{font-size:2.1rem}.esc .esc-h1-2{font-size:1.4rem}.esc-info{font-size:.88rem;margin-bottom:.3rem}.esc-titular{margin-top:.35rem;margin-bottom:.2rem}}
+@media (min-width:900px){
+  .esc-pant{display:contents}
+  .esc-pie{grid-column:1;grid-row:4;padding:.9rem 2rem 1.4rem max(2rem,calc((100vw - 1240px)/2))}
+  .esc{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:1fr auto auto 1fr;min-height:min(780px,calc(100svh - 130px))}
+  .esc-cab{grid-column:1;grid-row:2;padding:0 2rem 0 max(2rem,calc((100vw - 1240px)/2))}
+  .esc .esc-h1{--t:min(1,var(--pg-t,1));font-size:calc(4.6rem*var(--t))}.esc .esc-h1-1{font-size:calc(3.7rem*var(--t))}.esc .esc-h1-2{font-size:calc(3rem*var(--t))}.esc .esc-h1-3{font-size:calc(2.4rem*var(--t))}
+  .esc-sub{font-size:1.15rem;margin-top:1rem}
+  .esc-mando{grid-column:1;grid-row:3;padding:1.6rem 2rem 0 max(2rem,calc((100vw - 1240px)/2))}
+  .esc-pest,.esc-fila{margin:0;padding-left:0;padding-right:0;flex-wrap:wrap}
+  .esc-cta{margin-top:.6rem;max-width:420px}
+  .esc-escenario{grid-column:2;grid-row:1/5;height:100%}
+  .esc-titular{position:absolute;left:2rem;top:1.4rem;margin:0;font-size:1.7rem}
+  .esc-oscuro .esc-titular{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  .esc .esc-lienzo{position:absolute;inset:0;height:100%;max-height:none;aspect-ratio:auto}
+  .esc-m-partes .esc-lienzo{inset:auto 0;top:50%;transform:translateY(-50%);height:auto;aspect-ratio:var(--esc-ratio)}
+  .esc-m-probar .esc-lienzo{left:50%;top:0;right:auto;height:100%;width:auto;aspect-ratio:1;transform:translateX(-50%)}
+  .esc-m-limpiar .esc-lienzo:after,.esc-m-partes .esc-lienzo:after{background:linear-gradient(90deg,var(--esc-fondo),transparent 14%),linear-gradient(var(--esc-fondo),transparent 6%,transparent 94%,var(--esc-fondo))}
+  .esc-ayuda{position:absolute;left:2rem;top:3.6rem;margin:0;font-size:1rem}.esc-otra{bottom:1.4rem;right:2rem}.esc-ver{bottom:auto;top:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){.esc *{animation:none!important;transition:none!important}}
+/* LUGAR (22-dic-2026): la foto llena la portada de borde a borde, el nombre va encima y las opciones en un panel del color del rubro. */
+.esc-lugar{--esc-panel:var(--color-primario);--esc-t:#fff;--esc-t2:rgba(255,255,255,.86);--esc-l:rgba(255,255,255,.34);--esc-s:rgba(255,255,255,.13);--esc-on:#fff;--esc-ont:#17151a;background:var(--esc-panel)}
+.esc-lugar .esc-lienzo{container-type:size}
+.esc-hoja{position:absolute;left:50%;top:50%;width:100%;width:max(100cqw,100cqh);aspect-ratio:1;transform:translate(-50%,-50%)}
+.esc-hoja>img,.esc-hoja>canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.esc-entra{animation:esc-ent .45s ease-out}@keyframes esc-ent{from{opacity:0}}
+.esc-espera:after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:esc-gira .9s linear .35s infinite backwards;z-index:4}
+.esc-lugar .esc-cab{text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.esc-lugar .esc-nota span{color:#ffc83d}
+.esc-lugar .esc-mando{background:var(--esc-panel)}
+.esc-lugar .esc-pest button[aria-selected="true"]{border-color:#fff}
+.esc-cota{position:absolute;z-index:2;pointer-events:none;font-weight:700;color:#fff;transition:all .3s}.esc-cota span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#17151a;padding:.16rem .5rem;border-radius:5px;font-size:.86rem;white-space:nowrap}
+.esc-ch{height:0;border-top:2px solid #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.esc-cv{width:0;border-left:2px solid #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.esc-cota[hidden]{display:none}
+.esc-ch:before,.esc-ch:after,.esc-cv:before,.esc-cv:after{content:"";position:absolute;background:#fff}.esc-ch:before,.esc-ch:after{width:2px;height:12px;top:-7px}.esc-ch:after{right:0}.esc-cv:before,.esc-cv:after{height:2px;width:12px;left:-7px}.esc-cv:after{bottom:0}
+@media (max-width:899px){
+  .esc-lugar .esc-pant{position:relative}
+  .esc-lugar .esc-cab{position:absolute;left:0;right:0;top:0;padding:1rem 1rem 0;z-index:4;pointer-events:none}
+  .esc-lugar .esc-escenario{position:relative}
+  .esc-lugar .esc-lienzo{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-height:none}
+  .esc-lugar .esc-lienzo:after{z-index:3;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(12,10,12,.78),rgba(12,10,12,.55) 20%,rgba(12,10,12,.22) 32%,transparent 46%,transparent 74%,rgba(12,10,12,.62))}
+  .esc-id-eventos .esc-lienzo:after,.esc-id-mudanza .esc-lienzo:after{background:linear-gradient(rgba(12,10,12,.86),rgba(12,10,12,.8) 24%,rgba(12,10,12,.34) 34%,transparent 46%,transparent 74%,rgba(12,10,12,.62))}
+  .esc-lugar .esc-titular{position:absolute;left:0;right:0;bottom:0;z-index:4;margin:0;padding:0 1rem .7rem;font-size:1.3rem;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+  .esc-lugar .esc-ayuda{display:none}
+  .esc-lugar .esc-mando{padding-top:.35rem}
+}
+@media (min-width:900px){
+  .esc-lugar .esc-lienzo:after{z-index:3;content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(12,10,12,.55),transparent 22%)}
+  .esc-lugar .esc-cab{text-shadow:none}
+  .esc-lugar .esc-titular{z-index:4;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+}
+/* Las demás portadas también llevan sus opciones en el color del rubro. */
+@media (max-width:899px){.esc:not(.esc-lugar) .esc-mando{--esc-t:#fff;--esc-t2:rgba(255,255,255,.86);--esc-l:rgba(255,255,255,.34);--esc-s:rgba(255,255,255,.13);--esc-on:#fff;--esc-ont:#17151a;background:var(--color-primario)}.esc:not(.esc-lugar) .esc-mando .esc-pest button[aria-selected="true"]{border-color:#fff}}
+/* RECORRIDO (22-dic-2026): fachada → maqueta → ambiente; la cámara entra donde se toca. */
+.esc-tag.es-arriba{transform:translate(-50%,calc(-100% - 9px))}
+.esc-m-recorrido .esc-lienzo{background:var(--esc-cielo,#0b1220);touch-action:pan-y}
+.esc-capa{position:absolute;inset:0;overflow:hidden;will-change:transform;backface-visibility:hidden}.esc-capa[hidden]{display:none}
+.esc-plano{--x:0px;--g:0;position:absolute;left:50%;top:50%;width:max(100cqw,150cqh);aspect-ratio:1.5;transform:translate(calc(-50% + var(--x)),-50%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.esc-plano>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.esc-c-ambiente,.esc-c-maqueta{cursor:grab}.esc-c-maqueta{background:#141a2a}
+.esc-c-maqueta .esc-plano{width:min(max(100cqw,125cqh),165cqw);transform:translate(calc(-50% + var(--x)),-50%) perspective(1400px) rotateY(calc(var(--g)*7deg))}
+.esc-luz{transition:opacity .2s;pointer-events:none}
+.esc-zona{position:absolute;border-radius:2px;transition:box-shadow .15s}
+.esc-zona.es-on{box-shadow:0 0 0 2px rgba(255,231,180,.95),0 0 34px rgba(255,205,120,.5)}
+.esc-tag{position:absolute;z-index:3;transform:translate(-50%,9px);display:flex;align-items:center;gap:.65rem;padding:.45rem .85rem .45rem .5rem;min-height:48px;border-radius:9px;background:#fff;color:#17151a;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:left;white-space:nowrap;transition:top .13s,left .13s}
+.esc-tag b{display:grid;place-items:center;min-width:36px;height:36px;border-radius:6px;background:var(--color-primario);color:#fff;font-size:1.1rem}.esc-tag b[hidden]{display:none}
+.esc-tag strong{display:block;font-size:.95rem;line-height:1.2}.esc-tag em{display:block;font-style:normal;font-size:.8rem;line-height:1.25;color:#5b5862}
+.esc-pin{opacity:1;pointer-events:auto}.esc-pin span{display:block;left:50%;top:auto;bottom:34px;transform:translateX(-50%);font-size:.78rem;padding:.2rem .5rem}
+.esc-ir{position:absolute;left:0;right:0;bottom:3.7rem;z-index:5;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.3rem 1rem}.esc-ir::-webkit-scrollbar{display:none}.esc-ir:empty{display:none}
+.esc-ir button{flex:none;min-height:44px;padding:0 .95rem;border-radius:999px;background:rgba(15,18,26,.72);color:#fff;border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:.92rem}
+.esc-ir button[aria-pressed="true"]{background:#fff;color:#17151a;border-color:#fff}
+.esc-atras{z-index:6}.esc-atras[hidden]{display:none}
+@media (max-width:899px){.esc-lienzo>.esc-plano,.esc-c-fachada .esc-plano{width:max(100cqw,129cqh);top:auto;bottom:0;transform:translateX(-50%);-webkit-mask-image:linear-gradient(transparent,#000 6%);mask-image:linear-gradient(transparent,#000 6%)}.esc-c-fachada{background:var(--esc-cielo,#0b1220)}
+  .esc-lugar .esc-atras{top:auto;bottom:6.4rem;right:1rem}.esc-pant[data-parada="maqueta"] .esc-titular,.esc-pant[data-parada="ambiente"] .esc-titular{right:calc(var(--esc-b,7.4rem) + 1.5rem);padding-right:0}}
+@media (min-width:900px){.esc-ir{left:2rem;right:auto;bottom:1.6rem;padding:0;max-width:calc(100% - 4rem)}.esc-tag strong{font-size:1.05rem}.esc-tag em{font-size:.88rem}}
+/* Con el dedo: el rótulo fijo abajo hace de titular y no tapa ninguna ventana. */
+.esc-escenario>.esc-tag{left:1rem!important;top:auto!important;bottom:.75rem;transform:none;z-index:5;min-height:46px;padding:.38rem .95rem .38rem .42rem;max-width:calc(100% - 2rem);transition:opacity .15s}.esc-escenario>.esc-tag b[hidden]+span{padding-left:.5rem}
+.esc-fijo.esc-pant:not([data-parada="fachada"]) .esc-tag{display:none}.esc-fijo[data-parada="fachada"]:not(.esc-creciendo):not(.esc-viaje) .esc-titular{opacity:0}
+.esc-plano>.esc-tag{pointer-events:none}
+@media (max-width:899px) and (orientation:landscape){.esc-lugar.esc-m-recorrido .esc-pant{height:auto;max-height:none}.esc-lugar.esc-m-recorrido .esc-escenario{flex:none;height:58vw}}
+.esc-viaje .esc-tag{opacity:0;transition:opacity .15s}.esc-etapa{pointer-events:none}.esc-etapa[hidden]{display:none}.esc-creciendo .esc-tag,.esc-creciendo .esc-zona{visibility:hidden}
+/* La torta que gira */
+.esc-hoja>.esc-vuelta{z-index:1}.esc-vuelta[hidden]{display:none}.esc-gira .esc-lienzo{cursor:grab}
+/* Cámara que se acerca a la pieza */
+.esc-cam{position:absolute;inset:0}.esc-cam>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.esc-acerca{--z:1;--cx:0px;--cy:0px;transform-origin:0 0;transition:transform .8s cubic-bezier(.3,.05,.15,1)}
+.esc-cam.esc-acerca{transform:translate(var(--cx),var(--cy)) scale(var(--z))}
+.esc-hoja.esc-acerca{transform:translate(-50%,-50%) translate(var(--cx),var(--cy)) scale(var(--z))}
+.esc-acerca .esc-punto{transform:scale(calc(1/var(--z)))}.esc-cerca .esc-punto:not([aria-pressed="true"]){opacity:.55}
+.esc-ver[hidden]{display:none}
+.esc-cerca .esc-punto[aria-pressed="true"] i{opacity:0}
+@media (max-width:899px){.esc-lugar .esc-ver{top:auto;bottom:.7rem}.esc-m-partes.esc-lugar .esc-titular{right:7rem;padding-right:0}}
+@media (min-width:768px) and (max-width:899px){.esc-lugar .esc-atras,.esc-lugar .esc-ver{top:1rem;bottom:auto}.esc-ir{padding-right:13rem}}
+/* PÁGINA DE LAS DEMOS CON ESCENA (22-dic-2026, lib/escena-piel.js): lo que va debajo de la portada. Mismos componentes y
+   textos; cambia la puesta en página: bloques a sangre con el color del rubro, titulares grandes a la izquierda, los
+   servicios como lista y no como seis tarjetas, una foto que manda. Las variables --pg-* de cada rubro van en el <head>. */
+:root{--pg-bloque:var(--color-primario);--pg-caja:none;--pg-t:1;--pg-esp:-.02em;--pg-lh:1.02;--pg-r:999px;--pg-rc:18px;
+  --pg-papel:color-mix(in srgb,var(--color-primario) 6%,var(--color-fondo));}
+:root[data-tema="oscuro"]{--pg-papel:color-mix(in srgb,var(--color-primario) 14%,var(--color-fondo))}
+
+/* Titulares: grandes, a la izquierda, con la letra del rubro */
+#franja h2,#servicios h2,#cotizador h2,#galeria h2,#faq h2,#contacto h2{text-align:left;margin-top:0;font-size:calc(clamp(2.15rem,9.6vw,3.7rem)*var(--pg-t));line-height:var(--pg-lh);letter-spacing:var(--pg-esp);text-transform:var(--pg-caja);overflow-wrap:break-word}
+#servicios h2,#galeria h2,#faq h2{color:var(--color-titulo)}
+#servicios h2+p,#galeria h2+p,#cotizador h2+p,#franja h2+p{text-align:left;margin-left:0;margin-right:0;max-width:36rem}
+#servicios h2+p,#galeria h2+p{font-size:.95rem;margin-top:.85rem}
+#franja,#servicios,#cotizador,#galeria,#faq,#contacto{padding-top:3.6rem;padding-bottom:3.8rem}
+#franja>div,#servicios>div,#cotizador>div,#galeria>div,#faq>div,#contacto>div{max-width:72rem}
+
+/* FRANJA: bloque a sangre con el primario, sin degradado a negro; los cuatro datos, renglones con regla */
+#franja{background:var(--pg-bloque)}
+#franja>div>p:first-child{text-align:left;color:#fff!important;font-size:.8rem;letter-spacing:.16em;display:flex;align-items:center;gap:.7rem}
+#franja>div>p:first-child::before{content:"";flex:none;width:2.2rem;height:.55rem;background:var(--color-acento)}
+#franja h2{margin-top:1rem}
+#franja h2+p{color:rgba(255,255,255,.9);font-size:1.06rem;line-height:1.5}
+#franja>div>.grid:not(.franja-marca-columnas){grid-template-columns:minmax(0,1fr);gap:0;margin-top:2rem;border-bottom:1px solid rgba(255,255,255,.3)}
+#franja .franja-marca-chip{background:none;border-radius:0;padding:.95rem 0;border-top:1px solid rgba(255,255,255,.3);align-items:flex-start;gap:.85rem}
+#franja .franja-marca-chip svg{color:#fff!important;margin-top:.2rem}
+#franja .franja-marca-chip span{font-size:1.08rem;font-weight:600;line-height:1.35}
+#franja .franja-marca-columnas{text-align:left}
+#franja .franja-marca-columnas h3{color:#fff!important;text-transform:var(--pg-caja);font-size:1.25rem}
+#franja .franja-marca-detalle{color:rgba(255,255,255,.88)}
+#franja>div>div:last-child{text-align:left;margin-top:2rem}
+#franja>div>div:last-child a{width:100%;border-radius:var(--pg-r);min-height:56px}
+
+/* SERVICIOS: una lista que se lee, no seis tarjetas iguales. Toda la fila lleva al WhatsApp de ese servicio. */
+#servicios{background:var(--pg-papel)}
+#servicios>div>.grid{display:block;max-width:none;margin:2rem 0 0;border-top:3px solid var(--color-titulo)}
+#servicios article.tarjeta{position:relative;display:block;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--color-titulo) 26%,transparent);border-radius:0;box-shadow:none;overflow:visible}
+#servicios article.tarjeta:hover{transform:none;box-shadow:none}
+#servicios article.tarjeta>div:first-child:not([class*="p-7"]){display:none}
+#servicios article.tarjeta>div[class*="p-7"]{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;padding:1.4rem 0 .9rem}
+#servicios article.tarjeta>div>div:first-child{grid-column:1/-1;grid-row:1;gap:.5rem;flex-direction:column;align-items:flex-start}
+#servicios article.tarjeta>div>div:first-child:has(.pg-sin-cifra:only-child){display:none}
+#servicios .pg-sin-cifra{display:none}
+#servicios article.tarjeta>div>div:first-child span{background:none!important;border:1.5px solid currentColor;border-radius:var(--pg-r);font-size:.8rem;padding:.3rem .7rem;margin-bottom:.6rem}
+#servicios article h3{grid-column:1/-1;grid-row:2;margin:0;font-size:calc(clamp(1.6rem,6.9vw,2.15rem)*var(--pg-t));line-height:calc(var(--pg-lh) + .04);letter-spacing:var(--pg-esp);text-transform:var(--pg-caja)}
+#servicios article p{grid-column:1/-1;grid-row:3;margin-top:.6rem;max-width:36rem;font-size:1.02rem}
+#servicios article a[href]{position:static;grid-column:1/-1;grid-row:4;justify-self:start;margin-top:.3rem;min-height:46px;padding:0;background:none!important;color:var(--color-titulo);border-radius:0;font-weight:700;gap:.5rem}
+#servicios article a[href]:hover{filter:none}
+#servicios article a[href][href*="wa.me"]::before{content:"";position:absolute;inset:0}
+#servicios article a[href]::after{content:"\2192";display:inline-block;margin-left:.15rem;font-size:1.2em;line-height:1;color:var(--color-acento-fuerte);transition:transform .2s}
+#servicios article.tarjeta:hover a[href]::after{transform:translateX(5px)}
+#servicios article a[href] svg{display:none}
+
+/* COTIZADOR: es LA acción de la página, así que el bloque entero va con el acento (el color del botón); el formulario, una ficha encima */
+#cotizador{background:var(--color-acento)!important}
+#cotizador h2,#cotizador h2+p{color:var(--color-acento-texto);opacity:1}
+#form-cotizador{margin-top:1.8rem;border:0;border-radius:var(--pg-rc);box-shadow:0 22px 44px -26px rgba(0,0,0,.45);padding:1.4rem 1.15rem 1.5rem}
+#form-cotizador:hover{transform:none}
+#form-cotizador label{font-size:.95rem}
+#form-cotizador .campo-cot{min-height:52px;border-width:1.5px;border-color:color-mix(in srgb,var(--color-titulo) 34%,transparent);border-radius:min(var(--pg-r),12px)}
+#form-cotizador .campo-cot:focus{outline:3px solid color-mix(in srgb,var(--color-acento) 70%,transparent);outline-offset:1px;border-color:var(--color-titulo)}
+#form-cotizador button[type="submit"]{border-radius:var(--pg-r);min-height:58px}
+#form-cotizador button[type="submit"]+p{opacity:.85}
+
+/* GALERÍA: una foto manda, a sangre en el celular */
+#galeria{background:var(--color-fondo)}
+#galeria>div>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:1.8rem -1rem 0}
+#galeria figure{border-radius:0;grid-column:auto;aspect-ratio:1}
+#galeria figure:first-child{grid-column:1/-1;aspect-ratio:5/4}
+#galeria figure:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:2/1}
+#galeria figure img:hover{transform:none}
+
+/* PREGUNTAS */
+#faq{background:var(--pg-papel)!important}
+#faq>div>div:first-of-type{margin-top:1.8rem;border-top:3px solid var(--color-titulo)}
+#faq details{border-color:color-mix(in srgb,var(--color-titulo) 26%,transparent);padding:.55rem 0}
+#faq summary{font-size:1.14rem;line-height:1.3;min-height:52px;color:var(--color-titulo)}
+#faq summary>span:last-child{flex:none;width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:50%;background:var(--pg-bloque);color:#fff;font-size:1.35rem;font-weight:400}
+#faq details p{max-width:38rem;padding-bottom:.6rem}
+#faq>div>p:last-child{text-align:left;opacity:1}
+
+/* CONTACTO y PIE */
+#contacto{background:var(--pg-bloque)!important}
+#contacto>div{text-align:left}
+#contacto>div>.grid{margin-top:1.8rem;grid-template-columns:minmax(0,1fr);gap:0;border-bottom:1px solid rgba(255,255,255,.3)}
+#contacto>div>.grid>div{border-top:1px solid rgba(255,255,255,.3);padding:1rem 0 .8rem}
+#contacto>div>.grid p:first-child{opacity:.9;font-size:.78rem;letter-spacing:.14em}
+#contacto>div>.grid .text-lg{font-size:1.22rem;font-weight:600;line-height:1.3}
+#contacto>div>a[href*="wa.me"]{display:flex;justify-content:center;margin-top:1.8rem;min-height:58px;padding:0 1.6rem;border-radius:var(--pg-r);background:var(--color-acento);color:var(--color-acento-texto);font-weight:700;font-size:1.08rem;box-shadow:none}
+#contacto>div>a[href*="wa.me"]:hover{transform:none;filter:brightness(1.08)}
+#activar{text-align:left}
+#activar>p:first-child{font-family:var(--font-display);font-size:calc(1.7rem*var(--pg-t));line-height:1.05;text-transform:var(--pg-caja);letter-spacing:var(--pg-esp)}
+#activar>p{max-width:40rem}
+#activar>p:nth-child(2){opacity:.92;font-size:.98rem;margin-top:.6rem}
+#activar>a{border-radius:var(--pg-r);min-height:52px}
+
+@media (min-width:640px){
+  #servicios article.tarjeta>div>div:first-child{grid-column:2;grid-row:1;align-items:flex-end}
+  #servicios article.tarjeta>div>div:first-child span{margin:.3rem 0 0}
+  #servicios article h3{grid-column:1;grid-row:1}
+  #franja>div>div:last-child a,#contacto>div>a[href*="wa.me"]{width:auto;display:inline-flex}
+  #form-cotizador{padding:2rem}
+  #galeria>div>.grid{margin-left:0;margin-right:0;gap:8px}
+  #galeria figure{border-radius:calc(var(--pg-rc)/2)}
+}
+@media (min-width:768px){
+  #galeria>div>.grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-auto-rows:1fr}
+  #galeria figure,#galeria figure:last-child:nth-child(even){grid-column:auto;aspect-ratio:4/3}
+  #galeria figure:first-child{grid-column:1;grid-row:1/span 2;aspect-ratio:auto}
+  #galeria>div>.grid:not(:has(figure:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #galeria>div>.grid:not(:has(figure:nth-child(3))) figure:first-child{grid-row:auto;aspect-ratio:4/3}
+  #galeria>div>.grid:has(figure:nth-child(4)){grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+}
+@media (min-width:1024px){
+  #franja,#servicios,#cotizador,#galeria,#faq,#contacto{padding-top:5.5rem;padding-bottom:5.5rem}
+  #franja>div,#servicios>div,#cotizador>div,#faq>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:4.5rem;align-items:start;align-content:start}
+  #franja>div>*,#servicios>div>*,#cotizador>div>*,#faq>div>*{grid-column:1}
+  #franja>div>.grid:not(.franja-marca-columnas),#servicios>div>.grid,#cotizador>div>#form-cotizador,#faq>div>div:first-of-type{grid-column:2;grid-row:1/span 6;margin-top:0}
+  #franja .franja-marca-columnas{grid-column:1/-1}
+  #servicios article.tarjeta>div[class*="p-7"]{padding:1.7rem 0 1.2rem}
+  #contacto>div>.grid{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));column-gap:3rem}
+  #contacto h2{max-width:48rem}
+}
+@media (prefers-reduced-motion:reduce){#servicios article a[href]::after{transition:none}#servicios article.tarjeta:hover a[href]::after{transform:none}}
