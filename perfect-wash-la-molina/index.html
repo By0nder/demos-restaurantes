@@ -44,7 +44,7 @@
   
   
   
-  <link rel="stylesheet" href="../_comun/styles.618cc1ad.css"><link rel="stylesheet" href="../tw.css"><script data-animaciones>
+  <link rel="stylesheet" href="../_comun/styles.6c4476f2.css"><link rel="stylesheet" href="../tw.css"><script data-animaciones>
 (function () {
 var r = document.documentElement;
 try {
@@ -176,7 +176,7 @@ setTimeout(function () { if (!window.kAnimListo) r.classList.remove("k-anim"); }
   <main>
     
       
-<section id="hero" class="esc esc-oscuro esc-m-limpiar esc-id-carwash" style="--esc-fondo:#0e1116;--esc-ratio:1.5">
+<section id="hero" class="esc esc-oscuro esc-m-recorrido esc-id-carwash esc-lugar esc-directo" style="--esc-fondo:var(--color-primario);--esc-ratio:1">
   <div class="esc-pant">
   <div class="esc-cab">
     <h1 class="esc-h1 esc-h1-1">Perfect Wash La Molina</h1>
@@ -184,15 +184,15 @@ setTimeout(function () { if (!window.kAnimListo) r.classList.remove("k-anim"); }
   </div>
   <div class="esc-escenario" id="escena" data-dir="../_comun/escenas/">
     <p class="esc-titular" data-esc-titular>Pase el dedo y lávelo</p>
-    <div class="esc-lienzo" data-esc-lienzo role="img" aria-label="Una camioneta cubierta de barro que queda limpia al pasar el dedo"><img src="../_comun/escenas/auto-sucio.webp" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="esc-lienzo" data-esc-lienzo role="group" aria-label="Una camioneta cubierta de barro que queda limpia al pasar el dedo"><div class="esc-plano"><img src="../_comun/escenas/cw-exterior.webp" alt="" fetchpriority="high" decoding="async"></div></div>
   </div>
   <div class="esc-mando">
     <div class="esc-controles" data-esc-controles></div>
     <a class="esc-cta" data-esc-cta href="https://wa.me/51947180024?text=Hola%20Perfect%20Wash%20La%20Molina%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm4.43 12.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.38-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg><span>Pedir mi lavado</span></a>
   </div>
   </div>
-  <p class="esc-pie"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Separadora%20Industrial%202115%2C%20La%20Molina" target="_blank" rel="noopener">Av. Separadora Industrial 2115, La Molina</a></p>
-  <script type="application/json" id="escena-datos">{"motor":"limpiar","limpio":"auto-limpio","sucio":"auto-sucio","ratio":1.5,"pincel":0.13,"listo":"Así sale de aquí.","controles":[{"id":"tipo","t":"Vehículo","ops":[{"v":"auto","t":"Auto","m":"mi auto"},{"v":"camioneta","t":"Camioneta","m":"mi camioneta"},{"v":"moto","t":"Moto","m":"mi moto"}]},{"id":"servicio","t":"Servicio","ops":[{"v":"exterior","t":"Lavado exterior","m":"lavado exterior"},{"v":"salon","t":"Lavado de salón","m":"lavado de salón","no":["tipo","moto"]},{"v":"completo","t":"Lavado completo","m":"lavado completo"}]}],"mensaje":"quisiera un {servicio} para {tipo}. ¿Cuánto cuesta y a qué hora puedo ir?","cta":"Pedir mi lavado","id":"carwash","titular":"Pase el dedo y lávelo","wsp":"51947180024","saludo":"Hola Perfect Wash La Molina, vi su página web y ","marca":""}</script>
+  <p class="esc-pie"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Separadora%20Industrial%202115%2C%20La%20Molina" target="_blank" rel="noopener">Av. Separadora Industrial 2115, La Molina</a><small>Imágenes de ejemplo.</small></p>
+  <script type="application/json" id="escena-datos">{"motor":"recorrido","lugar":true,"rec":{"directo":true,"elige":"servicio","lugar":"","ambientes":[{"id":"exterior","t":"Carrocería","r":"Pase el dedo y lávelo","f":"cw-exterior","juego":{"tipo":"limpia","f":"cw-exterior-sucio","listo":"Así sale de aquí.","pincel":0.11},"desde":[50,60],"pone":{"servicio":"exterior"}},{"id":"salon","t":"Por dentro","r":"Ahora los asientos","f":"cw-interior","juego":{"tipo":"limpia","f":"cw-interior-sucio","listo":"Listo para subirse.","pincel":0.11},"desde":[50,38],"pone":{"servicio":"salon"}},{"id":"aro","t":"Aros","r":"Dele a los aros","f":"cw-aro","juego":{"tipo":"limpia","f":"cw-aro-sucio","listo":"Vuelven a brillar.","pincel":0.1},"desde":[32,68],"pone":{"servicio":"completo"}},{"id":"motor","t":"Motor","r":"Y el motor también","f":"cw-motor","juego":{"tipo":"limpia","f":"cw-motor-sucio","listo":"Sin grasa ni polvo.","pincel":0.11},"desde":[50,50],"pone":{"servicio":"motor"}}],"zonas":[]},"controles":[{"id":"tipo","t":"Vehículo","ops":[{"v":"auto","t":"Auto","m":"mi auto"},{"v":"camioneta","t":"Camioneta","m":"mi camioneta"},{"v":"moto","t":"Moto","m":"mi moto"}]},{"id":"servicio","t":"Servicio","ops":[{"v":"exterior","t":"Lavado exterior","m":"lavado exterior"},{"v":"salon","t":"Lavado de salón","m":"lavado de salón","no":["tipo","moto"]},{"v":"motor","t":"Lavado de motor","m":"lavado de motor"},{"v":"completo","t":"Lavado completo","m":"lavado completo"}]}],"mensaje":"quisiera un {servicio} para {tipo}. ¿Cuánto cuesta y a qué hora puedo ir?","cta":"Pedir mi lavado","id":"carwash","titular":"Pase el dedo y lávelo","wsp":"51947180024","saludo":"Hola Perfect Wash La Molina, vi su página web y ","marca":""}</script>
 </section>
 
 
@@ -954,7 +954,7 @@ setTimeout(function () { if (!window.kAnimListo) r.classList.remove("k-anim"); }
     <script>document.body.classList.add("con-barra-movil");</script>
   
 
-  <script src="../_comun/main.32fdfa73.js"></script><script>/* aperturas: lib/aperturas.js */(function(w,d){var S="perfect-wash-la-molina",V="51941571821",U="https://v.somoskallari.com/e";if(w.location.hostname!=="by0nder.github.io"||navigator.webdriver)return;var ls=null;try{ls=w.localStorage}catch(e){}try{if(/[?&]yo=1(&|$)/.test(w.location.search))ls.setItem("kallari-yo","1");if(ls&&ls.getItem("kallari-yo"))return}catch(e){}var vid="";try{vid=ls.getItem("kv")||"";if(!vid){vid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);ls.setItem("kv",vid)}}catch(e){}var t0=Date.now(),m=/Mobi|Android|iPhone/i.test(navigator.userAgent)?1:0,h={};function av(e,s){if(h[e])return;h[e]=1;var b=JSON.stringify({d:S,e:e,v:vid,m:m,s:s||0});try{if(navigator.sendBeacon&&navigator.sendBeacon(U,b))return}catch(x){}try{fetch(U,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(x){}}av("abrir");w.addEventListener("scroll",function(){var e=d.documentElement;if((w.scrollY+w.innerHeight)/e.scrollHeight>0.75)av("bajo")},{passive:true});d.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var r=a.getAttribute("href")||"";if(V&&r.indexOf("wa.me/"+V)>=0)av("activar");else if(/wa\.me\/|api\.whatsapp|whatsapp:/.test(r))av("wa");else if(r.indexOf("tel:")===0)av("llamar")},true);d.addEventListener("visibilitychange",function(){if(d.visibilityState==="hidden")av("sale",Math.round((Date.now()-t0)/1000))})})(window,document);</script>
+  <script src="../_comun/main.4d9017c9.js"></script><script>/* aperturas: lib/aperturas.js */(function(w,d){var S="perfect-wash-la-molina",V="51941571821",U="https://v.somoskallari.com/e";if(w.location.hostname!=="by0nder.github.io"||navigator.webdriver)return;var ls=null;try{ls=w.localStorage}catch(e){}try{if(/[?&]yo=1(&|$)/.test(w.location.search))ls.setItem("kallari-yo","1");if(ls&&ls.getItem("kallari-yo"))return}catch(e){}var vid="";try{vid=ls.getItem("kv")||"";if(!vid){vid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);ls.setItem("kv",vid)}}catch(e){}var t0=Date.now(),m=/Mobi|Android|iPhone/i.test(navigator.userAgent)?1:0,h={};function av(e,s){if(h[e])return;h[e]=1;var b=JSON.stringify({d:S,e:e,v:vid,m:m,s:s||0});try{if(navigator.sendBeacon&&navigator.sendBeacon(U,b))return}catch(x){}try{fetch(U,{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(x){}}av("abrir");w.addEventListener("scroll",function(){var e=d.documentElement;if((w.scrollY+w.innerHeight)/e.scrollHeight>0.75)av("bajo")},{passive:true});d.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var r=a.getAttribute("href")||"";if(V&&r.indexOf("wa.me/"+V)>=0)av("activar");else if(/wa\.me\/|api\.whatsapp|whatsapp:/.test(r))av("wa");else if(r.indexOf("tel:")===0)av("llamar")},true);d.addEventListener("visibilitychange",function(){if(d.visibilityState==="hidden")av("sale",Math.round((Date.now()-t0)/1000))})})(window,document);</script>
   
   
 </body>
