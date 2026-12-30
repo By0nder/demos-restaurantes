@@ -33,9 +33,9 @@
         cas[i].className = M[i] ? 'es-' + M[i] : '';
       });
       f('cuenta').textContent = n < P.length ? n + ' de ' + P.length + ' revisados' + (no.length ? ', ' + (no.length === 1 ? 'falta 1' : 'faltan ' + no.length) : '')
-        : no.length ? 'Listo: ' + (no.length === 1 ? 'le falta 1 punto' : 'le faltan ' + no.length + ' puntos') : 'Listo: tiene los ' + P.length + ' puntos';
+        : no.length ? 'Le ' + (no.length === 1 ? 'falta 1' : 'faltan ' + no.length) + ' de estos ' + P.length : 'Tiene estos ' + P.length + '. Falta revisar los demás';
       f('enviar').href = !n ? inicial : wsp('revisé mi local para el certificado ITSE.' + (no.length ? '\nMe falta: ' + no.join(', ') + '.' : '') + (si.length ? '\nTengo: ' + si.join(', ') + '.' : '') +
-        (n && sin.length ? '\nPor revisar: ' + sin.join(', ') + '.' : '') + '\nQuisiera su asesoría.');
+        (n && sin.length ? '\nPor revisar: ' + sin.join(', ') + '.' : '') + (n === P.length && !no.length ? '\nQuisiera que revisen lo demás.' : '\nQuisiera su asesoría.'));
     };
     S.forEach(function (s, i) {
       s.addEventListener('click', function () { ver(i); });
@@ -74,7 +74,8 @@
       if (q < 0) poner('Venció el ' + largo(v), 'Hace ' + dias + ' que su local está sin certificado vigente.', true);
       else if (q === 0) poner('Vence hoy, ' + largo(v), 'La renovación se pide antes de que venza.', true);
       else poner('Vence el ' + largo(v), (d === 1 ? 'Le queda ' : 'Le quedan ') + dias + '. La renovación se pide antes de que venza.', false);
-      bt.href = wsp('mi certificado ITSE ' + (q < 0 ? 'venció' : 'vence') + ' el ' + largo(v) + '. Quisiera renovarlo.');
+      $('span', bt).textContent = q < 0 ? 'Pedir un certificado nuevo' : 'Pedir mi renovación';
+      bt.href = wsp('mi certificado ITSE ' + (q < 0 ? 'venció' : 'vence') + ' el ' + largo(v) + '. Quisiera ' + (q < 0 ? 'sacar uno nuevo.' : 'renovarlo.'));
       bt.hidden = false;
     };
     fecha.addEventListener('input', calcular); fecha.addEventListener('change', calcular);
@@ -102,7 +103,7 @@
     var u = vali.getAttribute('data-url'), fr = document.createElement('iframe'), marco = document.createElement('div'), pie = document.createElement('p'), a = document.createElement('a');
     fr.src = u; fr.title = 'Validador de certificados'; a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Abrirlo en otra pestaña'; pie.appendChild(a);
     var logo = $('.logo img').cloneNode(); logo.className = 'vali-l'; marco.className = 'vali-m'; marco.style.setProperty('--corte', (vali.getAttribute('data-corte') || 0) + 'px'); marco.appendChild(fr);
-    vali.textContent = ''; vali.appendChild(logo); vali.appendChild(marco); vali.appendChild(pie);
+    vali.textContent = ''; vali.appendChild(logo); vali.appendChild(marco); vali.appendChild(pie); fr.focus();
   });
 
   /* En celular el botón flotante se aparta mientras se usa el plano o el formulario: ahí ya hay botones de WhatsApp. */
