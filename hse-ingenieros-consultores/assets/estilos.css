@@ -174,7 +174,7 @@ a:hover>.f,a:hover .f{transform:translateX(4px)}
 .vali{border:1px solid #c6d1d6;border-radius:8px;background:#fff;overflow:hidden;min-height:270px;display:grid}
 .vali-0{display:grid;place-content:center;justify-items:center;gap:20px;padding:26px 18px}
 .vali-0>svg{width:150px}
-.vali-m{overflow:hidden}
+.vali-m{overflow:hidden;border-top:1px solid var(--lin);margin-top:14px}
 .vali iframe{width:100%;height:calc(640px + var(--corte,0px));margin-top:calc(-1*var(--corte,0px));border:0;display:block}
 .vali-l{width:142px;margin:26px auto 6px}
 .vali p{padding:2px 16px;font-size:.96rem;border-top:1px solid var(--lin)}
